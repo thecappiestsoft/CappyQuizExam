@@ -1,0 +1,327 @@
+# INF.03: JavaScript. Bloki ~js! są uruchamiane, a wynik porównywany z poprawną odpowiedzią
+= js
+@ JavaScript/js1
+? Gdzie najlepiej wstawić `<script src="app.js"></script>`, żeby skrypt od razu widział elementy strony? ¦ Where is `<script src="app.js"></script>` best placed so the script can see page elements at once?
++ Przed `</body>` ¦ Just before `</body>` § Elementy powyżej są już wtedy wczytane; podobnie działa atrybut defer w head. ¦ The elements above are loaded by then; the defer attribute in head works similarly.
+- Przed `<!DOCTYPE html>` ¦ Before `<!DOCTYPE html>` § Nic nie może stać przed deklaracją typu dokumentu. ¦ Nothing should come before the doctype.
+- Wewnątrz `<title>` ¦ Inside `<title>` § W title mieści się tylko tekst. ¦ title may contain only text.
+- Wewnątrz `<style>` ¦ Inside `<style>` § style zawiera wyłącznie CSS. ¦ style contains only CSS.
+@ JavaScript/zm1
+? Co się stanie po uruchomieniu kodu? ¦ What happens when this code runs?
+~js!err
+const LIMIT = 10;
+LIMIT = 20;
+console.log(LIMIT);
+~
++ Zgłosi błąd TypeError ¦ It throws a TypeError § Zmiennej const nie można przypisać nowej wartości. ¦ A const variable cannot be given a new value.
+- Wypisze 20 ¦ It prints 20 § Tak byłoby z let. ¦ That would happen with let.
+- Wypisze 10 ¦ It prints 10 § Drugi wiersz nie jest pomijany, tylko przerywa program. ¦ The second line is not skipped: it stops the program.
+- Wypisze undefined ¦ It prints undefined § Zmienna ma wartość, a program zatrzyma się wcześniej. ¦ The variable has a value, and the program stops earlier.
+? Co wypisze kod? ¦ What does the code print?
+~js!
+let x = 1;
+{
+  let x = 2;
+}
+console.log(x);
+~
++ 1 § let działa w bloku, więc x w klamrach to osobna zmienna. ¦ let is block-scoped, so x inside the braces is a separate variable.
+- 2 § Tak byłoby, gdyby w bloku było samo `x = 2`. ¦ That would happen if the block had just `x = 2`.
+- undefined § Zewnętrzne x ma wartość 1. ¦ The outer x has the value 1.
+- SyntaxError § Ta sama nazwa w wewnętrznym bloku jest dozwolona. ¦ The same name in an inner block is allowed.
+@ JavaScript/zm2
+? Co wypisze kod? ¦ What does the code print?
+~js!
+console.log("5" + 3);
+~
++ 53 § Gdy jedna strona jest tekstem, + łączy napisy. ¦ When one side is text, + joins strings.
+- 8 § Dodawanie liczb wymaga zamiany: Number("5") + 3. ¦ Adding numbers needs conversion: Number("5") + 3.
+- NaN § NaN powstaje z działań na tekście, który nie jest liczbą, na przykład "a" * 3. ¦ NaN comes from maths on non-numeric text such as "a" * 3.
+- 5 3 § Operator + nie wstawia spacji. ¦ The + operator adds no space.
+? Co wypisze kod? ¦ What does the code print?
+~js!
+console.log("10" - 4);
+~
++ 6 § Odejmowanie zawsze zamienia teksty na liczby. ¦ Subtraction always converts text to numbers.
+- 104 § Tylko + łączy napisy. ¦ Only + joins strings.
+- NaN § "10" da się zamienić na liczbę. ¦ "10" can be converted to a number.
+- 10-4 § Działanie zostanie wykonane, a nie wypisane. ¦ The operation is carried out, not printed.
+? Co zwróci `typeof [1, 2, 3]`? ¦ What does `typeof [1, 2, 3]` return?
++ "object" § Tablica jest obiektem; sprawdza się ją przez Array.isArray(). ¦ An array is an object; test it with Array.isArray().
+- "array" § Takiej wartości typeof nie zwraca. ¦ typeof never returns this value.
+- "list" § JavaScript nie ma typu list. ¦ JavaScript has no list type.
+- "number" § To typ elementów, a nie tablicy. ¦ That is the type of the elements, not the array.
+%js typeof [1,2,3]===$ => true
+? Która funkcja zamieni tekst "12.5" na liczbę 12.5? ¦ Which function turns the text "12.5" into the number 12.5?
++ `parseFloat("12.5")` § Odczytuje liczbę razem z częścią ułamkową. ¦ It reads the number including its fraction.
+- `parseInt("12.5")` § parseInt zatrzyma się na kropce i da 12. ¦ parseInt stops at the dot and gives 12.
+- `Math.round("12.5")` § Zaokrągli wynik do 13. ¦ It rounds the result to 13.
+- `String("12.5")` § String zwraca tekst. ¦ String returns text.
+%js typeof ($)==="number" && ($)===12.5 => true
+@ JavaScript/op1
+? Co wypisze kod? ¦ What does the code print?
+~js!
+let a = 5;
+let b = a++;
+console.log(a, b);
+~
++ 6 5 § a++ najpierw oddaje starą wartość, a potem zwiększa a. ¦ a++ first gives the old value, then increases a.
+- 6 6 § Tak działałoby ++a. ¦ That is how ++a would work.
+- 5 6 § To a się zwiększa, a nie b. ¦ It is a that increases, not b.
+- 5 5 § Operator ++ zmienia zmienną a. ¦ The ++ operator changes the variable a.
+? Ile wynosi `17 % 5`? ¦ What is `17 % 5`?
++ 2 § To reszta: 17 = 3 × 5 + 2. ¦ It is the remainder: 17 = 3 × 5 + 2.
+- 3 § 3 to część całkowita z dzielenia. ¦ 3 is the whole part of the division.
+- 3.4 § To zwykły wynik dzielenia 17 / 5. ¦ That is the ordinary division 17 / 5.
+- 0.85 § To 17% z 5, a % w kodzie nie liczy procentów. ¦ That is 17 per cent of 5, but % does not calculate percentages.
+%js 17%5===$ => true
+@ JavaScript/op2
+? Które porównanie zwróci `true`? ¦ Which comparison returns `true`?
++ `5 == "5"` § Podwójne = przed porównaniem zamienia typy. ¦ Double = converts types before comparing.
+- `5 === "5"` § Potrójne = wymaga także tego samego typu. ¦ Triple = also requires the same type.
+- `5 != "5"` § Po zamianie typów wartości są równe. ¦ After conversion the values are equal.
+- `NaN == NaN` § NaN nie jest równe niczemu, nawet sobie. ¦ NaN equals nothing, not even itself.
+%js $ => true
+? Dla jakiej wartości `wiek` warunek `wiek >= 18 && wiek < 26` jest prawdziwy? ¦ For which value of `wiek` is `wiek >= 18 && wiek < 26` true?
++ 18 § 18 spełnia >=, a jednocześnie jest mniejsze od 26. ¦ 18 satisfies >= and is less than 26.
+- 26 § Drugi warunek jest ostry, więc 26 już nie pasuje. ¦ The second condition is strict, so 26 does not fit.
+- 17 § 17 nie spełnia pierwszego warunku. ¦ 17 fails the first condition.
+- 30 § 30 nie spełnia drugiego warunku, a && wymaga obu. ¦ 30 fails the second condition, and && needs both.
+%js (wiek=>wiek>=18&&wiek<26)($) => true
+? Co wypisze kod? ¦ What does the code print?
+~js!
+const imie = "" || "Gość";
+console.log(imie);
+~
++ Gość § Pusty tekst liczy się jak fałsz, więc || oddaje drugą wartość. ¦ Empty text counts as false, so || gives the second value.
+- true § || oddaje jedną z wartości, a nie zawsze true. ¦ || returns one of the values, not always true.
+- undefined § Obie strony mają wartości. ¦ Both sides have values.
+- false § Druga wartość jest prawdziwa, więc to ona zostanie zwrócona. ¦ The second value is truthy, so it is returned.
+@ JavaScript/wa2
+? Co wypisze kod? ¦ What does the code print?
+~js!
+let wynik = "";
+switch (2) {
+  case 1: wynik += "A";
+  case 2: wynik += "B";
+  case 3: wynik += "C"; break;
+  default: wynik += "D";
+}
+console.log(wynik);
+~
++ BC § Bez break program przechodzi do następnego przypadku. ¦ Without break, execution falls through to the next case.
+- B § Tak byłoby, gdyby po B stało break. ¦ That would need a break after B.
+- BCD § break po C zatrzymuje switch przed default. ¦ The break after C stops before default.
+- ABC § Wejście jest od pasującego case, więc A jest pominięte. ¦ Entry is at the matching case, so A is skipped.
+? Co zwróci wyrażenie `n % 2 === 0 ? "parzysta" : "nieparzysta"` dla `n = 7`? ¦ What does `n % 2 === 0 ? "parzysta" : "nieparzysta"` return for `n = 7`?
++ "nieparzysta" § Reszta to 1, więc warunek jest fałszywy i zwracana jest część po dwukropku. ¦ The remainder is 1, so the condition is false and the part after the colon is returned.
+- "parzysta" § Tę część zwraca się, gdy warunek jest prawdziwy. ¦ That part is returned when the condition is true.
+- false § Operator ?: zwraca jeden z tekstów, a nie wynik warunku. ¦ The ?: operator returns one of the texts, not the condition.
+- 1 § 1 to reszta z dzielenia, użyta tylko w warunku. ¦ 1 is the remainder, used only in the condition.
+%js (n=>n%2===0?"parzysta":"nieparzysta")(7)===$ => true
+@ JavaScript/pe1
+? Ile razy wykona się ciało pętli `for (let i = 2; i < 10; i += 3)`? ¦ How many times does the body of `for (let i = 2; i < 10; i += 3)` run?
++ 3 § i przyjmuje wartości 2, 5, 8. ¦ i takes the values 2, 5, 8.
+- 4 § Kolejna wartość to 11, a warunek i < 10 już jej nie przepuści. ¦ The next value is 11, which fails i < 10.
+- 8 § 8 to ostatnia wartość i, a nie liczba powtórzeń. ¦ 8 is the last value of i, not the count.
+- 10 § 10 to granica pętli. ¦ 10 is the loop limit.
+%js (()=>{let c=0;for(let i=2;i<10;i+=3)c++;return c===$})() => true
+@ JavaScript/pe2
+? Co wypisze kod? ¦ What does the code print?
+~js!
+let s = 0;
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) continue;
+  s += i;
+}
+console.log(s);
+~
++ 12 § continue pomija tylko 3: 1 + 2 + 4 + 5. ¦ continue skips only 3: 1 + 2 + 4 + 5.
+- 3 § Tak byłoby z break: 1 + 2. ¦ That would be with break: 1 + 2.
+- 15 § To suma bez pominięcia trójki. ¦ That is the sum without skipping 3.
+- 6 § To 1 + 2 + 3, czyli przerwanie po dodaniu trójki. ¦ That is 1 + 2 + 3, as if stopping after adding 3.
+? Która pętla wykona swoje ciało co najmniej raz, nawet gdy warunek od początku jest fałszywy? ¦ Which loop runs its body at least once even if the condition is false from the start?
++ `do { … } while (warunek)` § Warunek jest sprawdzany dopiero po ciele pętli. ¦ The condition is tested after the body.
+- `while (warunek) { … }` § while sprawdza warunek przed pierwszym przejściem. ¦ while tests the condition before the first pass.
+- `for (; warunek; ) { … }` § for też zaczyna od warunku. ¦ for also starts with the condition.
+- `for (const x of tablica) { … }` § Dla pustej tablicy nie wykona się ani razu. ¦ For an empty array it never runs.
+@ JavaScript/fu1
+? Co wypisze kod? ¦ What does the code print?
+~js!
+function dodaj(a, b) {
+  a + b;
+}
+console.log(dodaj(2, 3));
+~
++ undefined § Brakuje return, więc funkcja niczego nie oddaje. ¦ There is no return, so the function gives nothing back.
+- 5 § Suma została policzona, ale nie zwrócona. ¦ The sum was calculated but not returned.
+- null § null pojawia się tylko, gdy ktoś go zwróci. ¦ null appears only if someone returns it.
+- 23 § To liczby, więc + je dodaje, a nie łączy. ¦ These are numbers, so + adds rather than joins.
+? Co wypisze kod? ¦ What does the code print?
+~js!
+function witaj(imie = "Kapi") {
+  return "Cześć " + imie;
+}
+console.log(witaj());
+~
++ Cześć Kapi § Bez argumentu używana jest wartość domyślna. ¦ With no argument the default value is used.
+- Cześć undefined § Tak byłoby bez wartości domyślnej. ¦ That would happen without a default value.
+- Cześć § Parametr ma wartość, więc coś zostanie dopisane. ¦ The parameter has a value, so something is added.
+- Cześć imie § imie to nazwa zmiennej, a nie tekst. ¦ imie is a variable name, not text.
+@ JavaScript/fu2
+? Która funkcja strzałkowa zwraca kwadrat liczby? ¦ Which arrow function returns the square of a number?
++ `x => x * x` § Bez klamr wynik wyrażenia jest zwracany sam. ¦ Without braces the expression result is returned automatically.
+- `x => { x * x }` § W klamrach potrzebne jest słowo return. ¦ With braces you need return.
+- `x -> x * x` § W JavaScripcie strzałka to =>. ¦ In JavaScript the arrow is =>.
+- `(x) = x * x` § Pojedyncze = to przypisanie, a nie funkcja. ¦ A single = is assignment, not a function.
+%js ($)(5) => 25
+@ JavaScript/ta1
+? Tablica to `const t = [4, 8, 15];`. Jak odczytać ostatni element? ¦ The array is `const t = [4, 8, 15];`. How do you read the last element?
++ `t[t.length - 1]` § Indeksy zaczynają się od 0, więc ostatni to długość minus 1. ¦ Indexes start at 0, so the last is length minus 1.
+- `t[t.length]` § Ten indeks leży za tablicą i daje undefined. ¦ This index is past the array and gives undefined.
+- `t[3]` § Trzy elementy mają indeksy 0, 1 i 2. ¦ Three elements have indexes 0, 1 and 2.
+- `t.last` § Tablice nie mają takiej właściwości. ¦ Arrays have no such property.
+%js (t=>$)([4,8,15]) => 15
+@ JavaScript/ta2
+? Która metoda dodaje element na **koniec** tablicy? ¦ Which method adds an element to the **end** of an array?
++ `push` § push zwraca nową długość tablicy. ¦ push returns the new array length.
+- `unshift` § unshift dodaje na początek. ¦ unshift adds at the beginning.
+- `pop` § pop usuwa ostatni element. ¦ pop removes the last element.
+- `shift` § shift usuwa pierwszy element. ¦ shift removes the first element.
+%js (t=>{t.$(9);return t.join()})([1,2]) => 1,2,9
+? Co wypisze kod? ¦ What does the code print?
+~js!
+console.log([10, 9, 1].sort().join(" "));
+~
++ 1 10 9 § Bez funkcji porównującej sort układa jak teksty: "10" przed "9". ¦ Without a compare function, sort orders as text: "10" before "9".
+- 1 9 10 § Do tego potrzeba sort((a, b) => a - b). ¦ That needs sort((a, b) => a - b).
+- 10 9 1 § sort zmienia kolejność w tablicy. ¦ sort does change the order.
+- 9 10 1 § Jako tekst "1" jest przed "10" i "9". ¦ As text, "1" comes before "10" and "9".
+? Co wypisze kod? ¦ What does the code print?
+~js!
+const t = [1, 2, 3, 4];
+console.log(t.filter(x => x > 2).map(x => x * 10).join());
+~
++ 30,40 § filter zostawia 3 i 4, a map mnoży je przez 10. ¦ filter keeps 3 and 4, and map multiplies them by 10.
+- 10,20,30,40 § To samo map, bez filtra. ¦ That is map alone, without the filter.
+- 3,4 § To wynik filtra przed mnożeniem. ¦ That is the filter result before multiplying.
+- 20,30,40 § Warunek x > 2 nie przepuszcza dwójki. ¦ The condition x > 2 does not let 2 through.
+@ JavaScript/na1
+? Co zwróci `"egzamin".substring(0, 3)`? ¦ What does `"egzamin".substring(0, 3)` return?
++ "egz" § Drugi argument to indeks, przed którym kończymy. ¦ The second argument is the index before which we stop.
+- "egza" § Znak o indeksie 3 już nie wchodzi. ¦ The character at index 3 is not included.
+- "gza" § Pierwszy znak ma indeks 0, a nie 1. ¦ The first character has index 0, not 1.
+- "min" § To trzy ostatnie znaki, czyli slice(-3). ¦ Those are the last three characters: slice(-3).
+%js "egzamin".substring(0,3)===$ => true
+? Co wypisze kod? ¦ What does the code print?
+~js!
+console.log("a-b-c".split("-").length);
+~
++ 3 § split dzieli tekst na tablicę ["a", "b", "c"]. ¦ split makes the array ["a", "b", "c"].
+- 5 § 5 to długość całego tekstu. ¦ 5 is the length of the whole text.
+- 2 § 2 to liczba myślników, a nie części. ¦ 2 is the number of hyphens, not parts.
+- 1 § Tak byłoby, gdyby separatora nie było w tekście. ¦ That would happen if the separator were absent.
+@ JavaScript/ob1
+? Jak odczytać cenę z obiektu `const p = { nazwa: "Mysz", cena: 49 };`? ¦ How do you read the price from `const p = { nazwa: "Mysz", cena: 49 };`?
++ `p.cena` § Można też napisać p["cena"]. ¦ You can also write p["cena"].
+- `p[cena]` § Bez cudzysłowu cena to zmienna, której nie ma. ¦ Without quotes cena is a variable that does not exist.
+- `p[1]` § Obiekt nie ma indeksów jak tablica. ¦ An object has no array-like indexes.
+- `p->cena` § Strzałki używa się w PHP. ¦ The arrow is used in PHP.
+%js (p=>$)({nazwa:"Mysz",cena:49}) => 49
+@ JavaScript/ob2
+? Które wyrażenie losuje liczbę całkowitą od 1 do 6? ¦ Which expression picks a random whole number from 1 to 6?
++ `Math.floor(Math.random() * 6) + 1` § random daje od 0 do prawie 1, więc floor daje 0–5, a +1 przesuwa zakres. ¦ random gives 0 to almost 1, so floor gives 0–5 and +1 shifts the range.
+- `Math.floor(Math.random() * 6)` § Wynik jest od 0 do 5. ¦ The result is 0 to 5.
+- `Math.floor(Math.random() * 7)` § Wynik jest od 0 do 6, więc może wypaść zero. ¦ The result is 0 to 6, so zero is possible.
+- `Math.random(1, 6)` § random nie przyjmuje zakresu i daje ułamek. ¦ random takes no range and gives a fraction.
+%js (()=>{const s=new Set();for(let i=0;i<4000;i++)s.add($);return [...s].sort().join()})() => 1,2,3,4,5,6
+? Dziś jest 22 grudnia. Co zwróci `new Date().getMonth()`? ¦ Today is 22 December. What does `new Date().getMonth()` return?
++ 11 § Miesiące liczy się od zera, więc grudzień to 11. ¦ Months count from zero, so December is 11.
+- 12 § Trzeba by dodać 1 do wyniku. ¦ You would have to add 1 to the result.
+- 22 § Dzień miesiąca zwraca getDate(). ¦ getDate() returns the day of the month.
+- "grudzień" ¦ "December" § getMonth zwraca liczbę, a nie nazwę. ¦ getMonth returns a number, not a name.
+%js new Date(2026,11,22).getMonth()===$ => true
+@ JavaScript/dm1
+? Jak wstawić zwykły tekst „Gotowe” do elementu `<p id="info">`? ¦ How do you put the plain text “Gotowe” into `<p id="info">`?
++ `document.getElementById("info").textContent = "Gotowe";` § textContent zmienia zawartość elementu jako tekst. ¦ textContent changes the content as text.
+- `document.getElementById("#info").textContent = "Gotowe";` § getElementById przyjmuje samo id, bez #. ¦ getElementById takes the id without #.
+- `document.getElementById("info").value = "Gotowe";` § value mają pola formularza, a nie akapity. ¦ value belongs to form fields, not paragraphs.
+- `document.querySelector("info").textContent = "Gotowe";` § To szukanie znacznika o nazwie info. ¦ This looks for a tag called info.
+%dom (()=>{document.body.innerHTML='<p id="info"></p>';try{$}catch(e){}return document.body.textContent})() => Gotowe
+? Co zwróci `document.querySelectorAll("p.uwaga")`? ¦ What does `document.querySelectorAll("p.uwaga")` return?
++ Listę wszystkich akapitów z klasą uwaga ¦ A list of all paragraphs with class uwaga § Listę można przejść przez forEach. ¦ You can go through it with forEach.
+- Pierwszy akapit z klasą uwaga ¦ The first paragraph with class uwaga § Pierwszy pasujący zwraca querySelector. ¦ querySelector returns the first match.
+- Akapit, który ma identyfikator uwaga ¦ The paragraph with id uwaga § Id oznacza się znakiem #. ¦ An id is marked with #.
+- Liczbę akapitów z klasą uwaga ¦ The number of paragraphs with class uwaga § Liczbę odczytasz z właściwości length. ¦ The number is in the length property.
+? Który zapis zmieni kolor tła elementu `el`? ¦ Which code changes the background colour of element `el`?
++ `el.style.backgroundColor = "red";` § Nazwy z myślnikiem zapisuje się w JS wielką literą. ¦ Hyphenated names are written in camelCase in JS.
+- `el.style.background-color = "red";` § Myślnik zostanie odczytany jako odejmowanie. ¦ The hyphen is read as subtraction.
+- `el.backgroundColor = "red";` § Style są we właściwości style. ¦ Styles are in the style property.
+- `el.css("background", "red");` § Metoda css należy do jQuery. ¦ The css method belongs to jQuery.
+%dom (()=>{document.body.innerHTML='<b>x</b>';const el=document.querySelector('b');try{(0,eval)('window.el=document.querySelector("b");$'.replace(/&quot;/g,'"'))}catch(e){}return getComputedStyle(el).backgroundColor})() => rgb(255, 0, 0)
+@ JavaScript/dm2
+? Który zestaw poleceń doda na końcu listy `ul` nowy punkt? ¦ Which steps add a new item at the end of the list `ul`?
++ `createElement("li")`, potem `ul.appendChild(li)` ¦ `createElement("li")`, then `ul.appendChild(li)` § Najpierw tworzysz element, a potem dołączasz go do rodzica. ¦ First create the element, then attach it to its parent.
+- `createElement("li")` i nic więcej ¦ `createElement("li")` and nothing more § Element powstanie w pamięci, ale nie będzie go na stronie. ¦ The element exists in memory but is not on the page.
+- `ul.createChild("li")`, potem `ul.show()` ¦ `ul.createChild("li")`, then `ul.show()` § Takich metod nie ma w DOM. ¦ The DOM has no such methods.
+- `ul.removeChild(li)`, potem `ul.append()` ¦ `ul.removeChild(li)`, then `ul.append()` § removeChild usuwa element. ¦ removeChild removes an element.
+@ JavaScript/zd1
+? Jak poprawnie podpiąć funkcję `start` pod kliknięcie przycisku `btn`? ¦ How do you correctly attach the function `start` to a click on `btn`?
++ `btn.addEventListener("click", start);` § Podaje się samą nazwę funkcji, bez nawiasów. ¦ Give only the function name, without parentheses.
+- `btn.addEventListener("click", start());` § Nawiasy uruchomią funkcję od razu, a nie po kliknięciu. ¦ The parentheses run it at once, not on click.
+- `btn.addEventListener("onclick", start);` § Nazwa zdarzenia nie ma przedrostka on. ¦ The event name has no “on” prefix.
+- `btn.onclick("start");` § onclick to właściwość, a nie metoda. ¦ onclick is a property, not a method.
+%dom (()=>{document.body.innerHTML='<button>x</button>';const btn=document.querySelector('button');let n=0;const start=()=>{n++};try{$}catch(e){}const before=n;btn.click();return before+','+n})() => 0,1
+@ JavaScript/zd2
+? Co robi `event.preventDefault()` w obsłudze zdarzenia submit? ¦ What does `event.preventDefault()` do in a submit handler?
++ Wstrzymuje wysłanie formularza ¦ It stops the form from being sent § Można wtedy najpierw sprawdzić pola w skrypcie. ¦ You can then check the fields in the script first.
+- Czyści wszystkie pola formularza ¦ It clears all form fields § Czyści je metoda reset(). ¦ The reset() method clears them.
+- Zatrzymuje cały skrypt na stronie ¦ It stops the whole page script § Dalszy kod funkcji nadal się wykona. ¦ The rest of the function still runs.
+- Przywraca domyślne wartości pól ¦ It restores default field values § „Default” to tu domyślne działanie przeglądarki. ¦ “Default” here means the browser’s default action.
+@ JavaScript/fm1
+? Użytkownik wpisał 7 w pole `<input id="n">`. Co wypisze `document.getElementById("n").value + 1`? ¦ A user typed 7 into `<input id="n">`. What is `document.getElementById("n").value + 1`?
++ 71 § value to zawsze tekst, więc + łączy napisy. ¦ value is always text, so + joins strings.
+- 8 § Najpierw trzeba użyć Number() lub parseInt(). ¦ You need Number() or parseInt() first.
+- NaN § Łączenie tekstów nie daje NaN. ¦ Joining text does not give NaN.
+- 7 § Jedynka też zostanie dołączona. ¦ The 1 is appended too.
+%dom (()=>{document.body.innerHTML='<input id="n">';document.getElementById('n').value='7';return (document.getElementById("n").value+1)==='$'})() => true
+? Jak sprawdzić, czy pole wyboru `cb` typu checkbox jest zaznaczone? ¦ How do you check whether the checkbox `cb` is ticked?
++ `cb.checked` § To wartość true lub false. ¦ It is true or false.
+- `cb.value` § value checkboxa nie zmienia się po zaznaczeniu. ¦ A checkbox value does not change when ticked.
+- `cb.selected` § selected mają opcje listy select. ¦ selected belongs to options in a select list.
+- `cb.enabled` § Istnieje disabled, które mówi o blokadzie pola. ¦ There is disabled, which says the field is blocked.
+%dom (()=>{document.body.innerHTML='<input type="checkbox" checked>';const cb=document.querySelector('input');return $})() => true
+@ JavaScript/tm1
+? Co robi `setInterval(tik, 1000);`? ¦ What does `setInterval(tik, 1000);` do?
++ Wywołuje tik co sekundę aż do zatrzymania ¦ Calls tik every second until stopped § Czas podaje się w milisekundach, a zatrzymuje clearInterval. ¦ Time is in milliseconds, and clearInterval stops it.
+- Wywołuje tik jeden raz po sekundzie ¦ Calls tik once after one second § Tak działa setTimeout. ¦ That is setTimeout.
+- Wywołuje tik tysiąc razy od razu ¦ Calls tik a thousand times at once § 1000 to czas, a nie liczba powtórzeń. ¦ 1000 is time, not a count.
+- Wywołuje tik co tysiąc sekund ¦ Calls tik every thousand seconds § 1000 milisekund to jedna sekunda. ¦ 1000 milliseconds is one second.
+@ JavaScript/da1
+? Czym localStorage różni się od sessionStorage? ¦ How does localStorage differ from sessionStorage?
++ Dane zostają po zamknięciu przeglądarki ¦ Data remains after closing the browser § sessionStorage znika razem z kartą. ¦ sessionStorage disappears with the tab.
+- Dane są wysyłane do serwera z każdym żądaniem ¦ Data is sent to the server with every request § Tak działają ciasteczka. ¦ Cookies work that way.
+- Dane widzą wszystkie strony w internecie ¦ Data is visible to all websites § Dostęp ma tylko strona z tego samego źródła. ¦ Only pages from the same origin have access.
+- Dane mogą być dowolnym obiektem bez zamiany ¦ Data can be any object without conversion § Zapisuje się tylko tekst, więc obiekt trzeba zamienić na JSON. ¦ Only text is stored, so objects need JSON.
+? Jak zamienić obiekt na tekst JSON? ¦ How do you turn an object into JSON text?
++ `JSON.stringify(obj)` § Odwrotnie działa JSON.parse. ¦ JSON.parse does the reverse.
+- `JSON.parse(obj)` § parse zamienia tekst na obiekt. ¦ parse turns text into an object.
+- `obj.toString()` § Zwykły obiekt da tekst [object Object]. ¦ A plain object gives [object Object].
+- `JSON.toText(obj)` § Takiej metody nie ma. ¦ There is no such method.
+%js (obj=>$)({a:1}) => {"a":1}
+@ JavaScript/da2
+? Co wypisze kod? ¦ What does the code print?
+~js!
+try {
+  JSON.parse("{zle}");
+  console.log("A");
+} catch (e) {
+  console.log("B");
+} finally {
+  console.log("C");
+}
+~
++ B C § Błąd przerywa blok try, catch go obsługuje, a finally działa zawsze. ¦ The error stops try, catch handles it, and finally always runs.
+- A C § Wiersz z A jest po błędzie, więc się nie wykona. ¦ The line with A comes after the error, so it does not run.
+- B § finally wykonuje się także po obsłużeniu błędu. ¦ finally also runs after the error is handled.
+- A B C § Po błędzie program nie wraca do bloku try. ¦ After an error the program does not return to try.

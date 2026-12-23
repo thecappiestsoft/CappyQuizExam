@@ -1,0 +1,187 @@
+# Wspólne dla INF.03 i INF.04: podstawy informatyki
+= inf
+@ Python/systemy
+? Która liczba dziesiętna odpowiada liczbie dwójkowej 101101? ¦ Which decimal number equals binary 101101?
++ 45 § 32 + 8 + 4 + 1 = 45. ¦ 32 + 8 + 4 + 1 = 45.
+- 43 § 43 to 101011: przestawione jedynki na pozycjach 4 i 2. ¦ 43 is 101011: the ones for 4 and 2 are swapped.
+- 90 § To liczba dwa razy większa: liczenie potęg od 2¹ zamiast od 2⁰. ¦ Twice too much: powers counted from 2¹ instead of 2⁰.
+- 55 § 55 to szesnastkowe 2D odczytane błędnie albo zła suma potęg. ¦ This comes from adding the powers of two incorrectly.
+%js parseInt("101101",2)===$ => true
+? Liczba szesnastkowa 3F zapisana dwójkowo to ¦ Hexadecimal 3F written in binary is
++ 111111 § 3 = 0011, F = 1111, razem 00111111. ¦ 3 = 0011 and F = 1111, giving 00111111.
+- 110111 § To 37 szesnastkowo: cyfra F to 1111, a nie 0111. ¦ That is hex 37: digit F is 1111, not 0111.
+- 101111 § To 2F: cyfra 3 to 0011, a nie 0010. ¦ That is 2F: digit 3 is 0011, not 0010.
+- 111110 § To 3E: F ma na końcu jedynkę. ¦ That is 3E: F ends with a one.
+%js parseInt("$",2)===0x3F => true
+? Jaki zapis ma liczba −5 w ośmiobitowym kodzie uzupełnień do dwóch (U2)? ¦ How is −5 written in 8-bit two's complement?
++ 11111011 § 5 = 00000101, po odwróceniu bitów 11111010, a po dodaniu 1: 11111011. ¦ 5 = 00000101, inverted 11111010, plus 1 gives 11111011.
+- 11111010 § To odwrócone bity bez dodania jedynki. ¦ These are the inverted bits without adding one.
+- 10000101 § To zapis znak-moduł, a nie U2. ¦ This is sign-magnitude, not two's complement.
+- 00000101 § To +5: brakuje zmiany znaku. ¦ This is +5: the sign was not changed.
+%js ((-5)&255)===parseInt("$",2) => true
+? Jaki zakres liczb całkowitych można zapisać na 8 bitach w kodzie U2? ¦ What range of integers fits in 8 bits in two's complement?
++ od −128 do 127 ¦ −128 to 127 § Zero zajmuje jedno miejsce wśród liczb nieujemnych, stąd 127. ¦ Zero takes one place among the non-negative numbers, hence 127.
+- od −127 do 128 ¦ −127 to 128 § Granice są zamienione: ujemnych jest o jedną więcej. ¦ The limits are swapped: there is one more negative number.
+- od −255 do 255 ¦ −255 to 255 § To 511 wartości, a 8 bitów daje 256. ¦ That is 511 values, while 8 bits give 256.
+- od 0 do 255 ¦ 0 to 255 § To zakres liczb bez znaku. ¦ This is the unsigned range.
+? Ile wynosi suma dwójkowa 1011 + 110? ¦ What is the binary sum 1011 + 110?
++ 10001 § 11 + 6 = 17, czyli 10001. ¦ 11 + 6 = 17, which is 10001.
+- 1121 § To dodawanie dziesiętne: w systemie dwójkowym nie ma cyfry 2. ¦ That is decimal addition: binary has no digit 2.
+- 1101 § To wynik operacji XOR, czyli dodawania bez przeniesień. ¦ This is XOR, i.e. addition without carries.
+- 10011 § To 19: przeniesienie policzone o raz za dużo. ¦ That is 19: one carry too many.
+%js 11+6===parseInt("$",2) => true
+? Jaki jest wynik operacji AND na liczbach 1100 i 1010? ¦ What is the result of 1100 AND 1010?
++ 1000 § Jedynka zostaje tylko tam, gdzie obie liczby mają 1. ¦ A one remains only where both numbers have 1.
+- 1110 § To wynik OR. ¦ This is the result of OR.
+- 0110 § To wynik XOR. ¦ This is the result of XOR.
+- 0111 § To wynik NAND. ¦ This is the result of NAND.
+%js (12&10)===parseInt("$",2) => true
+? Ile różnych wartości można zapisać na 10 bitach? ¦ How many different values can 10 bits hold?
++ 1024 § 2¹⁰ = 1024. ¦ 2¹⁰ = 1024.
+- 1023 § 1023 to największa liczba, ale jest jeszcze zero. ¦ 1023 is the largest number, but zero counts too.
+- 512 § To 2⁹, czyli wartości na 9 bitach. ¦ That is 2⁹, the values of 9 bits.
+- 100 § To 10², a podstawą jest 2. ¦ That is 10², but the base is 2.
+%js 2**10===$ => true
+@ https://app.cappysoft.pl/KapiSimCPU/|KapiSimCPU: zobacz, jak pracuje procesor|KapiSimCPU: see how a processor works
+? Która część procesora wykonuje dodawanie i operacje logiczne? ¦ Which part of a CPU performs addition and logical operations?
++ Jednostka arytmetyczno-logiczna ¦ The arithmetic logic unit § W skrócie ALU: dostaje dane z rejestrów i oddaje wynik. ¦ ALU for short: it takes data from registers and returns the result.
+- Licznik kolejnych rozkazów programu ¦ The program instruction counter § Licznik przechowuje adres następnego rozkazu. ¦ It holds the address of the next instruction.
+- Jednostka sterująca ¦ The control unit § Sterująca dekoduje rozkazy i kieruje pracą, ale sama nie liczy. ¦ It decodes instructions and directs work but does not calculate.
+- Pamięć podręczna ¦ The cache memory § Pamięć podręczna tylko przechowuje często używane dane. ¦ Cache only stores frequently used data.
+? Jaka jest kolejność kroków w cyklu rozkazowym procesora? ¦ What is the order of steps in the CPU instruction cycle?
++ pobranie, dekodowanie, wykonanie ¦ fetch, decode, execute § Rozkaz trzeba najpierw pobrać z pamięci i rozpoznać. ¦ An instruction must first be fetched from memory and recognised.
+- dekodowanie, pobranie, wykonanie ¦ decode, fetch, execute § Nie da się rozpoznać rozkazu, którego jeszcze nie pobrano. ¦ You cannot decode an instruction that was not fetched yet.
+- pobranie, wykonanie, dekodowanie ¦ fetch, execute, decode § Procesor musi wiedzieć, co wykonać, zanim to zrobi. ¦ The CPU must know what to do before doing it.
+- wykonanie, pobranie, dekodowanie ¦ execute, fetch, decode § Bez pobrania nie ma czego wykonać. ¦ Without fetching there is nothing to execute.
+? Która pamięć traci zawartość po wyłączeniu zasilania? ¦ Which memory loses its contents when power is switched off?
++ RAM § To pamięć ulotna: przechowuje programy i dane podczas pracy. ¦ It is volatile: it holds programs and data while running.
+- SSD § Dysk SSD używa pamięci flash, która trzyma dane bez prądu. ¦ An SSD uses flash memory, which keeps data without power.
+- ROM § ROM trzyma na stałe na przykład program startowy. ¦ ROM permanently holds, for example, the boot program.
+- HDD § Dysk magnetyczny zachowuje dane po wyłączeniu. ¦ A magnetic disk keeps data after power-off.
+? Uszereguj pamięci od najszybszej do najwolniejszej. ¦ Order these memories from fastest to slowest.
++ rejestry, cache, RAM, SSD ¦ registers, cache, RAM, SSD § Im bliżej jednostki obliczeniowej, tym szybciej i mniej miejsca. ¦ The closer to the core, the faster and the smaller.
+- cache, rejestry, RAM, SSD ¦ cache, registers, RAM, SSD § Rejestry są w samym rdzeniu, więc są szybsze od cache. ¦ Registers sit inside the core, so they beat cache.
+- RAM, cache, rejestry, SSD ¦ RAM, cache, registers, SSD § RAM leży poza procesorem i jest wolniejszy od cache. ¦ RAM is outside the CPU and slower than cache.
+- rejestry, RAM, cache, SSD ¦ registers, RAM, cache, SSD § Cache powstał właśnie po to, by nie czekać na RAM. ¦ Cache exists precisely to avoid waiting for RAM.
+? Komputer przy wielu otwartych programach ciągle odczytuje dysk i zwalnia. Co pomoże najbardziej? ¦ With many programs open, a computer keeps reading the disk and slows down. What helps most?
++ Dołożenie pamięci RAM ¦ Adding more RAM § Gdy RAM się kończy, system przenosi dane do pliku stronicowania na dysku. ¦ When RAM runs out, the system moves data to a page file on disk.
+- Szybsza karta sieciowa ¦ A faster network card § Sieć nie ma wpływu na brak pamięci. ¦ The network does not affect a lack of memory.
+- Monitor o wyższym odświeżaniu ¦ A monitor with a higher refresh rate § Odświeżanie poprawia płynność obrazu, a nie wydajność. ¦ Refresh rate improves smoothness, not performance.
+- Mocniejszy zasilacz ¦ A stronger power supply § Zasilacz nie przyspiesza komputera, który działa stabilnie. ¦ It does not speed up a computer that already runs stably.
+? Ile bajtów ma 1 MiB? ¦ How many bytes are in 1 MiB?
++ 1 048 576 § MiB to 1024 × 1024 bajty. ¦ A MiB is 1024 × 1024 bytes.
+- 1 000 000 § Tyle ma 1 MB w układzie dziesiętnym. ¦ That is 1 MB in the decimal system.
+- 1 024 000 § To 1000 × 1024: pomieszanie obu układów. ¦ That is 1000 × 1024: both systems mixed.
+- 8 388 608 § To liczba bitów, a nie bajtów. ¦ That is the number of bits, not bytes.
+@ Django/http
+? Plik ma 100 MB, a łącze pobiera z prędkością 80 Mb/s. Ile co najmniej potrwa pobieranie? ¦ A file has 100 MB and the link downloads at 80 Mb/s. What is the minimum download time?
++ 10 sekund ¦ 10 seconds § 100 MB × 8 = 800 Mb, a 800 : 80 = 10. ¦ 100 MB × 8 = 800 Mb, and 800 / 80 = 10.
+- 1,25 sekundy ¦ 1.25 seconds § Pominięte przeliczenie bajtów na bity. ¦ Bytes were not converted to bits.
+- 8 sekund ¦ 8 seconds § To odwrotne dzielenie: liczy się 800 : 80. ¦ The division is wrong: it should be 800 / 80.
+- 80 sekund ¦ 80 seconds § To sama prędkość łącza, a nie czas. ¦ This is just the link speed, not a time.
+%js 100*8/80===parseFloat("$".replace(",",".")) => true
+? Który protokół zamienia nazwę domeny na adres IP? ¦ Which protocol turns a domain name into an IP address?
++ DNS § Serwer DNS odpowiada na pytanie o adres dla podanej nazwy. ¦ A DNS server answers with the address for a given name.
+- DHCP § DHCP przydziela komputerom adresy w sieci. ¦ DHCP assigns addresses to computers in a network.
+- ARP § ARP szuka adresu MAC dla znanego adresu IP. ¦ ARP finds the MAC address for a known IP address.
+- FTP § FTP przesyła pliki. ¦ FTP transfers files.
+? Na którym porcie domyślnie działa HTTPS? ¦ Which port does HTTPS use by default?
++ 443 § Przeglądarka używa go, gdy adres zaczyna się od https://. ¦ The browser uses it when the address starts with https://.
+- 80 § To port zwykłego HTTP, bez szyfrowania. ¦ This is the port of plain, unencrypted HTTP.
+- 22 § To port SSH. ¦ This is the SSH port.
+- 3306 § To domyślny port MySQL i MariaDB. ¦ This is the default MySQL and MariaDB port.
+? Co wyróżnia protokół UDP na tle TCP? ¦ What sets UDP apart from TCP?
++ Nie potwierdza odebrania danych ¦ It does not confirm delivery § Dzięki temu jest szybki, na przykład w rozmowach głosowych. ¦ That makes it fast, for example for voice calls.
+- Najpierw nawiązuje połączenie ¦ It sets up a connection first § Połączenie w trzech krokach nawiązuje TCP. ¦ The three-step handshake belongs to TCP.
+- Zachowuje kolejność pakietów ¦ It keeps packets in order § Kolejności pilnuje TCP. ¦ TCP takes care of the order.
+- Szyfruje przesyłane dane ¦ It encrypts the data sent § Szyfrowanie zapewnia TLS, a nie sam UDP. ¦ Encryption comes from TLS, not from UDP itself.
+? W której topologii awaria centralnego przełącznika odcina wszystkie komputery? ¦ In which topology does a failure of the central switch cut off all computers?
++ Gwiazdy ¦ Star § Każdy komputer łączy się tylko z punktem centralnym. ¦ Each computer connects only to the central point.
+- Magistrali ¦ Bus § Tu wszyscy korzystają ze wspólnego kabla, bez punktu centralnego. ¦ Here everyone shares one cable, with no central point.
+- Pierścienia ¦ Ring § W pierścieniu komputery łączą się z sąsiadami. ¦ In a ring, computers connect to their neighbours.
+- Pełnej siatki ¦ Full mesh § Siatka ma wiele połączeń zapasowych. ¦ A mesh has many backup links.
+? Który adres IPv4 należy do puli prywatnej? ¦ Which IPv4 address belongs to a private range?
++ 172.20.5.1 § Prywatne są adresy od 172.16.0.0 do 172.31.255.255. ¦ Addresses from 172.16.0.0 to 172.31.255.255 are private.
+- 172.32.5.1 § Pula kończy się na 172.31, więc to już adres publiczny. ¦ The range ends at 172.31, so this one is public.
+- 192.186.1.1 § Przestawione cyfry: prywatna jest pula 192.168. ¦ Swapped digits: the private range is 192.168.
+- 11.0.0.1 § Prywatna jest pula 10.0.0.0/8, a nie 11. ¦ The private range is 10.0.0.0/8, not 11.
+%js (([a,b])=>a==10||(a==172&&b>15&&b<32)||(a==192&&b==168))("$".split(".")) => true
+? Co opisuje upload łącza internetowego? ¦ What does the upload of an internet link describe?
++ Szybkość wysyłania danych do sieci ¦ How fast data is sent to the network § Od niej zależy na przykład wysyłanie filmu na serwer. ¦ It matters, for example, when sending a video to a server.
+- Szybkość pobierania danych z sieci ¦ How fast data is received from the network § Pobieranie to download. ¦ Receiving is called download.
+- Opóźnienie odpowiedzi serwera ¦ The delay of a server reply § Opóźnienie to ping (latency). ¦ Delay is called ping or latency.
+- Miesięczny limit transferu danych ¦ The monthly data allowance § Limit to warunek umowy, a nie szybkość. ¦ An allowance is a contract term, not a speed.
+? Na czym polega transmisja asynchroniczna? ¦ What characterises asynchronous transmission?
++ Dane mają znaki startu i stopu ¦ Data carries start and stop bits § Odbiornik rozpoznaje początek każdej porcji bez wspólnego zegara. ¦ The receiver detects the start of each portion without a shared clock.
+- Obie strony mają wspólny zegar ¦ Both sides share a clock § Wspólny takt to cecha transmisji synchronicznej. ¦ A shared clock is a feature of synchronous transmission.
+- Dane płyną tylko w jedną stronę ¦ Data flows one way only § Kierunek opisują pojęcia simpleks i dupleks. ¦ Direction is described by simplex and duplex.
+- Dane są wysyłane bez podziału ¦ Data is sent undivided § Dane są właśnie dzielone na małe porcje. ¦ On the contrary, data is split into small portions.
+@ https://cert.pl/|CERT Polska: zagrożenia w sieci|CERT Polska: online threats
+? Program zaszyfrował pliki firmy i żąda zapłaty za klucz. Co to za złośliwe oprogramowanie? ¦ A program has encrypted company files and demands payment for a key. What malware is it?
++ Ransomware § Nazwa pochodzi od okupu; najlepszą ochroną jest kopia zapasowa poza siecią. ¦ Named after ransom; an offline backup is the best protection.
+- Spyware § Spyware po cichu zbiera dane i niczego nie szyfruje. ¦ Spyware quietly collects data and encrypts nothing.
+- Adware § Adware wyświetla reklamy. ¦ Adware displays adverts.
+- Keylogger § Keylogger zapisuje naciśnięte klawisze. ¦ A keylogger records pressed keys.
+? Czym robak komputerowy różni się od wirusa? ¦ How does a computer worm differ from a virus?
++ Rozprzestrzenia się samodzielnie ¦ It spreads on its own § Nie potrzebuje pliku nosiciela ani kliknięcia użytkownika. ¦ It needs no host file and no user click.
+- Udaje przydatny program z internetu ¦ It pretends to be a useful program § Tak działa koń trojański. ¦ That is how a Trojan horse works.
+- Wymaga pliku nosiciela ¦ It requires a host file § To cecha wirusa. ¦ That is a feature of a virus.
+- Działa tylko w pamięci ROM ¦ It works only in ROM § ROM nie jest miejscem działania robaków. ¦ Worms do not live in ROM.
+? Przestępca wysyła mail udający bank i prowadzi do fałszywej strony logowania. Jak nazywa się ten atak? ¦ A criminal sends an email pretending to be a bank, leading to a fake login page. What is this attack called?
++ Phishing § Ofiara sama podaje dane, więc zawsze sprawdź adres strony. ¦ Victims hand over data themselves, so always check the address.
+- DDoS § DDoS zalewa serwer ruchem, żeby przestał działać. ¦ DDoS floods a server with traffic to bring it down.
+- Brute force § To zgadywanie hasła przez próbowanie kolejnych kombinacji. ¦ This is guessing a password by trying combinations.
+- Sniffing § To podsłuchiwanie ruchu w sieci. ¦ This is eavesdropping on network traffic.
+? Tysiące przejętych komputerów naraz wysyłają żądania do jednego serwera. Co to za atak? ¦ Thousands of hijacked computers send requests to one server at once. What attack is it?
++ DDoS § To rozproszona odmowa usługi: serwer nie nadąża odpowiadać. ¦ Distributed denial of service: the server cannot keep up.
+- Phishing § Phishing wyłudza dane od ludzi. ¦ Phishing tricks people into giving data.
+- Man in the middle § Tu atakujący pośredniczy między dwiema stronami. ¦ Here the attacker sits between two parties.
+- SQL injection § To wstrzyknięcie własnego kodu do zapytania. ¦ This injects code into a database query.
+? Które hasło najtrudniej złamać? ¦ Which password is the hardest to crack?
++ kajak-Trzy-chmury-9-lamp ¦ kayak-Three-clouds-9-lamps § O sile decyduje głównie długość i brak związku z użytkownikiem. ¦ Strength comes mainly from length and no link to the user.
+- P@$$w0rd ¦ P@$$w0rd § Znane zamiany liter są w każdym słowniku ataków. ¦ Well-known letter swaps are in every attack dictionary.
+- Warszawa2026! ¦ Warsaw2026! § Miasto, rok i wykrzyknik to jeden z pierwszych sprawdzanych wzorów. ¦ City, year and exclamation mark is one of the first patterns tried.
+- xK9#q ¦ xK9#q § Losowe, ale tylko 5 znaków da się szybko sprawdzić. ¦ Random, but 5 characters can be tried quickly.
+? Na czym polega uwierzytelnianie dwuskładnikowe (2FA)? ¦ What is two-factor authentication (2FA)?
++ Na potwierdzeniu dwoma różnymi rodzajami dowodu ¦ Confirming with two different kinds of proof § Na przykład coś, co wiesz (hasło), i coś, co masz (telefon). ¦ For example something you know (password) and something you have (phone).
+- Na podaniu tego samego hasła dwa razy ¦ Typing the same password twice § To chroni tylko przed literówką. ¦ That only protects against typos.
+- Na logowaniu na dwóch różnych urządzeniach naraz ¦ Logging in on two different devices at the same time § Liczba urządzeń nie ma tu znaczenia. ¦ The number of devices does not matter.
+- Na zmianie hasła co dwa miesiące ¦ Changing the password every two months § Zmiana hasła nie dodaje drugiego składnika. ¦ Changing a password adds no second factor.
+? Zasada kopii zapasowych 3-2-1 oznacza ¦ The 3-2-1 backup rule means
++ 3 kopie, 2 rodzaje nośników, 1 poza siedzibą ¦ 3 copies, 2 kinds of media, 1 off-site § Pożar, kradzież lub ransomware nie zniszczy wtedy wszystkiego. ¦ Fire, theft or ransomware then cannot destroy everything.
+- 3 dyski, 2 komputery, 1 administrator ¦ 3 disks, 2 computers, 1 administrator § Reguła nie mówi o ludziach ani o liczbie komputerów. ¦ The rule says nothing about people or computers.
+- 3 kopie na dzień, 2 na tydzień, 1 na rok ¦ 3 copies a day, 2 a week, 1 a year § Reguła nie określa częstotliwości. ¦ The rule does not set the frequency.
+- 3 lata przechowywania, 2 hasła, 1 serwer ¦ 3 years of storage, 2 passwords, 1 server § To przypadkowe liczby, a jeden serwer to za mało. ¦ These are random numbers, and one server is too few.
+@ https://uodo.gov.pl/|Urząd Ochrony Danych Osobowych|Personal Data Protection Office (Poland)
+? Która informacja jest daną osobową? ¦ Which piece of information is personal data?
++ Adres e-mail z imieniem i nazwiskiem ¦ An email address with a first and last name § Dana osobowa pozwala zidentyfikować konkretną osobę. ¦ Personal data lets you identify a specific person.
+- Adres siedziby dużej spółki akcyjnej ¦ The office address of a large joint-stock company § RODO chroni osoby fizyczne, a nie firmy. ¦ GDPR protects people, not companies.
+- Średnia ocen całej szkoły ¦ The average grade of a whole school § Z takiej średniej nie da się wskazać osoby. ¦ You cannot identify a person from this average.
+- Liczba odsłon strony w miesiącu ¦ Monthly page views of a website § To statystyka bez związku z konkretną osobą. ¦ This is a statistic not linked to anyone.
+? Kto w Polsce rozpatruje skargi na niezgodne z prawem przetwarzanie danych osobowych? ¦ Who in Poland handles complaints about unlawful processing of personal data?
++ Prezes UODO ¦ The President of UODO § Urząd Ochrony Danych Osobowych nadzoruje stosowanie RODO. ¦ The Personal Data Protection Office supervises GDPR.
+- Prezes UOKiK ¦ The President of UOKiK § UOKiK chroni konkurencję i konsumentów. ¦ UOKiK protects competition and consumers.
+- Rzecznik Patentowy ¦ A patent attorney § Zajmuje się patentami i znakami towarowymi. ¦ They deal with patents and trademarks.
+- Dyrektor CKE ¦ The Director of CKE § CKE organizuje egzaminy. ¦ CKE organises examinations.
+@ HTML/dw1
+? Cztery zasady WCAG mówią, że treść ma być ¦ The four WCAG principles say that content must be
++ postrzegalna, funkcjonalna, zrozumiała, solidna ¦ perceivable, operable, understandable, robust § Po angielsku tworzą skrót POUR. ¦ Together they form the acronym POUR.
+- szybka, bezpieczna, ładna, darmowa ¦ fast, secure, attractive, free § To zalety strony, ale nie zasady dostępności. ¦ These are good features but not accessibility principles.
+- kontrastowa, kolorowa, animowana, dostosowana ¦ contrasting, colourful, animated, adaptive § Animacje i kolor mogą nawet utrudniać dostęp. ¦ Animation and colour may even hinder access.
+- legalna, aktualna, unikalna, płatna ¦ legal, current, unique, paid § WCAG nie dotyczy praw autorskich ani opłat. ¦ WCAG is not about copyright or fees.
+? Jaki najmniejszy kontrast zwykłego tekstu do tła wymaga WCAG na poziomie AA? ¦ What minimum contrast between normal text and background does WCAG level AA require?
++ 4,5 : 1 ¦ 4.5 : 1 § Dla dużego tekstu wystarczy 3 : 1. ¦ For large text, 3 : 1 is enough.
+- 3 : 1 § Ten próg dotyczy dużego tekstu i elementów interfejsu. ¦ This limit applies to large text and interface elements.
+- 7 : 1 § To wymaganie wyższego poziomu, AAA. ¦ This is required by the higher level, AAA.
+- 21 : 1 § To kontrast czerni i bieli, czyli maksimum. ¦ This is black on white, the maximum.
+@ https://www.pkn.pl/|Polski Komitet Normalizacyjny|Polish Committee for Standardization
+? Co oznacza zapis PN-EN ISO przy numerze normy? ¦ What does PN-EN ISO before a standard number mean?
++ Polskie wydanie europejskiej wersji normy międzynarodowej ¦ The Polish edition of a European version of an international standard § PN to norma polska, EN europejska, ISO międzynarodowa. ¦ PN is Polish, EN European and ISO international.
+- Norma polska wysłana dopiero do oceny w Europie ¦ A Polish standard only submitted for review in Europe § Kolejność jest odwrotna: norma międzynarodowa trafia do krajów. ¦ It is the other way round: an international standard is adopted by countries.
+- Norma obowiązująca wyłącznie polskie urzędy i szkoły państwowe ¦ A standard binding only on Polish public offices and state-run schools § Normy są zasadniczo dobrowolne i nie dotyczą tylko urzędów. ¦ Standards are generally voluntary and not just for offices.
+- Dawny polski zapis wycofany po wejściu do Unii ¦ An old Polish notation withdrawn after joining the EU § To właśnie zapis stosowany obecnie. ¦ This is the notation used today.
+? Która cecha dotyczy normy w rozumieniu polskiej ustawy o normalizacji? ¦ Which statement is true of a standard under the Polish Standardization Act?
++ Jej stosowanie jest dobrowolne ¦ Its use is voluntary § Norma staje się wiążąca dopiero przez przepis lub umowę. ¦ It becomes binding only through a regulation or contract.
+- Uchwala ją Sejm ¦ It is passed by parliament § Normy zatwierdza jednostka normalizacyjna, w Polsce PKN. ¦ Standards are approved by a standards body, in Poland PKN.
+- Obowiązuje tylko przez rok ¦ It is valid for one year only § Norma działa do wycofania lub zastąpienia. ¦ A standard stays valid until withdrawn or replaced.
+- Zastępuje licencję na program ¦ It replaces a software licence § Licencja to umowa o korzystanie z utworu. ¦ A licence is an agreement on using a work.

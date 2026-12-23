@@ -1,0 +1,84 @@
+# INF.03: administrowanie bazami danych
+= dba
+@ Bazy-Danych/xampp
+? Które moduły trzeba uruchomić w panelu XAMPP, żeby otworzyć phpMyAdmin i pracować na bazie? ¦ Which XAMPP modules must run to open phpMyAdmin and work with a database?
++ Apache i MySQL ¦ Apache and MySQL § phpMyAdmin to strona w PHP (Apache), a dane trzyma serwer bazy (MySQL/MariaDB). ¦ phpMyAdmin is a PHP site (Apache), and data sits in the database server (MySQL/MariaDB).
+- Tylko MySQL ¦ MySQL only § Bez Apache nie otworzy się strona phpMyAdmin. ¦ Without Apache the phpMyAdmin page will not open.
+- FileZilla i MySQL ¦ FileZilla and MySQL § FileZilla to serwer FTP, zbędny do phpMyAdmin. ¦ FileZilla is an FTP server, not needed here.
+- Tomcat i Mercury ¦ Tomcat and Mercury § Tomcat obsługuje Javę, a Mercury pocztę. ¦ Tomcat runs Java, and Mercury handles email.
+@ Bazy-Danych/klient
+? Które polecenie w konsoli MariaDB wybiera bazę, na której będą działać kolejne zapytania? ¦ Which MariaDB console command selects the database for the next queries?
++ `USE sklep;` § Bez wybranej bazy zapytanie zgłosi „No database selected”. ¦ Without it, queries report “No database selected”.
+- `SHOW DATABASES;` § To tylko lista baz. ¦ This only lists databases.
+- `SELECT sklep;` § SELECT szuka kolumny o tej nazwie. ¦ SELECT looks for a column of that name.
+- `CREATE DATABASE sklep;` § Tworzy bazę, ale jej nie wybiera. ¦ It creates a database without selecting it.
+%sql CREATE DATABASE IF NOT EXISTS kq_inna; $; SELECT DATABASE() => sklep
+? Które polecenie pokaże nazwy i typy kolumn tabeli `klienci`? ¦ Which command shows the names and types of columns in `klienci`?
++ `DESCRIBE klienci;` § Skrót to DESC klienci; widać też klucze i NULL. ¦ DESC klienci is the short form; it also shows keys and NULL.
+- `SELECT * FROM klienci;` § Pokazuje dane, a nie typy kolumn. ¦ It shows data, not column types.
+- `SHOW TABLES;` § Pokazuje tylko nazwy tabel. ¦ It shows only table names.
+- `EXPLAIN SELECT 1;` § Pokazuje plan wykonania zapytania. ¦ It shows how a query will be executed.
+@ Bazy-Danych/dump
+? Które polecenie w wierszu poleceń systemu zapisze kopię bazy `sklep` do pliku? ¦ Which system command line saves a backup of the database `sklep` to a file?
++ `mysqldump -u root sklep > kopia.sql` § mysqldump wypisuje polecenia SQL, a znak > zapisuje je do pliku. ¦ mysqldump prints SQL commands, and > writes them to a file.
+- `mysql -u root sklep < kopia.sql` § To odtworzenie bazy z pliku. ¦ This restores the database from a file.
+- `mysqldump -u root sklep < kopia.sql` § Zły kierunek: < czyta z pliku. ¦ Wrong direction: < reads from a file.
+- `mysqlcheck -u root sklep > kopia.sql` § mysqlcheck sprawdza i naprawia tabele. ¦ mysqlcheck checks and repairs tables.
+@ Bazy-Danych/import
+? Jak odtworzyć bazę `sklep` z pliku `kopia.sql` w wierszu poleceń? ¦ How do you restore the database `sklep` from `kopia.sql` on the command line?
++ `mysql -u root sklep < kopia.sql` § Klient mysql wykonuje polecenia odczytane z pliku. ¦ The mysql client runs the commands read from the file.
+- `mysql -u root sklep > kopia.sql` § Znak > nadpisałby plik kopii. ¦ The > sign would overwrite the backup file.
+- `mysqldump -u root sklep > kopia.sql` § To zrobiłoby nową kopię w miejscu starej. ¦ This would make a new backup over the old one.
+- `mysqladmin -u root create kopia.sql` § To próba utworzenia bazy o takiej nazwie. ¦ This tries to create a database with that name.
+? W phpMyAdmin chcesz wczytać do tabeli dane z pliku CSV. Której zakładki użyć? ¦ In phpMyAdmin you want to load data from a CSV file into a table. Which tab do you use?
++ Import ¦ Import § Trzeba wskazać plik, separator i ewentualnie pominąć nagłówek. ¦ Choose the file, the separator and whether to skip the header.
+- Eksport ¦ Export § Eksport zapisuje dane z bazy do pliku. ¦ Export saves data from the database to a file.
+- Struktura ¦ Structure § Struktura pokazuje kolumny i ich typy. ¦ Structure shows columns and types.
+- Uprawnienia ¦ Privileges § Uprawnienia dotyczą kont użytkowników. ¦ Privileges concern user accounts.
+? Kopia bazy ma zawierać tylko budowę tabel, bez danych. Co wybrać przy eksporcie? ¦ A backup must contain only the table structure, without data. What do you choose when exporting?
++ Tylko strukturę ¦ Structure only § Plik będzie miał CREATE TABLE bez INSERT. ¦ The file will have CREATE TABLE without INSERT.
+- Tylko dane ¦ Data only § Plik miałby same polecenia INSERT. ¦ The file would hold only INSERT commands.
+- Strukturę i dane ¦ Structure and data § To pełna kopia, z danymi. ¦ That is a full backup including data.
+- Format CSV ¦ CSV format § CSV zawiera same dane, bez typów i kluczy. ¦ CSV holds data only, without types or keys.
+@ Bazy-Danych/u1
+? Które polecenie utworzy konto `ola` z hasłem, używane tylko na tym samym komputerze co serwer? ¦ Which command creates the account `ola` with a password, usable only on the server machine itself?
++ `CREATE USER 'ola'@'localhost' IDENTIFIED BY 'Haslo1';` § Po znaku @ podaje się, skąd wolno się łączyć. ¦ After @ comes the place from which connections are allowed.
+- `CREATE USER 'ola'@'%' IDENTIFIED BY 'Haslo1';` § Znak % pozwala łączyć się z dowolnego adresu. ¦ The % sign allows connections from any address.
+- `ADD USER 'ola'@'localhost' PASSWORD 'Haslo1';` § Polecenia ADD USER nie ma. ¦ There is no ADD USER command.
+- `INSERT USER 'ola' INTO localhost;` § INSERT dodaje wiersze do tabel. ¦ INSERT adds rows to tables.
+%sql DROP USER IF EXISTS 'ola'@'localhost','ola'@'%'; $; SELECT Host FROM mysql.user WHERE User='ola'; DROP USER IF EXISTS 'ola'@'localhost','ola'@'%' => localhost
+@ Bazy-Danych/u2
+? Które polecenie pozwoli użytkownikowi `ola` tylko czytać dane z bazy `sklep`? ¦ Which command lets the user `ola` only read data in the database `sklep`?
++ `GRANT SELECT ON sklep.* TO 'ola'@'localhost';` § SELECT to prawo do odczytu, a sklep.* oznacza wszystkie tabele bazy. ¦ SELECT is the right to read, and sklep.* means all its tables.
+- `GRANT ALL ON sklep.* TO 'ola'@'localhost';` § ALL pozwala też zmieniać i usuwać. ¦ ALL also allows changing and deleting.
+- `GRANT USAGE ON sklep.* TO 'ola'@'localhost';` § USAGE oznacza brak uprawnień poza logowaniem. ¦ USAGE means no privileges beyond logging in.
+- `REVOKE SELECT ON sklep.* FROM 'ola'@'localhost';` § REVOKE odbiera uprawnienia. ¦ REVOKE takes privileges away.
+? Które polecenie odbierze użytkownikowi `ola` prawo usuwania wierszy w bazie `sklep`? ¦ Which command takes away the right of `ola` to delete rows in `sklep`?
++ `REVOKE DELETE ON sklep.* FROM 'ola'@'localhost';` § REVOKE używa słowa FROM, a GRANT słowa TO. ¦ REVOKE uses FROM, while GRANT uses TO.
+- `GRANT DELETE ON sklep.* TO 'ola'@'localhost';` § GRANT nadaje uprawnienia. ¦ GRANT gives privileges.
+- `DROP DELETE ON sklep.* FROM 'ola'@'localhost';` § DROP nie działa na uprawnienia. ¦ DROP does not work on privileges.
+- `DELETE FROM sklep WHERE user = 'ola';` § To próba usunięcia wierszy z tabeli. ¦ This tries to delete rows from a table.
+@ Bazy-Danych/u3
+? Aplikacja sklepu łączy się z bazą na koncie `root`. Dlaczego to zły pomysł? ¦ A shop application connects to the database as `root`. Why is this a bad idea?
++ Błąd w aplikacji da wtedy pełną władzę nad serwerem ¦ A bug in the app would then give full control over the server § Zasada najmniejszych uprawnień: konto ma tylko to, czego potrzebuje. ¦ Least privilege: an account gets only what it needs.
+- Konto root działa wolniej niż zwykłe konta ¦ The root account works more slowly than others § Szybkość nie zależy od nazwy konta. ¦ Speed does not depend on the account name.
+- Konto root nie może czytać tabel należących do aplikacji ¦ The root account is not able to read tables that belong to the app § Root może czytać wszystko i właśnie to jest groźne. ¦ Root can read everything, which is the danger.
+- PHP nie pozwala łączyć się jako root ¦ PHP does not allow connecting as root § Technicznie to działa, dlatego łatwo o ten błąd. ¦ It technically works, which is why people do it.
+@ Bazy-Danych/ark2
+? Które polecenie sprawdzi, czy tabela `klienci` nie jest uszkodzona? ¦ Which command checks whether the table `klienci` is damaged?
++ `CHECK TABLE klienci;` § W kolumnie Msg_text zobaczysz OK albo opis błędu. ¦ The Msg_text column shows OK or an error description.
+- `REPAIR TABLE klienci;` § REPAIR próbuje naprawić tabelę (na przykład MyISAM), a nie tylko sprawdzić. ¦ REPAIR tries to fix a table (e.g. MyISAM), not just check it.
+- `OPTIMIZE TABLE klienci;` § OPTIMIZE porządkuje miejsce na dysku. ¦ OPTIMIZE tidies disk space.
+- `SHOW TABLE klienci;` § Takiej składni nie ma; istnieje SHOW TABLES. ¦ There is no such syntax; SHOW TABLES exists.
+? Które polecenie cofnie zmiany z trwającej transakcji? ¦ Which command undoes the changes of the current transaction?
++ `ROLLBACK;` § Działa tylko do chwili zatwierdzenia transakcji. ¦ It works only until the transaction is committed.
+- `COMMIT;` § COMMIT zatwierdza zmiany na stałe. ¦ COMMIT makes the changes permanent.
+- `UNDO;` § W SQL nie ma polecenia UNDO. ¦ SQL has no UNDO command.
+- `START TRANSACTION;` § Rozpoczyna transakcję. ¦ It starts a transaction.
+%sql START TRANSACTION; DELETE FROM ksiazki; $; ROLLBACK; SELECT COUNT(*) FROM ksiazki => 6
+@ Bazy-Danych/dump
+? Jak najlepiej sprawdzić, czy kopia zapasowa bazy jest przydatna? ¦ What is the best way to check that a database backup is usable?
++ Odtworzyć ją na bazie testowej ¦ Restore it to a test database § Tylko udane odtworzenie dowodzi, że kopia działa. ¦ Only a successful restore proves the backup works.
+- Sprawdzić, czy plik istnieje ¦ Check that the file exists § Plik może być pusty lub przerwany w połowie. ¦ The file may be empty or cut in half.
+- Porównać nazwę pliku z datą ¦ Compare the file name with the date § Nazwa nic nie mówi o zawartości. ¦ The name says nothing about the content.
+- Odtworzyć ją na działającej bazie ¦ Restore it over the live database § Uszkodzona kopia zniszczyłaby prawdziwe dane. ¦ A broken backup would destroy real data.

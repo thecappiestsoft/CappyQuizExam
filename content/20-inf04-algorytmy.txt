@@ -1,0 +1,142 @@
+# INF.04: algorytmy i struktury danych
+= algo
+@ Algorytmy/alg-cechy
+? Co oznacza, że algorytm jest **skończony**? ¦ What does it mean that an algorithm is **finite**?
++ Zatrzyma się po pewnej liczbie kroków ¦ It stops after some number of steps § Dla każdych poprawnych danych musi dojść do końca. ¦ It must finish for all valid data.
+- Został już w całości zaprogramowany ¦ It has been fully programmed § Algorytm może istnieć bez programu. ¦ An algorithm can exist without a program.
+- Daje ten sam wynik dla każdych danych ¦ It gives the same result for any data § Wynik zależy od danych wejściowych. ¦ The result depends on the input.
+- Działa dla dowolnie dużej liczby danych ¦ It works for any amount of data § To uniwersalność, a nie skończoność. ¦ That is generality, not finiteness.
+@ Algorytmy/sl-bloki
+? Co w schemacie blokowym oznacza romb? ¦ What does a diamond mean in a flowchart?
++ Decyzję z warunkiem ¦ A decision with a condition § Wychodzą z niego dwie drogi: tak i nie. ¦ Two paths leave it: yes and no.
+- Wczytanie lub wypisanie danych ¦ Reading or printing data § To równoległobok. ¦ That is a parallelogram.
+- Wykonanie obliczenia ¦ Performing a calculation § To prostokąt. ¦ That is a rectangle.
+- Początek lub koniec ¦ The start or the end § To owal. ¦ That is an oval.
+@ Algorytmy/si-petla
+? Co obliczy ten algorytm dla a = 48 i b = 18? ¦ What does this algorithm calculate for a = 48 and b = 18?
+~py!
+a, b = 48, 18
+while b != 0:
+    a, b = b, a % b
+print(a)
+~
++ 6 § To algorytm Euklidesa: największy wspólny dzielnik. ¦ This is Euclid’s algorithm: the greatest common divisor.
+- 144 § 144 to najmniejsza wspólna wielokrotność. ¦ 144 is the least common multiple.
+- 12 § 12 to reszta z pierwszego kroku, a pętla trwa dalej. ¦ 12 is the remainder of step one, but the loop goes on.
+- 0 § Zero ma na końcu b, a wypisujemy a. ¦ It is b that ends as zero, but we print a.
+@ Algorytmy/pi-potegi
+? Schemat Hornera pozwala szybko obliczyć ¦ Horner’s method quickly calculates
++ wartość wielomianu ¦ the value of a polynomial § Używa się go też do zamiany liczb między systemami. ¦ It is also used to convert between number systems.
+- drogę między miastami ¦ a route between cities § Do tego służy na przykład algorytm Dijkstry. ¦ Dijkstra’s algorithm, for example, does that.
+- medianę zbioru liczb ¦ the median of a set of numbers § Medianę znajdziesz po posortowaniu. ¦ You find the median after sorting.
+- hasło z jego skrótu ¦ a password from its hash § Skrótu nie da się odwrócić wzorem. ¦ A hash cannot be reversed with a formula.
+@ Algorytmy/pi-sito
+? Do czego służy sito Eratostenesa? ¦ What is the sieve of Eratosthenes for?
++ Do wyznaczania liczb pierwszych do podanej granicy ¦ Finding all primes up to a given limit § Skreśla się wielokrotności kolejnych liczb pierwszych. ¦ Multiples of successive primes are crossed out.
+- Do rozkładu dowolnej liczby na sumę dwóch kwadratów ¦ Splitting any number into a sum of two perfect squares § Sito nie zajmuje się kwadratami. ¦ The sieve does not deal with squares.
+- Do sortowania liczb rosnąco ¦ Sorting numbers in ascending order § Liczby są już w kolejności, sito je tylko skreśla. ¦ Numbers are already in order; the sieve crosses them out.
+- Do szukania dzielników dwóch liczb ¦ Finding common divisors of two numbers § Do tego służy algorytm Euklidesa. ¦ Euclid’s algorithm does that.
+@ Algorytmy/rp-idea
+? Czego brakuje funkcji rekurencyjnej, która nigdy się nie kończy? ¦ What is missing in a recursive function that never ends?
++ Warunku zakończenia ¦ A base case § Bez niego kolejne wywołania przepełnią stos. ¦ Without it, repeated calls overflow the stack.
+- Pętli for lub while ¦ A for or while loop § Rekurencja zastępuje pętlę. ¦ Recursion replaces a loop.
+- Zmiennej globalnej ¦ A global variable § Rekurencja nie potrzebuje zmiennych globalnych. ¦ Recursion needs no global variables.
+- Drugiego parametru ¦ A second parameter § Wystarczy jeden parametr, a nawet zero. ¦ One parameter or even none is enough.
+? Co zwróci wywołanie `f(4)`? ¦ What does the call `f(4)` return?
+~py
+def f(n):
+    if n <= 1:
+        return 1
+    return n * f(n - 1)
+~
++ 24 § To silnia: 4 · 3 · 2 · 1. ¦ This is factorial: 4 · 3 · 2 · 1.
+- 10 § Tyle wynosi suma 4 + 3 + 2 + 1. ¦ That is the sum 4 + 3 + 2 + 1.
+- 12 § Tyle byłoby po zatrzymaniu na 4 · 3. ¦ That would mean stopping after 4 · 3.
+- 4 § Tyle byłoby bez kolejnych wywołań. ¦ That would be with no further calls.
+%py print(f(4)) => 24
+@ Algorytmy/rp-fib
+? Ile wynosi szósty wyraz ciągu Fibonacciego, który zaczyna się od 1, 1? ¦ What is the sixth Fibonacci number if the sequence starts with 1, 1?
++ 8 § Kolejne wyrazy: 1, 1, 2, 3, 5, 8. ¦ The terms are 1, 1, 2, 3, 5, 8.
+- 5 § To piąty wyraz. ¦ That is the fifth term.
+- 13 § To siódmy wyraz. ¦ That is the seventh term.
+- 6 § To numer wyrazu, a nie jego wartość. ¦ That is the position, not the value.
+@ Algorytmy/ra-zlozonosc
+? Jaką złożoność czasową ma wyszukiwanie binarne? ¦ What is the time complexity of binary search?
++ O(log n) § Każdy krok odrzuca połowę danych. ¦ Each step throws away half of the data.
+- O(n) § Tyle potrzebuje wyszukiwanie liniowe. ¦ That is linear search.
+- O(n²) § To dwie zagnieżdżone pętle, na przykład sortowanie bąbelkowe. ¦ That is two nested loops, e.g. bubble sort.
+- O(1) § Stały czas ma na przykład odczyt elementu tablicy po indeksie. ¦ Constant time is, for example, reading an array element by index.
+? Program ma pętlę do n, a w niej drugą pętlę do n. Jak wzrośnie liczba kroków, gdy n wzrośnie 10 razy? ¦ A program has a loop to n with another loop to n inside. How does the number of steps grow when n grows 10 times?
++ Około 100 razy ¦ About 100 times § Złożoność to O(n²), a 10² = 100. ¦ Complexity is O(n²), and 10² = 100.
+- Około 10 razy ¦ About 10 times § Tak byłoby przy jednej pętli. ¦ That would be with one loop.
+- Około 20 razy ¦ About 20 times § Zagnieżdżone pętle mnożą kroki, a nie dodają. ¦ Nested loops multiply steps rather than add them.
+- Około 1000 razy ¦ About 1000 times § To trzy zagnieżdżone pętle. ¦ That would be three nested loops.
+@ Algorytmy/wy-tablice
+? Jaki warunek muszą spełniać dane, żeby działało wyszukiwanie binarne? ¦ What must be true of the data for binary search to work?
++ Muszą być posortowane ¦ They must be sorted § Porównanie ze środkiem mówi wtedy, w której połowie szukać. ¦ Comparing with the middle then tells you which half to search.
+- Muszą być liczbami całkowitymi ¦ They must be whole numbers § Mogą to być też teksty, jeśli mają kolejność. ¦ They can be text too, as long as they are ordered.
+- Musi ich być parzysta liczba ¦ There must be an even number § Liczba elementów może być dowolna. ¦ Any number of items works.
+- Nie mogą się powtarzać ¦ They must not repeat § Powtórzenia nie przeszkadzają w znalezieniu wartości. ¦ Repeats do not stop you from finding a value.
+? Ile porównań najwyżej potrzebuje wyszukiwanie binarne wśród 1000 posortowanych elementów? ¦ At most how many comparisons with the middle element does binary search need for 1000 sorted items?
++ 10 § 2¹⁰ = 1024, więc po 10 podziałach nic nie zostaje. ¦ 2¹⁰ = 1024, so after 10 halvings nothing is left.
+- 500 § To połowa danych po jednym kroku. ¦ That is half of the data after one step.
+- 1000 § Tyle potrzebuje wyszukiwanie liniowe. ¦ That is linear search.
+- 32 § To w przybliżeniu pierwiastek z 1000. ¦ That is about the square root of 1000.
+%js (()=>{let n=1000,c=0;while(n>0){c++;n=Math.floor(n/2)}return c===$})() => true
+@ Algorytmy/so-proste
+? Jaki będzie stan tablicy po **pierwszym** pełnym przejściu sortowania bąbelkowego (rosnąco, od lewej)? ¦ What does the array look like after the **first** full pass of bubble sort (ascending, from the left)?
+~py
+t = [5, 1, 4, 2]
+~
++ 1, 4, 2, 5 § Największa liczba wypływa na koniec. ¦ The largest number bubbles to the end.
+- 1, 2, 4, 5 § To wynik końcowy, po kolejnych przejściach. ¦ That is the final result after more passes.
+- 1, 5, 4, 2 § To stan po samej pierwszej zamianie. ¦ That is after only the first swap.
+- 2, 1, 4, 5 § To zamiana pierwszego z ostatnim. ¦ That swaps the first and the last.
+%js ((t)=>{for(let i=0;i<3;i++)if(t[i]>t[i+1])[t[i],t[i+1]]=[t[i+1],t[i]];return t.join(", ")==="$"})([5,1,4,2]) => true
+? Które sortowanie w każdym kroku szuka najmniejszego z pozostałych elementów i zamienia go z pierwszym nieposortowanym? ¦ Which sort finds the smallest remaining item in each step and swaps it with the first unsorted one?
++ przez wybieranie ¦ selection sort § Nazwa mówi o wybraniu minimum. ¦ The name refers to selecting the minimum.
+- przez wstawianie ¦ insertion sort § Wstawia kolejny element w odpowiednie miejsce posortowanej części. ¦ It inserts the next item into place in the sorted part.
+- bąbelkowe ¦ bubble sort § Zamienia tylko sąsiednie elementy. ¦ It swaps only neighbouring items.
+- przez scalanie ¦ merge sort § Dzieli tablicę i scala posortowane części. ¦ It splits the array and merges sorted parts.
+@ Algorytmy/so-dziel
+? Jaką średnią złożoność ma sortowanie szybkie (quicksort)? ¦ What is the average complexity of quicksort?
++ O(n log n) § W najgorszym razie, przy złym wyborze elementu dzielącego, jest O(n²). ¦ In the worst case, with a poor pivot, it is O(n²).
+- O(n) § Tak szybko nie posortuje żaden algorytm porównujący elementy. ¦ No comparison sort is that fast.
+- O(n²) § To przypadek najgorszy, a nie średni. ¦ That is the worst case, not the average.
+- O(log n) § Trzeba choć raz obejrzeć każdy element. ¦ Every item must be looked at least once.
+@ Algorytmy/wy-stos
+? Do stosu włożono kolejno A, B, C, a potem zdjęto jeden element. Co zdjęto? ¦ A, B and C were pushed on a stack in that order, then one item was popped. Which one?
++ C § Stos działa według zasady LIFO: ostatni wchodzi, pierwszy wychodzi. ¦ A stack is LIFO: last in, first out.
+- A § Pierwszy element oddaje kolejka (FIFO). ¦ A queue (FIFO) gives the first item.
+- B § Środkowy element nie jest dostępny od razu. ¦ The middle item is not directly available.
+- Losowy ¦ A random one § Kolejność na stosie jest ściśle ustalona. ¦ The order on a stack is strictly defined.
+? Która struktura najlepiej pasuje do zadań drukarki wykonywanych w kolejności zgłoszeń? ¦ Which structure best suits print jobs handled in the order they arrive?
++ Kolejka (FIFO) ¦ A queue (FIFO) § Pierwsze zgłoszone zadanie jest pierwsze wykonane. ¦ The first job in is the first job done.
+- Stos (LIFO) ¦ A stack (LIFO) § Najnowsze zadanie wyprzedzałoby starsze. ¦ The newest job would jump ahead of older ones.
+- Drzewo binarne ¦ A binary tree § Porządkuje dane według wartości, a nie czasu. ¦ It orders data by value, not by time.
+- Zbiór ¦ A set § Zbiór nie zapewnia kolejności i usuwa powtórzenia. ¦ A set guarantees no order and drops repeats.
+@ Algorytmy/sz-cezar
+? Jak zaszyfrować słowo KOT szyfrem Cezara z przesunięciem 3 (alfabet łaciński, 26 liter)? ¦ How is the word KOT encrypted with a Caesar cipher of shift 3 (26-letter Latin alphabet)?
++ NRW § K→N, O→R, T→W. ¦ K→N, O→R, T→W.
+- HLQ § To przesunięcie w tył, czyli odszyfrowanie. ¦ That shifts backwards, i.e. decrypts.
+- TOK § To odwrócenie słowa. ¦ That reverses the word.
+- MQV § To przesunięcie o 2. ¦ That is a shift of 2.
+%js [..."KOT"].map(c=>String.fromCharCode((c.charCodeAt(0)-65+3)%26+65)).join("")==="$" => true
+@ Algorytmy/sz-vigenere
+? Czym szyfrowanie symetryczne różni się od asymetrycznego? ¦ How does symmetric encryption differ from asymmetric?
++ Używa jednego wspólnego klucza ¦ It uses one shared key § Asymetryczne ma parę: klucz publiczny i prywatny. ¦ Asymmetric uses a pair: a public and a private key.
+- Nie pozwala odszyfrować wiadomości ¦ It does not allow decryption § Tak działa funkcja skrótu. ¦ That describes a hash function.
+- Używa klucza publicznego i prywatnego ¦ It uses a public and a private key § To właśnie szyfrowanie asymetryczne, na przykład RSA. ¦ That is asymmetric encryption such as RSA.
+- Szyfruje tylko teksty o parzystej długości ¦ It encrypts only text of even length § Długość tekstu nie ma znaczenia. ¦ Text length does not matter.
+@ Algorytmy/he-tsp
+? Problem komiwojażera dla 100 miast rozwiązuje się zwykle heurystyką, ponieważ ¦ The travelling salesman problem for 100 cities is usually solved with a heuristic because
++ sprawdzenie wszystkich tras trwałoby za długo ¦ checking all routes would take too long § Liczba tras rośnie jak silnia; heurystyka daje dobry, ale nie zawsze najlepszy wynik. ¦ The number of routes grows like a factorial; a heuristic gives a good but not always best answer.
+- heurystyka zawsze znajduje najkrótszą trasę ¦ a heuristic always finds the shortest route § Heurystyka tego nie gwarantuje. ¦ A heuristic does not guarantee that.
+- dla tylu miast żadna trasa nie istnieje ¦ no route exists for so many cities § Tras jest bardzo dużo. ¦ There are very many routes.
+- odległości między miastami są nieznane ¦ distances between the cities are unknown § Odległości są danymi zadania. ¦ Distances are the input data.
+@ Algorytmy/he-zachlanne
+? Na czym polega algorytm zachłanny? ¦ What is a greedy algorithm?
++ W każdym kroku wybiera to, co teraz najlepsze ¦ At each step it takes what looks best now § Bywa szybki, ale nie zawsze daje najlepszy wynik końcowy. ¦ It is fast but does not always give the best final result.
+- Zajmuje całą dostępną pamięć komputera ¦ It takes all available memory § Nazwa nie dotyczy pamięci. ¦ The name is not about memory.
+- Sprawdza po kolei wszystkie możliwości ¦ It checks every possibility in turn § To metoda siłowa (brute force). ¦ That is brute force.
+- Dzieli problem na mniejsze takie same części ¦ It splits the problem into smaller copies § To metoda dziel i zwyciężaj. ¦ That is divide and conquer.

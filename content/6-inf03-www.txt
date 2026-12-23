@@ -1,0 +1,131 @@
+# INF.03: grafika, multimedia, CMS, testowanie i publikacja stron
+= www
+@ HTML/ob2
+? Logo firmy ma być ostre w każdym rozmiarze, od ikony po plakat. Jaki format wybrać? ¦ A company logo must stay sharp at any size, from icon to poster. Which format should be used?
++ SVG § To grafika wektorowa, opisana kształtami, a nie pikselami. ¦ It is vector graphics, described by shapes rather than pixels.
+- PNG § PNG to piksele, więc po powiększeniu widać schodki. ¦ PNG is made of pixels, so enlarging shows jagged edges.
+- JPG § JPG to piksele i kompresja stratna, która psuje ostre krawędzie. ¦ JPG is pixels with lossy compression that spoils sharp edges.
+- GIF § GIF to piksele i najwyżej 256 kolorów. ¦ GIF is pixels with at most 256 colours.
+? Zdjęcie na stronę ma mieć przezroczyste tło. Który format tego **nie** obsłuży? ¦ A photo for a website needs a transparent background. Which format does **not** support it?
++ JPG § JPG nie zapisuje przezroczystości; puste miejsca zwykle stają się białe lub czarne. ¦ JPG stores no transparency; empty areas usually turn white or black.
+- PNG § PNG ma kanał alfa, także z półprzezroczystością. ¦ PNG has an alpha channel, including partial transparency.
+- WebP § WebP obsługuje przezroczystość i dobrą kompresję. ¦ WebP supports transparency and good compression.
+- GIF § GIF ma prostą przezroczystość: piksel jest albo go nie ma. ¦ GIF has simple transparency: a pixel is either there or not.
+? Na czym polega kompresja bezstratna obrazu? ¦ What is lossless image compression?
++ Po rozpakowaniu obraz jest identyczny ¦ The unpacked image is identical § Tak działa PNG; JPG odrzuca część informacji. ¦ PNG works this way; JPG throws some information away.
+- Obraz traci szczegóły słabo widoczne dla oka ¦ The image loses details hard to see § To kompresja stratna, na przykład JPG. ¦ That is lossy compression such as JPG.
+- Obraz zostaje zapisany bez kolorów ¦ The image is saved without colours § To skala szarości, a nie kompresja. ¦ That is greyscale, not compression.
+- Obraz zmniejsza wymiary o połowę ¦ The image is resized to a half § To skalowanie, które usuwa piksele. ¦ That is scaling, which removes pixels.
+@ CSS/ko1
+? Który model barw opisuje obraz wyświetlany na monitorze? ¦ Which colour model describes an image shown on a monitor?
++ RGB § Monitor miesza światło czerwone, zielone i niebieskie. ¦ A monitor mixes red, green and blue light.
+- CMYK § CMYK opisuje farby drukarskie. ¦ CMYK describes printing inks.
+- PMS (Pantone) § Pantone to wzornik gotowych farb. ¦ Pantone is a catalogue of ready-made inks.
+- RAL § RAL to wzornik farb, na przykład do ścian i metalu. ¦ RAL is a catalogue of paints, e.g. for walls and metal.
+? Plakat do druku przygotowuje się w modelu CMYK. Co oznacza litera K? ¦ A poster for print is prepared in CMYK. What does the letter K stand for?
++ Czarny ¦ Black § Osobna czerń daje ostry tekst i oszczędza kolorowe farby. ¦ A separate black gives sharp text and saves colour inks.
+- Kontrast ¦ Contrast § Kontrast nie jest składnikiem barwy w CMYK. ¦ Contrast is not a colour component in CMYK.
+- Krycie ¦ Opacity § Krycie dotyczy przezroczystości, a nie farb. ¦ Opacity concerns transparency, not inks.
+- Karmin ¦ Crimson § Czerwienią w CMYK jest magenta, czyli M. ¦ The reddish ink in CMYK is magenta, the letter M.
+@ HTML/ob1
+? Obraz rastrowy ma 1920 × 1080 pikseli i 24 bity na piksel. Ile zajmuje bez kompresji? ¦ A raster image has 1920 × 1080 pixels at 24 bits per pixel. How much space does it take uncompressed?
++ około 6,2 MB ¦ about 6.2 MB § 1920 × 1080 × 3 bajty = 6 220 800 bajtów. ¦ 1920 × 1080 × 3 bytes = 6,220,800 bytes.
+- około 49,8 MB ¦ about 49.8 MB § To liczba megabitów, a nie megabajtów. ¦ That is megabits, not megabytes.
+- około 2,1 MB ¦ about 2.1 MB § To liczba pikseli w milionach, bez 3 bajtów na piksel. ¦ That is the pixel count in millions, without 3 bytes each.
+- około 24 MB ¦ about 24 MB § 24 to bity na piksel, a nie rozmiar pliku. ¦ 24 is bits per pixel, not the file size.
+%js parseFloat("$".match(/[\d,]+/)[0].replace(",","."))===Math.round(1920*1080*3/1e5)/10 => true
+? Do czego służą warstwy w programie graficznym? ¦ What are layers for in a graphics editor?
++ Pozwalają edytować części obrazu osobno ¦ They let you edit parts of an image separately § Na przykład zmienić napis bez ruszania zdjęcia pod nim. ¦ For example, change a caption without touching the photo below it.
+- Zwiększają liczbę pikseli w obrazie ¦ They increase the number of pixels § Rozdzielczość nie zależy od warstw. ¦ Resolution does not depend on layers.
+- Zamieniają obraz rastrowy w wektorowy ¦ They turn a raster image into vector § To wektoryzacja, czyli osobna funkcja. ¦ That is tracing, a separate feature.
+- Zmniejszają rozmiar zapisanego pliku ¦ They reduce the saved file size § Plik z warstwami jest zwykle większy. ¦ A file with layers is usually larger.
+? Który program służy przede wszystkim do grafiki **wektorowej**? ¦ Which program is mainly for **vector** graphics?
++ Inkscape § Zapisuje rysunki w formacie SVG. ¦ It saves drawings as SVG.
+- GIMP § GIMP to edytor grafiki rastrowej. ¦ GIMP is a raster editor.
+- Audacity § Audacity edytuje dźwięk. ¦ Audacity edits sound.
+- Blender § Blender służy do grafiki 3D i animacji. ¦ Blender is for 3D graphics and animation.
+@ HTML/mm2
+? Który program służy do przycinania i czyszczenia nagrania dźwiękowego? ¦ Which program is used to trim and clean up an audio recording?
++ Audacity § To darmowy edytor dźwięku ze ścieżkami i filtrami. ¦ It is a free audio editor with tracks and filters.
+- Inkscape § Inkscape rysuje grafikę wektorową. ¦ Inkscape draws vector graphics.
+- FileZilla § FileZilla przesyła pliki na serwer. ¦ FileZilla transfers files to a server.
+- phpMyAdmin § phpMyAdmin zarządza bazą danych. ¦ phpMyAdmin manages a database.
+? Ile zdjęć na sekundę oznacza film zapisany jako 1080p60? ¦ How many frames per second does a 1080p60 video have?
++ 60 § 1080 to wysokość obrazu w pikselach, a 60 to klatki na sekundę. ¦ 1080 is the height in pixels, and 60 is frames per second.
+- 1080 § To wysokość obrazu, a nie liczba klatek. ¦ That is the picture height, not the frame count.
+- 30 § 30 klatek miałby zapis 1080p30. ¦ 30 frames would be written 1080p30.
+- 18 § To wynik dzielenia 1080 : 60, bez znaczenia dla filmu. ¦ That is 1080 divided by 60, meaningless for video.
+@ React/sanity
+? Do czego służy system CMS, na przykład WordPress? ¦ What is a CMS such as WordPress for?
++ Do zarządzania treścią strony bez pisania kodu ¦ Managing website content without writing code § Teksty i obrazy dodaje się w panelu administratora. ¦ Text and images are added in the admin panel.
+- Do wysyłania plików strony na serwer FTP ¦ Uploading website files to an FTP server § To robi klient FTP, na przykład FileZilla. ¦ An FTP client such as FileZilla does that.
+- Do sprawdzania poprawności kodu HTML ¦ Checking the correctness of HTML code § To zadanie walidatora. ¦ That is the job of a validator.
+- Do projektowania tabel i relacji w bazie ¦ Designing tables and relations in a database § Do tego służą narzędzia bazodanowe. ¦ Database tools do that.
+? Co w WordPressie decyduje przede wszystkim o wyglądzie strony? ¦ What mainly controls the look of a WordPress site?
++ Motyw ¦ The theme § Zmiana motywu zmienia wygląd, a treść zostaje. ¦ Changing the theme changes the look while content stays.
+- Wtyczka ¦ A plugin § Wtyczka dodaje funkcje, na przykład formularz. ¦ A plugin adds features such as a form.
+- Wpis ¦ A post § Wpis to pojedyncza treść z datą. ¦ A post is a single dated piece of content.
+- Kategoria ¦ A category § Kategoria porządkuje wpisy. ¦ A category organises posts.
+? Czym w WordPressie strona różni się od wpisu? ¦ In WordPress, how does a page differ from a post?
++ Strona jest stałą treścią poza listą aktualności ¦ A page is permanent content outside the news list § Na przykład „Kontakt”; wpisy układają się według daty. ¦ For example “Contact”; posts are ordered by date.
+- Strona może zawierać obrazy, a wpis tylko tekst ¦ A page can hold images, a post only text § Obrazy można dodać w obu miejscach. ¦ Images can be added to both.
+- Stronę tworzy administrator, a wpis każdy gość ¦ A page is made by the admin, a post by any guest § Wpisy też wymagają konta z uprawnieniami. ¦ Posts also need an account with permissions.
+- Strona znika po roku, a wpis zostaje na zawsze ¦ A page expires after a year, a post stays § Żadna z treści nie znika sama. ¦ Neither disappears by itself.
+? Co zrobić przed aktualizacją systemu CMS na działającej stronie? ¦ What should be done before updating the CMS of a live website?
++ Kopię plików i bazy danych ¦ A backup of files and the database § Po nieudanej aktualizacji da się wtedy wrócić do działającej wersji. ¦ If the update fails, you can return to the working version.
+- Usunięcie wszystkich wpisów ¦ Deleting all posts § Aktualizacja nie wymaga usuwania treści. ¦ An update does not require removing content.
+- Zmianę domeny na testową ¦ Changing the domain to a test one § Kopię testową robi się osobno, bez zmiany domeny. ¦ A test copy is made separately, without changing the domain.
+- Wyłączenie certyfikatu SSL ¦ Turning off the SSL certificate § Certyfikat nie przeszkadza w aktualizacji. ¦ The certificate does not get in the way.
+? Czego potrzebuje WordPress do działania na serwerze? ¦ What does WordPress need to run on a server?
++ PHP i bazy MySQL lub MariaDB ¦ PHP and MySQL or MariaDB § Kod jest w PHP, a treści leżą w bazie. ¦ The code is PHP, and content is stored in the database.
+- Pythona i bazy PostgreSQL ¦ Python and PostgreSQL § Tak działa na przykład wiele stron w Django. ¦ That suits many Django websites.
+- Środowiska .NET i bazy MS SQL ¦ .NET and MS SQL § To zestaw typowy dla ASP.NET. ¦ That is typical of ASP.NET.
+- Tylko plików HTML i CSS ¦ Only HTML and CSS files § Wtedy panel administratora nie mógłby działać. ¦ Then the admin panel could not work.
+@ HTML/ws2
+? Jaki program służy do przesłania plików strony na serwer przez SFTP? ¦ Which program uploads website files to a server over SFTP?
++ FileZilla § To klient FTP i SFTP z widokiem dwóch folderów. ¦ It is an FTP and SFTP client showing two folders.
+- Wireshark § Wireshark podgląda ruch w sieci. ¦ Wireshark inspects network traffic.
+- GIMP § GIMP edytuje obrazy. ¦ GIMP edits images.
+- VirtualBox § VirtualBox uruchamia maszyny wirtualne. ¦ VirtualBox runs virtual machines.
+? Czym jest hosting? ¦ What is hosting?
++ Miejscem na serwerze dla plików strony ¦ Server space for website files § Domena to osobna usługa: nazwa wskazująca ten serwer. ¦ A domain is a separate service: the name pointing to that server.
+- Nazwą strony wpisywaną w przeglądarce ¦ The site name typed in the browser § To domena. ¦ That is a domain.
+- Programem do pisania kodu strony ¦ A program for writing website code § To edytor lub IDE. ¦ That is an editor or IDE.
+- Certyfikatem szyfrującym połączenie ¦ A certificate encrypting the connection § To certyfikat TLS (SSL). ¦ That is a TLS (SSL) certificate.
+? Klient ma dużą aplikację i chce własny system oraz pełny dostęp administratora na serwerze. Co wybrać? ¦ A client has a large application and wants their own system and full administrator access on the server. What should they choose?
++ Serwer VPS ¦ A VPS § To wirtualny serwer z własnym systemem i kontem root. ¦ It is a virtual server with its own system and root account.
+- Hosting współdzielony ¦ Shared hosting § Wiele stron dzieli jeden system i nie ma dostępu root. ¦ Many sites share one system without root access.
+- Parkowanie domeny ¦ Domain parking § To tylko utrzymanie nazwy bez strony. ¦ That only keeps a name without a website.
+- Dysk w chmurze ¦ Cloud file storage § Przechowuje pliki, ale nie uruchomi aplikacji serwerowej. ¦ It stores files but does not run a server application.
+? Rekord DNS typu A łączy nazwę domeny z ¦ A DNS record of type A links a domain name with
++ adresem IPv4 ¦ an IPv4 address § Dla IPv6 służy rekord AAAA. ¦ IPv6 uses the AAAA record.
+- serwerem poczty ¦ a mail server § Pocztę wskazuje rekord MX. ¦ Mail is set by the MX record.
+- inną nazwą domeny ¦ another domain name § Alias tworzy rekord CNAME. ¦ An alias is made with CNAME.
+- adresem IPv6 ¦ an IPv6 address § IPv6 zapisuje się w rekordzie AAAA. ¦ IPv6 goes in the AAAA record.
+? Co daje stronie certyfikat TLS (SSL)? ¦ What does a TLS (SSL) certificate give a website?
++ Szyfrowane połączenie HTTPS ¦ An encrypted HTTPS connection § Przeglądarka sprawdza też, czy certyfikat należy do tej domeny. ¦ The browser also checks that the certificate belongs to the domain.
+- Ochronę przed błędami w kodzie ¦ Protection against bugs in the code § Certyfikat nie poprawia kodu aplikacji. ¦ A certificate does not fix application code.
+- Automatyczne kopie zapasowe ¦ Automatic backups § Kopie to osobna usługa hostingu. ¦ Backups are a separate hosting service.
+- Pewne pierwsze miejsce w Google ¦ A guaranteed top place in Google § HTTPS pomaga, ale pozycji nie gwarantuje. ¦ HTTPS helps but guarantees no position.
+@ HTML/hd2
+? Co najbardziej pomaga wyszukiwarce zrozumieć, o czym jest podstrona? ¦ What helps a search engine most to understand what a page is about?
++ Trafny tytuł i nagłówki opisujące treść ¦ An accurate title and headings describing the content § Element title i nagłówki to najprostsze sygnały o temacie. ¦ The title element and headings are the simplest signals of the topic.
+- Słowa kluczowe ukryte białym tekstem na tle ¦ Keywords hidden as white text on white § To oszustwo, za które strona może spaść w wynikach. ¦ That is cheating and may lower the site’s position.
+- Duża liczba animacji na górze strony ¦ Many animations at the top of the page § Animacje nie opisują treści i spowalniają stronę. ¦ Animations do not describe content and slow the page down.
+- Ta sama treść skopiowana na wiele podstron ¦ The same content copied to many pages § Powielona treść utrudnia wybór właściwej podstrony. ¦ Duplicate content makes it harder to pick the right page.
+? Do czego służy plik `robots.txt`? ¦ What is the `robots.txt` file for?
++ Mówi robotom, których adresów nie odwiedzać ¦ It tells crawlers which addresses not to visit § To prośba, a nie zabezpieczenie: nie chroni tajnych danych. ¦ It is a request, not security: it does not protect secrets.
+- Zawiera listę haseł do panelu administratora strony ¦ It holds a list of passwords to the site admin panel § Plik jest publiczny, więc haseł nie wolno tam wpisać. ¦ The file is public, so it must never contain passwords.
+- Blokuje komentarze pisane przez boty ¦ It blocks comments written by bots § Przed spamem chroni na przykład CAPTCHA. ¦ Spam is stopped by CAPTCHA, for example.
+- Opisuje wygląd strony na urządzeniach ¦ It describes the look on devices § Wygląd opisuje CSS. ¦ Looks are described by CSS.
+@ HTML/wl2
+? Na czym polega minifikacja plików CSS i JS? ¦ What is minification of CSS and JS files?
++ Na usunięciu zbędnych spacji i komentarzy ¦ Removing unneeded spaces and comments § Plik działa tak samo, a wczytuje się szybciej. ¦ The file works the same but loads faster.
+- Na zamianie dużych obrazów na znacznie mniejsze ¦ Replacing large images with much smaller ones § To optymalizacja obrazów, a nie kodu. ¦ That is image optimisation, not code.
+- Na szyfrowaniu kodu przed kopiowaniem ¦ Encrypting code against copying § Zminifikowany kod nadal da się przeczytać. ¦ Minified code can still be read.
+- Na podziale kodu na wiele plików ¦ Splitting code into many files § To dzielenie kodu, czyli inna technika. ¦ That is code splitting, another technique.
+? Jak sprawdzić w przeglądarce, czy strona dobrze wygląda na telefonie, nie mając telefonu? ¦ How can you check in a browser how a site looks on a phone without having one?
++ Włączyć widok urządzeń w narzędziach programisty ¦ Turn on device view in developer tools § Klawisz F12, a potem ikona telefonu; można wybrać szerokość ekranu. ¦ Press F12 and use the phone icon; you can pick a screen width.
+- Zmniejszyć powiększenie strony do 50% ¦ Zoom the page out to 50% § To pomniejsza treść, a układ dostaje szersze okno. ¦ This shrinks content while the layout gets a wider window.
+- Wyświetlić źródło strony i policzyć znaczniki ¦ View the source and count the tags § Kod nie pokazuje wyglądu na ekranie. ¦ Code does not show how the page looks.
+- Wydrukować stronę na kartce A6 ¦ Print the page on A6 paper § Druk używa innych stylów (media print). ¦ Printing uses other styles (media print).

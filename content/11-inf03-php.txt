@@ -1,0 +1,309 @@
+# INF.03: PHP. Bloki ~php! są uruchamiane w PHP 8.2; w szablonach % php miejsce odpowiedzi oznacza @@
+= php
+@ PHP/st2
+? Co wypisze kod? ¦ What does the code print?
+~php!
+$imie = "Ola";
+echo 'Cześć $imie';
+~
++ Cześć $imie § W apostrofach PHP nie podstawia zmiennych. ¦ PHP does not substitute variables inside single quotes.
+- Cześć Ola § Tak byłoby w cudzysłowie: "Cześć $imie". ¦ That would need double quotes: "Cześć $imie".
+- Cześć § Tekst zostanie wypisany dosłownie, razem ze znakiem dolara. ¦ The text is printed literally, dollar sign included.
+- $imieOla § echo niczego tu nie łączy. ¦ echo joins nothing here.
+? Od jakich znaków zaczyna się kod PHP w pliku z HTML? ¦ Which characters start PHP code inside an HTML file?
++ `<?php` § Koniec bloku to ?>. ¦ The block ends with ?>.
+- `<script php>` § Znacznik script zawiera JavaScript. ¦ The script tag holds JavaScript.
+- `{{ php` § Podwójne klamry używane są w szablonach, na przykład Django. ¦ Double braces are used in templates such as Django.
+- `<!--php` § To komentarz HTML, więc serwer go nie wykona. ¦ That is an HTML comment, so nothing runs.
+@ PHP/zm1
+? Która nazwa zmiennej w PHP jest poprawna? ¦ Which PHP variable name is valid?
++ `$_cena2` § Nazwa może zaczynać się od litery lub podkreślenia. ¦ A name may start with a letter or an underscore.
+- `$2cena` § Nazwa nie może zaczynać się od cyfry. ¦ A name cannot start with a digit.
+- `$cena-netto` § Myślnik to odejmowanie. ¦ A hyphen means subtraction.
+- `cena` § Zmienna w PHP zaczyna się od znaku $. ¦ A PHP variable starts with $.
+%php @@ = 5; echo $_cena2 ?? "-"; => 5
+@ PHP/zm3
+? Jak zdefiniować stałą VAT o wartości 23? ¦ How do you define a constant VAT equal to 23?
++ `define("VAT", 23);` § Stałej używa się potem bez znaku $: echo VAT; ¦ Use the constant without $: echo VAT;
+- `$VAT = const 23;` § To niepoprawna składnia. ¦ This is invalid syntax.
+- `constant("VAT", 23);` § constant() odczytuje stałą, a nie tworzy jej. ¦ constant() reads a constant and does not create one.
+- `VAT == 23;` § Podwójne = porównuje wartości. ¦ Double = compares values.
+%php @@ echo VAT; => 23
+? Co wypisze kod? ¦ What does the code print?
+~php!
+echo (int) "12 sztuk" + 3;
+~
++ 15 § Rzutowanie bierze liczbę z początku tekstu. ¦ The cast takes the number from the start of the text.
+- 123 § Teksty łączy kropka, a nie plus. ¦ Text is joined with a dot, not a plus.
+- 3 § Tekst zaczyna się od liczby, więc nie daje zera. ¦ The text starts with a number, so it is not zero.
+- 12 sztuk3 § Rzutowanie odrzuca resztę tekstu. ¦ The cast drops the rest of the text.
+@ PHP/op1
+? Co wypisze kod? ¦ What does the code print?
+~php!
+echo intdiv(17, 5) . " " . 17 % 5;
+~
++ 3 2 § 17 = 3 × 5 + 2: część całkowita i reszta. ¦ 17 = 3 × 5 + 2: whole part and remainder.
+- 3.4 2 § intdiv zwraca liczbę całkowitą. ¦ intdiv returns a whole number.
+- 2 3 § Kolejność jest odwrotna: najpierw część całkowita. ¦ The order is reversed: the whole part comes first.
+- 4 2 § intdiv nie zaokrągla w górę. ¦ intdiv does not round up.
+? Który operator łączy napisy w PHP? ¦ Which operator joins strings in PHP?
++ `.` § Na przykład "Kapi" . "bara". ¦ For example "Kapi" . "bara".
+- `+` § Plus dodaje liczby. ¦ Plus adds numbers.
+- `&` § To bitowe AND. ¦ That is bitwise AND.
+- `,` § Przecinek rozdziela argumenty, na przykład w echo. ¦ A comma separates arguments, e.g. in echo.
+%php $a = "x"; $b = "y"; $c = ($a @@ $b); echo $c; => xy
+@ PHP/op2
+? Co wypisze kod? ¦ What does the code print?
+~php!
+$a = 3;
+$a **= 2;
+$a .= 1;
+echo $a;
+~
++ 91 § 3² = 9, a .= dopisuje 1 jako tekst. ¦ 3² = 9, and .= appends 1 as text.
+- 10 § Tak byłoby z +=. ¦ That would need +=.
+- 61 § ** to potęga, a nie mnożenie przez 2. ¦ ** is a power, not multiplication by 2.
+- 9 § Ostatnie przypisanie też zmienia zmienną. ¦ The last assignment changes the variable too.
+@ PHP/op3
+? Co wypisze kod? ¦ What does the code print?
+~php!
+var_dump(5 === "5");
+~
++ bool(false) § Potrójne = sprawdza też typ, a to liczba i tekst. ¦ Triple = also tests the type: a number and a string.
+- bool(true) § Tak byłoby z podwójnym ==. ¦ That would need double ==.
+- int(5) § Porównanie zwraca wartość logiczną. ¦ A comparison returns a Boolean.
+- string(1) "5" § var_dump pokazuje wynik porównania, a nie tekst. ¦ var_dump shows the result of the comparison, not the text.
+@ PHP/na2
+? Która funkcja zwraca długość napisu? ¦ Which function returns the length of a string?
++ `strlen()` § Liczy bajty; dla polskich liter lepsze jest mb_strlen(). ¦ It counts bytes; mb_strlen() is better for Polish letters.
+- `count()` § count liczy elementy tablicy. ¦ count counts array elements.
+- `length()` § Takiej funkcji nie ma w PHP. ¦ PHP has no such function.
+- `strpos()` § strpos szuka pozycji fragmentu. ¦ strpos finds the position of a fragment.
+? Co wypisze kod? ¦ What does the code print?
+~php!
+echo substr("programista", 3, 4);
+~
++ gram § Start od indeksu 3 i długość 4 znaków. ¦ Start at index 3 and take 4 characters.
+- ogra § Indeksy liczy się od zera, więc 3 to litera g. ¦ Indexes start at zero, so 3 is the letter g.
+- g § Druga liczba to długość, a nie indeks końca. ¦ The second number is a length, not an end index.
+- gramista § Tak byłoby bez trzeciego argumentu. ¦ That would be without the third argument.
+? Co zwróci `str_replace("a", "o", "mapa")`? ¦ What does `str_replace("a", "o", "mapa")` return?
++ mopo § Zamieniane są wszystkie wystąpienia. ¦ All occurrences are replaced.
+- mopa § Funkcja nie kończy po pierwszej zamianie. ¦ The function does not stop after the first one.
+- mapa § Pierwszy argument to szukany tekst i został znaleziony. ¦ The first argument is the search text, and it was found.
+- maaa § To zamiana p na a. ¦ That would replace p with a.
+%php echo str_replace("a", "o", "mapa"); => mopo
+@ PHP/na3
+? Która funkcja zabezpiecza przed wykonaniem kodu HTML wpisanego przez użytkownika podczas wypisywania? ¦ Which function stops HTML typed by a user from being executed when printed?
++ `htmlspecialchars()` § Zamienia < na &lt;, więc przeglądarka pokaże tekst. ¦ It turns < into &lt;, so the browser shows text.
+- `strtolower()` § Zmienia tylko wielkość liter. ¦ It only changes letter case.
+- `nl2br()` § Dodaje znaczniki br w miejscu nowych linii. ¦ It adds br tags at line breaks.
+- `md5()` § Liczy skrót, więc tekst stanie się nieczytelny. ¦ It makes a hash, so the text becomes unreadable.
+@ PHP/wa2
+? Co wypisze kod? ¦ What does the code print?
+~php!
+$ocena = 4;
+echo match (true) {
+  $ocena >= 5 => "super",
+  $ocena >= 3 => "dobrze",
+  default => "powtórz",
+};
+~
++ dobrze § match zwraca pierwszą pasującą gałąź. ¦ match returns the first matching branch.
+- super § 4 nie jest większe ani równe 5. ¦ 4 is not greater than or equal to 5.
+- powtórz § default działa, gdy nic innego nie pasuje. ¦ default is used only when nothing else fits.
+- dobrzepowtórz § match nie przechodzi dalej jak switch bez break. ¦ match does not fall through like switch without break.
+@ PHP/wa3
+? Co wypisze kod, gdy w adresie nie podano parametru `strona`? ¦ What does the code print when the address has no `strona` parameter?
+~php!
+echo $_GET["strona"] ?? 1;
+~
++ 1 § ?? zwraca prawą stronę, gdy lewa nie istnieje lub jest null. ¦ ?? gives the right side when the left is missing or null.
+- strona § To nazwa klucza, a nie wartość. ¦ That is the key name, not a value.
+- NULL § Brak wartości zastępuje właśnie 1. ¦ The missing value is replaced with 1.
+- Warning § Operator ?? nie zgłasza ostrzeżenia o braku klucza. ¦ The ?? operator gives no warning about a missing key.
+@ PHP/pe1
+? Co wypisze kod? ¦ What does the code print?
+~php!
+for ($i = 10; $i > 0; $i -= 4) {
+  echo $i, " ";
+}
+~
++ 10 6 2 § Po 2 zmienna ma −2, więc warunek jest fałszywy. ¦ After 2 the variable is −2, so the condition is false.
+- 10 6 2 -2 § −2 nie jest większe od 0. ¦ −2 is not greater than 0.
+- 6 2 § Pierwsze przejście zaczyna się od 10. ¦ The first pass starts with 10.
+- 10 9 8 7 § Krok to 4, a nie 1. ¦ The step is 4, not 1.
+@ PHP/pe3
+? Która pętla najwygodniej przechodzi po kluczach i wartościach tablicy asocjacyjnej? ¦ Which loop most conveniently goes through keys and values of an associative array?
++ `foreach ($t as $k => $v)` § W $k jest klucz, a w $v wartość. ¦ $k holds the key and $v the value.
+- `foreach ($k => $v in $t)` § Kolejność i słowo in są niepoprawne. ¦ The order and the word in are wrong.
+- `for ($t as $k => $v)` § Zapis z as działa tylko w foreach. ¦ The as form works only in foreach.
+- `while ($t => $k)` § while wymaga warunku. ¦ while needs a condition.
+%php $t = ["a" => 1, "b" => 2]; @@ echo $k, $v; => a1b2
+@ PHP/ta1
+? Co wypisze kod? ¦ What does the code print?
+~php!
+$t = [3, 5];
+$t[] = 8;
+echo count($t) . $t[2];
+~
++ 38 § Puste nawiasy dodają element na koniec: 3 elementy, ostatni to 8. ¦ Empty brackets append: 3 elements, the last is 8.
+- 28 § Po dodaniu są trzy elementy. ¦ After adding there are three elements.
+- 35 § Indeks 2 to trzeci element, czyli 8. ¦ Index 2 is the third element, 8.
+- 11 § Kropka łączy teksty i nie dodaje liczb. ¦ The dot joins text and does not add numbers.
+@ PHP/ta2
+? Jak odczytać miasto z tablicy? ¦ How do you read the city from the array?
+~php
+$osoba = ["imie" => "Ola", "adres" => ["miasto" => "Łódź", "kod" => "90-001"]];
+~
++ `$osoba["adres"]["miasto"]` § Najpierw tablica adres, potem jej klucz miasto. ¦ First the array adres, then its key miasto.
+- `$osoba["miasto"]` § Miasto leży głębiej, w tablicy adres. ¦ The city is deeper, in the array adres.
+- `$osoba["adres", "miasto"]` § Tak nie zapisuje się dwóch kluczy. ¦ Two keys are not written this way.
+- `$osoba->adres->miasto` § Strzałka odczytuje pola obiektu, a to tablica. ¦ The arrow reads object fields, but this is an array.
+%php echo @@ ?? "-"; => Łódź
+@ PHP/ta3
+? Która funkcja posortuje tablicę asocjacyjną według **wartości**, zachowując klucze? ¦ Which function sorts an associative array by **value** while keeping keys?
++ `asort()` § Litera a pochodzi od associative. ¦ The letter a stands for associative.
+- `sort()` § sort nadaje nowe klucze: 0, 1, 2. ¦ sort assigns new keys: 0, 1, 2.
+- `ksort()` § ksort sortuje według kluczy. ¦ ksort sorts by key.
+- `usort()` § usort używa własnej funkcji i też gubi klucze. ¦ usort uses your own function and also loses keys.
+? Co wypisze kod? ¦ What does the code print?
+~php!
+echo implode("-", array_reverse(explode(",", "1,2,3")));
+~
++ 3-2-1 § explode tnie tekst, array_reverse odwraca, implode skleja. ¦ explode splits, array_reverse reverses, implode joins.
+- 1-2-3 § array_reverse odwraca kolejność. ¦ array_reverse changes the order.
+- 3,2,1 § implode łączy znakiem podanym jako pierwszy argument. ¦ implode joins with its first argument.
+- 321 § Między elementami wstawiany jest myślnik. ¦ A hyphen is placed between elements.
+@ PHP/fu2
+? Co wypisze kod? ¦ What does the code print?
+~php!
+$x = 5;
+function podwoj($n) {
+  $n = $n * 2;
+}
+podwoj($x);
+echo $x;
+~
++ 5 § Funkcja dostaje kopię, bo parametr nie ma znaku &. ¦ The function gets a copy, because the parameter has no &.
+- 10 § Tak byłoby z parametrem &$n. ¦ That would need the parameter &$n.
+- 0 § Zmienna $x nie jest zerowana. ¦ $x is not reset.
+- NULL § null zwraca funkcja bez return, ale wypisujemy $x. ¦ A function without return gives null, but we print $x.
+? Zmienna `$rabat` powstała poza funkcją. Jak użyć jej wewnątrz zwykłej funkcji? ¦ The variable `$rabat` was created outside a function. How can an ordinary function use it?
++ Przekazać ją jako argument ¦ Pass it as an argument § Można też napisać global $rabat, ale argument jest czytelniejszy. ¦ You could write global $rabat, but an argument is clearer.
+- Nic nie robić, jest widoczna wszędzie ¦ Do nothing, it is visible everywhere § W PHP funkcja ma własny zasięg. ¦ In PHP a function has its own scope.
+- Dodać przed nazwą słowo let ¦ Put the word let before the name § let należy do JavaScriptu. ¦ let belongs to JavaScript.
+- Zapisać jej nazwę wielkimi literami ¦ Write its name in capitals § Wielkość liter nie zmienia zasięgu. ¦ Capitals do not change scope.
+@ PHP/li2
+? Która funkcja losuje liczbę całkowitą od 1 do 6 razem z granicami? ¦ Which function picks a random whole number from 1 to 6 inclusive?
++ `rand(1, 6)` § Obie granice mogą zostać wylosowane; podobnie działa random_int. ¦ Both limits can be drawn; random_int works the same way.
+- `rand(6)` § rand przyjmuje zero albo dwa argumenty. ¦ rand takes zero or two arguments.
+- `random(1, 6)` § Takiej funkcji nie ma w PHP. ¦ PHP has no such function.
+- `rand(0, 5)` § Zakres to 0–5, bez szóstki. ¦ The range is 0–5, without 6.
+%php $s = []; for ($i = 0; $i < 3000; $i++) $s[@@] = 1; ksort($s); echo implode(",", array_keys($s)); => 1,2,3,4,5,6
+@ PHP/li3
+? Co wypisze `date("Y-m-d")` 5 marca 2027 roku? ¦ What does `date("Y-m-d")` print on 5 March 2027?
++ 2027-03-05 § Y to rok czterocyfrowy, a m i d mają zero z przodu. ¦ Y is a four-digit year; m and d have a leading zero.
+- 27-03-05 § Rok dwucyfrowy daje małe y. ¦ A lower-case y gives a two-digit year.
+- 2027-3-5 § Bez zer działają litery n i j. ¦ Letters n and j give no leading zeros.
+- 2027-05-03 § Najpierw jest miesiąc (m), potem dzień (d). ¦ The month (m) comes before the day (d).
+%php echo date("Y-m-d", mktime(0,0,0,3,5,2027)); => 2027-03-05
+@ PHP/fo1
+? Formularz ma `method="post"`. Gdzie PHP znajdzie wartość pola `name="email"`? ¦ A form has `method="post"`. Where does PHP find the value of the field `name="email"`?
++ `$_POST["email"]` § Kluczem jest atrybut name, a nie id. ¦ The key is the name attribute, not the id.
+- `$_GET["email"]` § $_GET zawiera dane z adresu strony. ¦ $_GET holds data from the address.
+- `$_FORM["email"]` § Takiej tablicy nie ma. ¦ There is no such array.
+- `$_SESSION["email"]` § W sesji jest tylko to, co skrypt sam zapisze. ¦ The session holds only what a script stores.
+? Dlaczego hasła nie wysyła się metodą GET? ¦ Why should a password not be sent with GET?
++ Trafi do adresu i historii przeglądarki ¦ It ends up in the address and browser history § Adres zapisują też dzienniki serwera. ¦ Server logs record the address too.
+- GET nie działa w formularzach HTML ¦ GET does not work in HTML forms § GET jest nawet metodą domyślną. ¦ GET is even the default method.
+- GET zawsze szyfruje dane zbyt słabo ¦ GET encrypts data too weakly § Szyfruje HTTPS, niezależnie od metody. ¦ HTTPS encrypts, whatever the method.
+- GET przesyła wyłącznie liczby ¦ GET sends only numbers § GET przesyła dowolny tekst. ¦ GET can send any text.
+@ PHP/fo3
+? Grupa checkboxów ma `name="hobby[]"`. Co dostanie PHP po wysłaniu? ¦ Checkboxes have `name="hobby[]"`. What does PHP receive after submission?
++ Tablicę zaznaczonych wartości ¦ An array of ticked values § Niezaznaczone pola w ogóle nie są wysyłane. ¦ Unticked fields are not sent at all.
+- Tekst z wartościami po przecinku ¦ Text with comma-separated values § Taki tekst dałoby dopiero implode(). ¦ You would get that only after implode().
+- Tylko ostatnią zaznaczoną wartość ¦ Only the last ticked value § Tak byłoby bez nawiasów [] w nazwie. ¦ That happens without [] in the name.
+- Wartości true i false dla każdego pola ¦ true and false for every field § Przeglądarka wysyła atrybut value, a nie stan. ¦ The browser sends the value attribute, not the state.
+@ PHP/se1
+? Co trzeba wywołać przed użyciem `$_SESSION`? ¦ What must be called before using `$_SESSION`?
++ `session_start()` § Trzeba to zrobić, zanim skrypt cokolwiek wyśle do przeglądarki. ¦ It must happen before the script sends any output.
+- `session_destroy()` § To kończy sesję. ¦ This ends the session.
+- `$_SESSION = new Session()` § Takiej klasy PHP nie ma. ¦ PHP has no such class.
+- `setcookie("session")` § Ciasteczko sesji ustawia sam PHP. ¦ PHP sets the session cookie itself.
+@ PHP/se3
+? Gdzie przechowywane są dane sesji, a gdzie dane ciasteczka? ¦ Where is session data kept, and where is cookie data kept?
++ Sesja na serwerze, ciasteczko w przeglądarce ¦ Session on the server, cookie in the browser § W przeglądarce jest tylko numer sesji. ¦ The browser has only the session id.
+- Sesja w przeglądarce, ciasteczko na serwerze ¦ Session in the browser, cookie on the server § Jest odwrotnie. ¦ It is the other way round.
+- Obie wartości w bazie danych ¦ Both in the database § Domyślnie PHP trzyma sesje w plikach serwera. ¦ By default PHP keeps sessions in server files.
+- Obie wartości w pamięci przeglądarki ¦ Both in browser memory § Użytkownik mógłby wtedy zmieniać dane sesji. ¦ A user could then change session data.
+? Jak ustawić ciasteczko `motyw`, które zniknie po godzinie? ¦ How do you set the cookie `motyw` that expires in one hour?
++ `setcookie("motyw", "nocny", time() + 3600);` § Trzeci argument to chwila wygaśnięcia w sekundach. ¦ The third argument is the expiry moment in seconds.
+- `setcookie("motyw", "nocny", 3600);` § To godzina po 1 stycznia 1970, czyli dawno temu. ¦ That is one hour after 1 January 1970, long ago.
+- `setcookie("motyw", 3600, "nocny");` § Czas i wartość są zamienione. ¦ The time and value are swapped.
+- `$_COOKIE["motyw"] = 3600;` § To zmienia tylko tablicę w skrypcie, bez wysłania. ¦ This only changes the array in the script.
+@ PHP/se2
+? Jak przekierować użytkownika na stronę `panel.php`? ¦ How do you redirect a user to `panel.php`?
++ `header("Location: panel.php"); exit;` § exit kończy skrypt, żeby dalszy kod się nie wykonał. ¦ exit ends the script so the rest does not run.
+- `redirect("panel.php"); exit;` § Czysty PHP nie ma funkcji redirect. ¦ Plain PHP has no redirect function.
+- `include "panel.php"; exit;` § To wstawi kod pliku pod starym adresem. ¦ This inserts the file’s code under the old address.
+- `echo "Location: panel.php"; exit;` § To tylko wypisze tekst na stronie. ¦ This only prints text on the page.
+? Jak zapisać w bazie hasło użytkownika? ¦ How should a user’s password be stored in the database?
++ Jako wynik `password_hash()` ¦ As the result of `password_hash()` § Sprawdza się je potem przez password_verify(). ¦ It is later checked with password_verify().
+- Jako wynik `md5()` ¦ As the result of `md5()` § MD5 jest szybkie, więc łatwo zgadnąć hasło. ¦ MD5 is fast, so passwords are easy to guess.
+- Jako tekst w ukrytej kolumnie ¦ As text in a hidden column § Po wycieku wszyscy zobaczą hasła. ¦ After a leak everyone would see the passwords.
+- Jako wynik `base64_encode()` ¦ As the result of `base64_encode()` § To kodowanie, które każdy odwróci. ¦ That is an encoding anyone can reverse.
+@ PHP/pl1
+? Czym różni się `require` od `include`, gdy pliku nie ma? ¦ How do `require` and `include` differ when the file is missing?
++ require przerywa skrypt ¦ require stops the script § include zgłasza tylko ostrzeżenie i działa dalej. ¦ include only gives a warning and continues.
+- include przerywa skrypt ¦ include stops the script § Jest odwrotnie. ¦ It is the other way round.
+- require tworzy pusty plik ¦ require creates an empty file § Żadna z instrukcji nie tworzy plików. ¦ Neither creates files.
+- include szuka go w internecie ¦ include looks for it online § Domyślnie PHP nie dołącza plików z obcych adresów. ¦ By default PHP does not include remote files.
+@ PHP/pl2
+? Który tryb `fopen()` dopisze dane na końcu pliku, nie usuwając starych? ¦ Which `fopen()` mode adds data at the end of a file without removing the old data?
++ `"a"` § a pochodzi od append, czyli dopisz. ¦ a stands for append.
+- `"w"` § w czyści plik przed zapisem. ¦ w clears the file before writing.
+- `"r"` § r otwiera plik tylko do odczytu. ¦ r opens the file for reading only.
+- `"x"` § x tworzy nowy plik i nie zadziała, gdy plik istnieje. ¦ x creates a new file and fails if it exists.
+%php $f = tempnam(sys_get_temp_dir(), "kq"); file_put_contents($f, "stare"); $h = @fopen($f, @@); if ($h) { @fwrite($h, "+nowe"); fclose($h); } echo file_get_contents($f); unlink($f); => stare+nowe
+@ PHP/ob1
+? Jak utworzyć obiekt klasy `Pies` i wywołać jego metodę `szczekaj`? ¦ How do you create an object of class `Pies` and call its method `szczekaj`?
++ `$p = new Pies(); $p->szczekaj();` § W PHP do składników obiektu prowadzi strzałka. ¦ In PHP an arrow leads to object members.
+- `$p = new Pies(); $p.szczekaj();` § Kropka w PHP łączy napisy. ¦ In PHP a dot joins strings.
+- `$p = Pies(); $p->szczekaj();` § Bez new to wywołanie funkcji Pies. ¦ Without new this calls a function Pies.
+- `$p = new Pies; Pies->szczekaj();` § Metodę wywołuje się na obiekcie, a nie na nazwie klasy. ¦ A method is called on the object, not the class name.
+%php class Pies { function szczekaj() { echo "hau"; } } @@ => hau
+@ PHP/ob2
+? Pole klasy ma być dostępne w tej klasie i w klasach pochodnych, ale nie z zewnątrz. Które słowo wybrać? ¦ A class field must be available in the class and its subclasses but not from outside. Which keyword fits?
++ `protected` § private odcina też klasy pochodne. ¦ private also cuts off subclasses.
+- `private` § Dostęp ma tylko ta jedna klasa. ¦ Only this one class has access.
+- `public` § Dostęp ma każdy kod. ¦ Any code has access.
+- `static` § static oznacza pole wspólne dla klasy. ¦ static means a field shared by the class.
+@ PHP/my1
+? Która funkcja łączy skrypt PHP z bazą MariaDB? ¦ Which function connects a PHP script to a MariaDB database?
++ `mysqli_connect()` § Argumenty: serwer, użytkownik, hasło, baza. ¦ Arguments: server, user, password, database.
+- `mysqli_query()` § Wysyła zapytanie przez gotowe połączenie. ¦ It sends a query over an existing connection.
+- `mysqli_close()` § Zamyka połączenie. ¦ It closes the connection.
+- `mysql_open()` § Takiej funkcji nie ma. ¦ There is no such function.
+? W jakiej kolejności wykonuje się kroki, żeby wypisać dane z bazy? ¦ In what order are the steps for printing data from a database?
++ połączenie, zapytanie, pobieranie wierszy, zamknięcie ¦ connect, query, fetch rows, close § mysqli_fetch_assoc zwykle działa w pętli while. ¦ mysqli_fetch_assoc usually runs in a while loop.
+- zapytanie, połączenie, pobieranie wierszy, zamknięcie ¦ query, connect, fetch rows, close § Zapytanie wymaga gotowego połączenia. ¦ A query needs an existing connection.
+- połączenie, pobieranie wierszy, zapytanie, zamknięcie ¦ connect, fetch rows, query, close § Najpierw trzeba mieć wynik zapytania. ¦ You need a query result first.
+- połączenie, zapytanie, zamknięcie, pobieranie wierszy ¦ connect, query, close, fetch rows § Połączenie zamyka się po odczytaniu danych. ¦ Close the connection after reading the data.
+? Co zwraca `mysqli_fetch_assoc($wynik)`? ¦ What does `mysqli_fetch_assoc($wynik)` return?
++ Jeden wiersz jako tablicę z nazwami kolumn ¦ One row as an array with column names § Gdy wierszy już nie ma, zwraca null i pętla się kończy. ¦ When no rows remain it returns null and the loop ends.
+- Jeden wiersz jako tablicę z numerami kolumn ¦ One row as an array with column numbers § Tak działa mysqli_fetch_row. ¦ That is mysqli_fetch_row.
+- Wszystkie wiersze w jednej tablicy ¦ All rows in one array § Tak działa mysqli_fetch_all. ¦ That is mysqli_fetch_all.
+- Liczbę wierszy w wyniku zapytania ¦ The number of rows in the result § Liczbę podaje mysqli_num_rows. ¦ mysqli_num_rows gives the count.
+@ PHP/my3
+? Co najlepiej chroni przed SQL injection? ¦ What protects best against SQL injection?
++ Zapytania przygotowane z parametrami ¦ Prepared statements with parameters § Dane użytkownika nigdy nie stają się częścią polecenia. ¦ User data never becomes part of the command.
+- Atrybut `required` w polach formularza ¦ The `required` attribute on form fields § Atakujący może wysłać dane bez formularza. ¦ An attacker can send data without the form.
+- Wysyłanie formularza metodą POST ¦ Sending the form with POST § Dane z POST też mogą zawierać kod SQL. ¦ POST data can also contain SQL.
+- Ukrycie nazw tabel przed gośćmi ¦ Hiding table names from visitors § Nazwy da się odgadnąć lub odczytać z błędów. ¦ Names can be guessed or read from errors.
+? Skrypt buduje zapytanie: `"SELECT * FROM users WHERE login = '$login'"`. Co się stanie, gdy ktoś wpisze login `' OR '1'='1`? ¦ A script builds: `"SELECT * FROM users WHERE login = '$login'"`. What happens if someone types the login `' OR '1'='1`?
++ Zapytanie zwróci wszystkich użytkowników ¦ The query returns all users § Warunek '1'='1' jest zawsze prawdziwy. ¦ The condition '1'='1' is always true.
+- Zapytanie zgłosi błąd składni SQL ¦ The query reports an SQL syntax error § Apostrofy zostały dobrane tak, by składnia była poprawna. ¦ The quotes are chosen so the syntax stays valid.
+- Baza sama odrzuci podejrzany login ¦ The database rejects the suspicious login § Baza widzi zwykłe, poprawne zapytanie. ¦ The database sees an ordinary valid query.
+- Wynik będzie pusty, bo nie ma takiej osoby ¦ The result is empty as no such person exists § Tak byłoby z zapytaniem przygotowanym. ¦ That would happen with a prepared statement.
+%sql SELECT COUNT(*) FROM autorzy WHERE nazwisko = '' OR '1'='1' => 4

@@ -1,0 +1,262 @@
+# INF.04: typy, operatory i instrukcje w C#, C++ i Pythonie
+= lang
+@ CS/kompilacja
+? Czym kompilator różni się od interpretera? ¦ How does a compiler differ from an interpreter?
++ Tłumaczy cały program przed uruchomieniem ¦ It translates the whole program before running § Interpreter wykonuje kod na bieżąco, instrukcja po instrukcji. ¦ An interpreter executes code as it goes, statement by statement.
+- Wykonuje kod wiersz po wierszu bez tłumaczenia ¦ It runs code line by line without translating § To opis interpretera. ¦ That describes an interpreter.
+- Znajduje i sam poprawia błędy logiczne ¦ It finds and fixes logic errors itself § Kompilator zgłasza błędy składni i typów, ale nie zna intencji. ¦ It reports syntax and type errors but does not know your intentions.
+- Łączy program z internetem ¦ It connects the program to the internet § Kompilacja nie wymaga sieci. ¦ Compiling needs no network.
+? Co robi linker (konsolidator) przy budowaniu programu w C++? ¦ What does the linker do when building a C++ program?
++ Łączy pliki obiektowe i biblioteki w jeden program ¦ It joins object files and libraries into one program § Zgłasza na przykład brak definicji użytej funkcji. ¦ It reports, for example, a missing definition of a used function.
+- Zamienia każdy plik źródłowy na osobny plik obiektowy ¦ It turns each source file into a separate object file § To robi kompilator. ¦ The compiler does that.
+- Wstawia zawartość plików z dyrektyw #include ¦ It inserts the files named in #include § To robi preprocesor. ¦ The preprocessor does that.
+- Uruchamia program krok po kroku ¦ It runs the program step by step § To robi debugger. ¦ A debugger does that.
+@ CS/typy
+? Który typ w C# najlepiej nadaje się do kwot pieniędzy? ¦ Which C# type is best for amounts of money?
++ `decimal` § Zapisuje ułamki dziesiętne dokładnie. ¦ It stores decimal fractions exactly.
+- `double` § double nie zapisze dokładnie na przykład 0,1. ¦ double cannot store 0.1 exactly, for example.
+- `float` § float ma jeszcze mniejszą dokładność. ¦ float is even less precise.
+- `long` § long to liczby całkowite, bez groszy. ¦ long is for whole numbers, no cents.
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+Console.WriteLine(0.1 + 0.2 == 0.3);
+~
++ False § W zapisie dwójkowym suma to 0,30000000000000004. ¦ In binary the sum is 0.30000000000000004.
+- True § Tak byłoby dla typu decimal. ¦ That would be true with decimal.
+- 0.3 § Wypisywany jest wynik porównania. ¦ The result of the comparison is printed.
+- Error § Kod jest poprawny, tylko porównanie zawodzi. ¦ The code is valid; only the comparison misleads.
+? Jaką wartość przyjmie zmienna typu `byte` w C# po dodaniu 1 do 255 w bloku `unchecked`? ¦ What value does a C# `byte` have after adding 1 to 255 in an `unchecked` block?
+~cs
+byte b = 255;
+unchecked { b++; }
+Console.WriteLine(b);
+~
++ 0 § byte ma zakres 0–255, więc licznik przewija się na początek. ¦ byte ranges over 0–255, so it wraps to the start.
+- 256 § 256 nie mieści się w 8 bitach. ¦ 256 does not fit in 8 bits.
+- -128 § Tak zachowałby się sbyte po przekroczeniu 127. ¦ That is how sbyte behaves after 127.
+- 255 § Wartość nie zatrzymuje się na maksimum. ¦ The value does not stop at the maximum.
+%cs0 byte b = 255; unchecked { b++; } Console.WriteLine(b == $); => True
+@ CS/arytm
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+int a = 7, b = 2;
+Console.WriteLine(a / b);
+~
++ 3 § Dzielenie dwóch int odrzuca część ułamkową. ¦ Dividing two ints drops the fraction.
+- 3.5 § Tak byłoby po rzutowaniu na double. ¦ That needs a cast to double.
+- 4 § Nie ma zaokrąglenia w górę. ¦ There is no rounding up.
+- 1 § To reszta, czyli a % b. ¦ That is the remainder, a % b.
+? Co wypisze kod Pythona? ¦ What does this Python code print?
+~py!
+print(7 // 2, 7 % 2, 2 ** 3)
+~
++ 3 1 8 § Kolejno: dzielenie całkowite, reszta, potęga. ¦ In order: floor division, remainder, power.
+- 3.5 1 8 § // odrzuca część ułamkową. ¦ // drops the fraction.
+- 3 1 6 § ** to potęga, a nie mnożenie. ¦ ** is a power, not multiplication.
+- 1 3 8 § Zamieniona kolejność ilorazu i reszty. ¦ The quotient and remainder are swapped.
+? Co wypisze kod C++? ¦ What does this C++ code print?
+~cpp!
+int x = 5;
+int y = ++x * 2;
+cout << x << " " << y;
+~
++ 6 12 § ++x najpierw zwiększa x, a potem oddaje nową wartość. ¦ ++x increases x first and then gives the new value.
+- 6 10 § Tak byłoby z x++. ¦ That would be with x++.
+- 5 12 § Zmienna x też się zmienia. ¦ The variable x changes as well.
+- 5 10 § Operator ++ działa mimo mnożenia. ¦ The ++ operator still takes effect.
+? Jaki będzie wynik `5 & 3` w C#, C++ i Pythonie? ¦ What is `5 & 3` in C#, C++ and Python?
++ 1 § Bitowo: 101 AND 011 = 001. ¦ In bits: 101 AND 011 = 001.
+- 7 § To wynik OR: 101 | 011 = 111. ¦ That is OR: 101 | 011 = 111.
+- 6 § To wynik XOR: 101 ^ 011 = 110. ¦ That is XOR: 101 ^ 011 = 110.
+- 15 § & nie mnoży liczb. ¦ & does not multiply.
+%py print(5 & 3 == $ if False else (5 & 3) == $) => True
+? Co oznacza przesunięcie bitowe `1 << 4`? ¦ What does the bit shift `1 << 4` give?
++ 16 § Każde przesunięcie w lewo mnoży przez 2: 2⁴. ¦ Each left shift multiplies by 2: 2⁴.
+- 4 § Przesuwamy jedynkę o cztery miejsca, a nie zapisujemy 4. ¦ We move the 1 by four places rather than store 4.
+- 8 § To przesunięcie o 3 miejsca. ¦ That is a shift by 3.
+- 0 § Zero dałoby przesunięcie w prawo: 1 >> 4. ¦ Zero comes from a right shift: 1 >> 4.
+%py print((1 << 4) == $) => True
+@ CS/logika
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+bool Sprawdz() { Console.Write("S"); return true; }
+if (false && Sprawdz()) Console.Write("A");
+else Console.Write("B");
+~
++ B § && nie sprawdza prawej strony, gdy lewa jest fałszem. ¦ && does not test the right side when the left is false.
+- SB § Tak byłoby z pojedynczym &. ¦ That would happen with a single &.
+- SA § Warunek z false i && nie może być prawdziwy. ¦ A condition with false and && cannot be true.
+- A § Wykona się gałąź else. ¦ The else branch runs.
+@ CS/konwersje
+? Która metoda C# zamieni tekst na liczbę **bez** wyjątku przy błędnych danych? ¦ Which C# method converts text to a number **without** an exception for bad data?
++ `int.TryParse(tekst, out int n)` § Zwraca true lub false, a liczbę oddaje przez out. ¦ It returns true or false and gives the number through out.
+- `int.Parse(tekst)` § Dla złego tekstu zgłosi FormatException. ¦ It throws FormatException for bad text.
+- `Convert.ToInt32(tekst)` § Dla złego tekstu też zgłosi FormatException. ¦ It also throws FormatException for bad text.
+- `(int)tekst` § Tekstu nie można tak rzutować: kod się nie skompiluje. ¦ Text cannot be cast like this: the code does not compile.
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+double d = 9.99;
+int n = (int)d;
+Console.WriteLine(n);
+~
++ 9 § Rzutowanie obcina część ułamkową. ¦ A cast cuts off the fraction.
+- 10 § Zaokrąglenie daje Math.Round lub Convert.ToInt32. ¦ Rounding needs Math.Round or Convert.ToInt32.
+- 9.99 § int nie ma części ułamkowej. ¦ int has no fraction.
+- 99 § Rzutowanie nie wyciąga cyfr po przecinku. ¦ A cast does not extract decimals.
+@ CS/switch
+? Co stanie się w C#, gdy w sekcji `case` z instrukcjami zabraknie `break` (lub return, goto, throw)? ¦ In C#, what happens when a `case` with statements lacks `break` (or return, goto, throw)?
+~cs!err
+int x = 1;
+switch (x) {
+  case 1: Console.Write("A");
+  case 2: Console.Write("B"); break;
+}
+~
++ Program się nie skompiluje ¦ The program does not compile § C# zabrania przechodzenia do następnej sekcji. ¦ C# forbids falling through to the next section.
+- Wykona się też następna sekcja ¦ The next section runs too § Tak działa C++, Java i JavaScript. ¦ That is C++, Java and JavaScript.
+- Program zgłosi wyjątek ¦ The program throws an exception § Błąd pojawia się przed uruchomieniem. ¦ The error appears before running.
+- Wykona się sekcja default ¦ The default section runs § default działa, gdy nic nie pasuje. ¦ default is used when nothing matches.
+@ CS/for
+? Ile gwiazdek wypisze kod C#? ¦ How many asterisks does this C# code print?
+~cs
+for (int i = 1; i <= 3; i++)
+    for (int j = 1; j <= i; j++)
+        Console.Write("*");
+~
++ 6 § 1 + 2 + 3, bo pętla wewnętrzna zależy od i. ¦ 1 + 2 + 3, because the inner loop depends on i.
+- 9 § Tak byłoby przy j <= 3. ¦ That would need j <= 3.
+- 3 § Tyle przejść ma sama pętla zewnętrzna. ¦ That is the outer loop alone.
+- 5 § Trzeba dodać 1, 2 i 3 gwiazdki. ¦ You need to add 1, 2 and 3 asterisks.
+%js (()=>{let c=0;for(let i=1;i<=3;i++)for(let j=1;j<=i;j++)c++;return c===$})() => true
+? Co wypisze kod Pythona? ¦ What does this Python code print?
+~py!
+print(list(range(2, 10, 3)))
+~
++ [2, 5, 8] § Start 2, krok 3, a granica 10 nie wchodzi. ¦ Start 2, step 3, and the limit 10 is excluded.
+- [2, 5, 8, 11] § 11 przekracza granicę. ¦ 11 is past the limit.
+- [2, 3, 10] § To argumenty funkcji, a nie jej wynik. ¦ These are the arguments, not the result.
+- [3, 6, 9] § Zaczynamy od 2. ¦ We start at 2.
+@ CS/tablice1
+? Co się stanie w C# przy próbie odczytu `t[3]`, gdy `int[] t = new int[3];`? ¦ In C#, what happens when you read `t[3]` with `int[] t = new int[3];`?
+~cs
+int[] t = new int[3];
+Console.WriteLine(t[3]);
+~
++ Zgłosi wyjątek IndexOutOfRangeException ¦ It throws IndexOutOfRangeException § Dozwolone indeksy to 0, 1 i 2. ¦ Valid indexes are 0, 1 and 2.
+- Zwróci 0, czyli wartość domyślną ¦ It returns 0, the default value § Zera są tylko pod indeksami 0–2. ¦ Zeros are only at indexes 0–2.
+- Program się nie skompiluje ¦ The program does not compile § Kompilator nie sprawdza zakresu indeksu. ¦ The compiler does not check index ranges.
+- Tablica sama się powiększy ¦ The array grows by itself § Tablica ma stały rozmiar; rośnie List. ¦ An array has a fixed size; List grows.
+%cs0 int[] t = new int[3]; try { Console.WriteLine(t[3]); } catch (IndexOutOfRangeException) { Console.WriteLine("wyjatek"); } => wyjatek
+@ CS/tablice2
+? Jak w C# zadeklarować tablicę dwuwymiarową o 2 wierszach i 3 kolumnach? ¦ How do you declare a two-dimensional array with 2 rows and 3 columns in C#?
++ `int[,] t = new int[2, 3];` § Przecinek w nawiasach oznacza dwa wymiary. ¦ The comma in the brackets means two dimensions.
+- `int[] t = new int[2, 3];` § Lewa strona opisuje jeden wymiar. ¦ The left side describes one dimension.
+- `int t[2][3];` § To zapis z C++. ¦ That is C++ syntax.
+- `int[2, 3] t = new int[];` § W C# rozmiaru nie podaje się w typie. ¦ In C# the size is not part of the type.
+%cs $ Console.WriteLine(t.GetLength(0) + "x" + t.GetLength(1)); => 2x3
+@ CS/kolekcje
+? Która kolekcja C# przechowuje pary klucz–wartość? ¦ Which C# collection stores key–value pairs?
++ `Dictionary<string, int>` § Wartość odczytuje się po kluczu. ¦ A value is read by its key.
+- `List<int>` § Lista ma numery pozycji, a nie własne klucze. ¦ A list has positions, not custom keys.
+- `Queue<int>` § Kolejka oddaje elementy w kolejności dodania. ¦ A queue gives items in the order added.
+- `HashSet<string>` § Zbiór trzyma same wartości bez powtórzeń. ¦ A set holds only values without repeats.
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+var s = new Stack<int>();
+s.Push(1); s.Push(2); s.Push(3);
+s.Pop();
+Console.WriteLine(s.Peek());
+~
++ 2 § Pop zdejmuje 3, a Peek podgląda nowy wierzch. ¦ Pop removes 3, and Peek looks at the new top.
+- 3 § 3 zostało już zdjęte. ¦ 3 has already been removed.
+- 1 § 1 leży na dnie stosu. ¦ 1 is at the bottom of the stack.
+- 0 § Na stosie zostały dwa elementy. ¦ Two items are still on the stack.
+@ CS/metody1
+? Co oznacza słowo `void` przed nazwą metody w C#? ¦ What does `void` before a C# method name mean?
++ Metoda nie zwraca wartości ¦ The method returns no value § Można użyć samego return; żeby ją zakończyć. ¦ You can use a bare return; to end it.
+- Metoda nie ma parametrów ¦ The method has no parameters § Parametry podaje się w nawiasach, niezależnie od void. ¦ Parameters go in the brackets, regardless of void.
+- Metoda jest pusta w środku ¦ The method body is empty § void nie mówi nic o treści metody. ¦ void says nothing about the body.
+- Metoda zwraca zero lub null ¦ The method returns zero or null § Nie zwraca niczego, nawet null. ¦ It returns nothing at all, not even null.
+@ CS/refout
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+void Zmien(ref int n) { n = n + 10; }
+int x = 1;
+Zmien(ref x);
+Console.WriteLine(x);
+~
++ 11 § ref przekazuje samą zmienną, a nie jej kopię. ¦ ref passes the variable itself, not a copy.
+- 1 § Tak byłoby bez ref. ¦ That would happen without ref.
+- 10 § Do 1 dodajemy 10. ¦ We add 10 to 1.
+- 0 § Zmienna nie jest zerowana. ¦ The variable is not reset.
+? Czym `out` różni się od `ref` w C#? ¦ How does `out` differ from `ref` in C#?
++ Metoda musi nadać parametrowi wartość ¦ The method must assign the parameter § Zmienna nie musi mieć wartości przed wywołaniem. ¦ The variable need not have a value before the call.
+- Metoda nie może zmienić parametru ¦ The method cannot change the parameter § To cecha parametru in. ¦ That describes an in parameter.
+- Zmienna musi mieć wartość przed wywołaniem ¦ The variable must have a value before the call § Tego wymaga ref. ¦ That is required by ref.
+- Parametr jest wypisywany na ekranie ¦ The parameter is printed on the screen § out nie ma związku z wypisywaniem. ¦ out has nothing to do with printing.
+@ CS/przeciazanie
+? Na czym polega przeciążanie metod? ¦ What is method overloading?
++ Kilka metod ma tę samą nazwę i inne parametry ¦ Several methods share a name but differ in parameters § Kompilator wybiera wersję po argumentach. ¦ The compiler picks a version by the arguments.
+- Metoda klasy pochodnej zastępuje metodę bazową ¦ A method of a derived class replaces the base class method § To przesłanianie (override). ¦ That is overriding.
+- Metoda wywołuje samą siebie ¦ A method calls itself § To rekurencja. ¦ That is recursion.
+- Metoda wykonuje zbyt wiele zadań ¦ A method does too many things § To zły projekt, a nie technika języka. ¦ That is poor design, not a language feature.
+@ CS/stringi
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+string s = "kapi";
+s.ToUpper();
+Console.WriteLine(s);
+~
++ kapi § Napisy są niezmienne: ToUpper zwraca nowy, a nikt go nie zapisał. ¦ Strings are immutable: ToUpper returns a new one, which was not stored.
+- KAPI § Trzeba by napisać s = s.ToUpper(); ¦ You would need s = s.ToUpper();
+- Kapi § ToUpper zmienia wszystkie litery. ¦ ToUpper changes all letters.
+- null § Zmienna nadal wskazuje stary napis. ¦ The variable still points to the old string.
+@ Python/slice
+? Co wypisze kod Pythona? ¦ What does this Python code print?
+~py!
+s = "programista"
+print(s[0:4], s[-1])
+~
++ prog a § Wycinek kończy się przed indeksem 4, a −1 to ostatni znak. ¦ The slice ends before index 4, and −1 is the last character.
+- progr a § Koniec wycinka nie jest wliczany. ¦ The end of a slice is not included.
+- prog t § −1 to ostatni znak, a nie przedostatni. ¦ −1 is the last character, not the one before.
+- rogr a § Indeksy zaczynają się od 0. ¦ Indexes start at 0.
+@ Python/listy
+? Co wypisze kod Pythona? ¦ What does this Python code print?
+~py!
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+~
++ [1, 2, 3] § a i b to dwie nazwy tej samej listy. ¦ a and b are two names for the same list.
+- [1, 2] § Osobną listę daje a.copy(). ¦ a.copy() makes a separate list.
+- [3] § append dodaje element, a nie zastępuje listę. ¦ append adds an item and does not replace the list.
+- None § None zwraca samo append, a wypisujemy a. ¦ append itself returns None, but we print a.
+@ https://learn.microsoft.com/pl-pl/cpp/cpp/pointers-cpp|Microsoft Learn: wskaźniki w C++|Microsoft Learn: pointers in C++
+? Co wypisze kod C++? ¦ What does this C++ code print?
+~cpp!
+int x = 5;
+int* p = &x;
+*p = 8;
+cout << x;
+~
++ 8 § p przechowuje adres x, a *p to sama zmienna x. ¦ p holds the address of x, and *p is x itself.
+- 5 § Zapis przez wskaźnik zmienia oryginał. ¦ Writing through the pointer changes the original.
+- 13 § *p = 8 przypisuje, a nie dodaje. ¦ *p = 8 assigns rather than adds.
+- &x § Wypisujemy wartość x, a nie adres. ¦ We print the value of x, not its address.
+? Czym w C++ różni się unia (`union`) od struktury (`struct`)? ¦ In C++, how does a `union` differ from a `struct`?
++ Pola zajmują to samo miejsce w pamięci ¦ Its fields share the same memory § Naraz przechowuje więc wartość tylko jednego pola. ¦ So it holds the value of only one field at a time.
+- Pola muszą mieć ten sam typ ¦ Its fields must have the same type § Mogą być różne, na przykład int i float. ¦ They may differ, e.g. int and float.
+- Pola są zawsze prywatne ¦ Its fields are always private § Domyślnie są publiczne, jak w strukturze. ¦ They are public by default, as in a struct.
+- Nie można jej przypisać do zmiennej ¦ It cannot be stored in a variable § Zmienną typu unia tworzy się normalnie. ¦ You create union variables normally.
+@ CS/enumy
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+Console.WriteLine((int)Dzien.Sro);
+enum Dzien { Pon, Wto, Sro }
+~
++ 2 § Numerowanie wartości enum zaczyna się od 0. ¦ Enum values are numbered from 0.
+- 3 § Środa jest trzecia, ale ma numer 2. ¦ It is the third item, but its number is 2.
+- Sro § Rzutowanie na int daje numer, a nie nazwę. ¦ Casting to int gives the number, not the name.
+- 1 § Numer 1 ma Wto. ¦ Number 1 belongs to Wto.

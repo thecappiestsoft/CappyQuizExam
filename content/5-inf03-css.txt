@@ -1,0 +1,230 @@
+# INF.03: CSS
+= css
+@ CSS/cs1
+? Który element w sekcji head dołączy zewnętrzny arkusz stylów? ¦ Which element in the head attaches an external style sheet?
++ `<link rel="stylesheet" href="styl.css">` § link łączy dokument z innym plikiem, a rel mówi, czym on jest. ¦ link connects the document to another file, and rel says what it is.
+- `<style src="styl.css"></style>` § Element style zawiera reguły w środku i nie ma src. ¦ style contains rules inside and has no src.
+- `<script src="styl.css"></script>` § script dołącza kod JavaScript. ¦ script loads JavaScript code.
+- `<a rel="stylesheet" href="styl.css">` § a tworzy odnośnik do kliknięcia. ¦ a creates a clickable link.
+@ CSS/cs2
+? Jaki kolor będzie miał tekst akapitu? ¦ What colour will the paragraph text be?
+~html
+<style>
+  p { color: green; }
+  .info { color: blue; }
+  p { color: red; }
+</style>
+<p class="info">Tekst</p>
+~
++ niebieski ¦ blue § Selektor klasy jest silniejszy od selektora elementu, niezależnie od kolejności. ¦ A class selector beats an element selector regardless of order.
+- czerwony ¦ red § Kolejność liczy się dopiero przy równej sile selektorów. ¦ Order matters only when specificity is equal.
+- zielony ¦ green § Tę regułę zastępuje następna reguła dla p, a obie przegrywają z klasą. ¦ This rule is replaced by the later p rule, and both lose to the class.
+- czarny ¦ black § Czarny byłby bez żadnej pasującej reguły. ¦ It would be black only with no matching rule.
+%dom getComputedStyle(document.querySelector('p')).color => rgb(0, 0, 255)
+? Która reguła wygra dla elementu `<p id="a" class="b">`? ¦ Which rule wins for the element `<p id="a" class="b">`?
++ `#a { color: red; }` § Identyfikator ma większą siłę niż klasa i element. ¦ An id has higher specificity than a class or an element.
+- `.b { color: red; }` § Klasa przegrywa z identyfikatorem. ¦ A class loses to an id.
+- `p { color: red; }` § Selektor elementu jest najsłabszy z podanych konkretnych. ¦ An element selector is weaker than a class or an id.
+- `* { color: red; }` § Selektor uniwersalny ma siłę zero. ¦ The universal selector has zero specificity.
+%dom (()=>{document.body.innerHTML='<p id="a" class="b">x</p><style>*{color:rgb(1,1,1)}p{color:rgb(1,1,1)}.b{color:rgb(1,1,1)}#a{color:rgb(1,1,1)}</style><style>'+`$`+'</style>';return getComputedStyle(document.querySelector('p')).color})() => rgb(255, 0, 0)
+? Które style mają pierwszeństwo, gdy nigdzie nie użyto `!important`? ¦ Which styles take precedence when `!important` is not used?
++ Zapisane w atrybucie `style` ¦ Those in the `style` attribute § Styl lokalny wygrywa z selektorami z arkuszy. ¦ An inline style beats selectors in style sheets.
+- Zapisane w pliku zewnętrznym ¦ Those in an external file § Plik zewnętrzny i element style mają tę samą wagę. ¦ External files and the style element have equal weight.
+- Zapisane w elemencie `<style>` ¦ Those in the `<style>` element § Wygrywają z plikiem tylko wtedy, gdy są później i równie silne. ¦ They beat a file only if they come later and are equally specific.
+- Domyślne style przeglądarki ¦ The browser default styles § Style domyślne mają najniższe pierwszeństwo. ¦ Default styles have the lowest precedence.
+@ CSS/se1
+? Który selektor wybierze **tylko** elementy li będące bezpośrednimi dziećmi listy `#menu`? ¦ Which selector picks **only** li elements that are direct children of `#menu`?
+~html
+<ul id="menu">
+  <li id="a">Start
+    <ul><li id="b">Oferta</li></ul>
+  </li>
+  <li id="c">Kontakt</li>
+</ul>
+~
++ `#menu > li` § Znak > oznacza bezpośrednie dziecko. ¦ The > sign means a direct child.
+- `#menu li` § Spacja obejmuje potomków na każdym poziomie. ¦ A space covers descendants at every level.
+- `#menu + li` § Plus wybiera sąsiada stojącego zaraz za listą. ¦ Plus picks the sibling right after the list.
+- `li#menu` § To element li, który sam ma id menu. ¦ This is an li that itself has the id menu.
+%dom [...document.querySelectorAll('$')].map(e=>e.id).join() => a,c
+? Co wybierze selektor `h2, p`? ¦ What does the selector `h2, p` match?
++ Wszystkie h2 i wszystkie p ¦ All h2 and all p elements § Przecinek łączy niezależne selektory w jedną regułę. ¦ A comma groups independent selectors into one rule.
+- Akapity leżące wewnątrz h2 ¦ Paragraphs inside h2 § To zapis ze spacją: `h2 p`. ¦ That is written with a space: `h2 p`.
+- Pierwszy akapit zaraz po h2 ¦ The first paragraph right after h2 § To zapis z plusem: `h2 + p`. ¦ That is written with a plus: `h2 + p`.
+- Tylko h2, które mają klasę p ¦ Only h2 elements with class p § To zapis z kropką: `h2.p`. ¦ That is written with a dot: `h2.p`.
+@ CSS/se2
+? Który selektor zmieni wygląd odnośnika po najechaniu myszą? ¦ Which selector styles a link when the mouse is over it?
++ `a:hover` § hover działa, dopóki kursor jest nad elementem. ¦ hover applies while the pointer is over the element.
+- `a:active` § active działa w chwili wciskania. ¦ active applies while pressing.
+- `a:visited` § visited oznacza odwiedzone odnośniki. ¦ visited marks links already opened.
+- `a:focus` § focus działa po wybraniu elementu, na przykład klawiszem Tab. ¦ focus applies when the element is selected, for example with Tab.
+? Który selektor pokoloruje wiersze 2, 4 i 6 tabeli? ¦ Which selector colours table rows 2, 4 and 6?
+~html
+<table><tbody>
+  <tr id="r1"></tr><tr id="r2"></tr><tr id="r3"></tr>
+  <tr id="r4"></tr><tr id="r5"></tr><tr id="r6"></tr>
+</tbody></table>
+~
++ `tr:nth-child(even)` § even oznacza numery parzyste, to samo co 2n. ¦ even means even numbers, the same as 2n.
+- `tr:nth-child(odd)` § odd to numery nieparzyste: 1, 3, 5. ¦ odd means 1, 3, 5.
+- `tr:nth-child(2)` § To tylko jeden, drugi wiersz. ¦ That is just the second row.
+- `tr:nth-child(n+2)` § To wszystkie wiersze od drugiego. ¦ That is every row from the second on.
+%dom [...document.querySelectorAll('$')].map(e=>e.id).join() => r2,r4,r6
+? Co robi reguła `p::first-letter { font-size: 3em; }`? ¦ What does the rule `p::first-letter { font-size: 3em; }` do?
++ Powiększa pierwszą literę akapitu ¦ Enlarges the first letter of a paragraph § To pseudoelement: odnosi się do części elementu. ¦ It is a pseudo-element: it styles part of an element.
+- Powiększa pierwszy akapit na stronie ¦ Enlarges the first paragraph on the page § Do tego służy na przykład `p:first-of-type`. ¦ That needs, for example, `p:first-of-type`.
+- Powiększa pierwszy wiersz akapitu ¦ Enlarges the first line of a paragraph § To pseudoelement `::first-line`. ¦ That is the `::first-line` pseudo-element.
+- Dodaje literę przed akapitem ¦ Adds a letter before a paragraph § Treść dodaje się przez `::before` i content. ¦ Content is added with `::before` and content.
+? Który selektor wybierze pola `<input type="email">`? ¦ Which selector matches `<input type="email">` fields?
+~html
+<input type="email" id="a"><input type="text" id="b" class="email">
+~
++ `input[type="email"]` § Nawias kwadratowy sprawdza wartość atrybutu. ¦ Square brackets test an attribute value.
+- `input.email` § Kropka oznacza klasę email. ¦ A dot means the class email.
+- `input#email` § Znak # oznacza identyfikator. ¦ The # sign means an id.
+- `input:email` § Taka pseudoklasa nie istnieje. ¦ There is no such pseudo-class.
+%dom [...document.querySelectorAll('$')].map(e=>e.id).join() => a
+@ CSS/ko1
+? Jaki kolor daje zapis `#00FF00`? ¦ Which colour is `#00FF00`?
++ zielony ¦ green § Kolejność to czerwony, zielony, niebieski, a FF to maksimum. ¦ The order is red, green, blue, and FF is the maximum.
+- czerwony ¦ red § Czerwony to #FF0000. ¦ Red is #FF0000.
+- niebieski ¦ blue § Niebieski to #0000FF. ¦ Blue is #0000FF.
+- żółty ¦ yellow § Żółty to czerwony z zielonym: #FFFF00. ¦ Yellow is red plus green: #FFFF00.
+? Który zapis oznacza ten sam kolor co `#F80`? ¦ Which notation gives the same colour as `#F80`?
++ `rgb(255, 136, 0)` § Skrót podwaja cyfry: #FF8800, a 88 szesnastkowo to 136. ¦ The short form doubles digits: #FF8800, and hex 88 is 136.
+- `rgb(255, 128, 0)` § 128 to 80 szesnastkowo, czyli #FF8000. ¦ 128 is hex 80, so #FF8000.
+- `rgb(15, 8, 0)` § Pojedyncze cyfry nie są wartościami: każda jest podwajana. ¦ Single digits are not the values: each one is doubled.
+- `rgb(240, 128, 0)` § To dopisanie zera zamiast podwojenia: #F08000. ¦ This appends a zero instead of doubling: #F08000.
+%dom (()=>{document.body.style.color='$';return getComputedStyle(document.body).color})() => rgb(255, 136, 0)
+? Jak ustawić półprzezroczyste tło, nie zmieniając przezroczystości tekstu? ¦ How do you make a background semi-transparent without affecting the text?
++ `background: rgba(0, 0, 0, 0.5);` § Czwarta liczba to przezroczystość samego tła. ¦ The fourth number is the opacity of the background only.
+- `opacity: 0.5;` § opacity działa na cały element razem z tekstem. ¦ opacity affects the whole element including text.
+- `visibility: 0.5;` § visibility nie przyjmuje liczb. ¦ visibility does not take numbers.
+- `background: transparent;` § To tło całkowicie przezroczyste. ¦ This makes the background fully transparent.
+@ CSS/te1
+? Która właściwość zmienia **krój** pisma? ¦ Which property changes the **typeface**?
++ `font-family` § Podaje się listę krojów, a na końcu rodzinę ogólną. ¦ You give a list of fonts ending with a generic family.
+- `font-style` § font-style włącza na przykład kursywę. ¦ font-style turns on italics, for example.
+- `font-weight` § font-weight ustawia grubość. ¦ font-weight sets the thickness.
+- `font-variant` § font-variant włącza na przykład kapitaliki. ¦ font-variant turns on small caps, for example.
+? Element ma `font-size: 2em`, a jego rodzic `font-size: 12px`. Jaki będzie rozmiar pisma elementu? ¦ An element has `font-size: 2em` and its parent has `font-size: 12px`. What is the element’s font size?
++ 24px § em przy font-size odnosi się do rozmiaru pisma rodzica. ¦ For font-size, em refers to the parent’s font size.
+- 32px § 32px dałoby 2rem przy domyślnych 16px. ¦ 32px would be 2rem with the default 16px.
+- 14px § em mnoży, a nie dodaje. ¦ em multiplies rather than adds.
+- 12px § Tyle ma rodzic; em podwaja tę wartość. ¦ That is the parent’s size; 2em doubles it.
+%dom (()=>{document.body.innerHTML='<div style="font-size:12px"><p style="font-size:2em">x</p></div>';return getComputedStyle(document.querySelector('p')).fontSize})() => 24px
+@ CSS/te2
+? Która deklaracja usunie podkreślenie odnośnika? ¦ Which declaration removes the underline from a link?
++ `text-decoration: none;` § text-decoration steruje podkreśleniem i przekreśleniem. ¦ text-decoration controls underlines and strikethrough.
+- `text-transform: none;` § text-transform zmienia wielkość liter. ¦ text-transform changes letter case.
+- `font-style: normal;` § font-style wyłącza tylko kursywę. ¦ font-style only turns off italics.
+- `text-underline: none;` § Taka właściwość nie istnieje. ¦ There is no such property.
+%dom (()=>{document.body.innerHTML='<a href="#" style="$">x</a>';return getComputedStyle(document.querySelector('a')).textDecorationLine})() => none
+@ CSS/pu1
+? Ile pikseli zajmie w poziomie ten element, licząc od ramki do ramki? ¦ How many pixels wide is this element, measured from border to border?
+~html
+<style>
+  #box { width: 200px; padding: 10px; border: 5px solid; margin: 20px; }
+</style>
+<div id="box"></div>
+~
++ 230 § 200 + 2 × 10 + 2 × 5: domyślnie width to sama treść. ¦ 200 + 2 × 10 + 2 × 5: by default width covers the content only.
+- 200 § Tyle byłoby przy `box-sizing: border-box`. ¦ That would be the case with `box-sizing: border-box`.
+- 270 § Margines leży poza ramką, więc się nie liczy. ¦ The margin lies outside the border, so it does not count.
+- 215 § Odstęp i ramka są z obu stron, a nie z jednej. ¦ Padding and border are on both sides, not one.
+%dom document.querySelector('#box').getBoundingClientRect().width => 230
+? Element ma `box-sizing: border-box; width: 300px; padding: 20px; border: 0`. Ile miejsca zostaje na treść? ¦ An element has `box-sizing: border-box; width: 300px; padding: 20px; border: 0`. How much width is left for content?
++ 260px § 300 obejmuje odstępy, więc 300 − 2 × 20. ¦ 300 includes the padding, so 300 − 2 × 20.
+- 300px § Tyle miałaby treść przy content-box. ¦ That would be the content width with content-box.
+- 340px § To szerokość całości przy content-box. ¦ That is the total width with content-box.
+- 280px § Odstęp jest po lewej i po prawej. ¦ Padding applies on both left and right.
+%dom (()=>{document.body.innerHTML='<div style="box-sizing:border-box;width:300px;padding:20px;border:0"><p style="margin:0">x</p></div>';return document.querySelector('p').getBoundingClientRect().width+'px'})() => 260px
+? Co oznacza `margin: 10px 20px 30px 40px;`? ¦ What does `margin: 10px 20px 30px 40px;` mean?
++ góra 10, prawo 20, dół 30, lewo 40 ¦ top 10, right 20, bottom 30, left 40 § Kolejność jest zgodna z ruchem wskazówek zegara. ¦ The order goes clockwise.
+- góra 10, dół 20, lewo 30, prawo 40 ¦ top 10, bottom 20, left 30, right 40 § Taka kolejność nie występuje w CSS. ¦ CSS does not use this order.
+- lewo 10, góra 20, prawo 30, dół 40 ¦ left 10, top 20, right 30, bottom 40 § Zaczyna się od góry, a nie od lewej. ¦ It starts at the top, not the left.
+- góra 10, lewo 20, dół 30, prawo 40 ¦ top 10, left 20, bottom 30, right 40 § To kierunek przeciwny do ruchu wskazówek. ¦ This goes anticlockwise.
+%dom (()=>{document.body.style.margin='10px 20px 30px 40px';const c=getComputedStyle(document.body);return [c.marginTop,c.marginRight,c.marginBottom,c.marginLeft].join()})() => 10px,20px,30px,40px
+@ CSS/pu2
+? Jak wyśrodkować w poziomie element blokowy o szerokości 600px? ¦ How do you centre a block element 600px wide horizontally?
++ `margin: 0 auto;` § auto dzieli wolne miejsce po równo na lewo i prawo. ¦ auto splits the free space equally between left and right.
+- `text-align: center;` § To wyśrodkuje tekst w elemencie, a nie sam element. ¦ This centres text inside the element, not the element itself.
+- `padding: 0 auto;` § padding nie przyjmuje wartości auto. ¦ padding does not accept auto.
+- `float: center;` § float zna tylko left, right i none (oraz wartości logiczne). ¦ float has no center value.
+%dom (()=>{document.body.innerHTML='<div style="width:1000px;margin:0"><p style="width:600px;$">x</p></div>';return document.querySelector('p').getBoundingClientRect().left-document.querySelector('div').getBoundingClientRect().left})() => 200
+@ CSS/li1
+? Która deklaracja ustawi kwadratowe punkty listy? ¦ Which declaration gives a list square bullets?
++ `list-style-type: square;` § Inne wartości to na przykład disc, circle i none. ¦ Other values include disc, circle and none.
+- `list-type: square;` § Właściwość nazywa się list-style-type. ¦ The property is called list-style-type.
+- `bullet-style: square;` § Takiej właściwości nie ma. ¦ There is no such property.
+- `list-style-position: square;` § position przyjmuje inside lub outside. ¦ position takes inside or outside.
+@ CSS/tb1
+? Która deklaracja połączy podwójne ramki komórek tabeli w jedną linię? ¦ Which declaration merges double table cell borders into single lines?
++ `border-collapse: collapse;` § Ustawia się ją dla elementu table. ¦ It is set on the table element.
+- `border-spacing: collapse;` § border-spacing to odległość między ramkami. ¦ border-spacing is the distance between borders.
+- `border-style: single;` § Nie ma stylu single; zwykła linia to solid. ¦ There is no style single; a plain line is solid.
+- `border-collapse: separate;` § To wartość domyślna, z osobnymi ramkami. ¦ This is the default, with separate borders.
+@ CSS/uk2
+? Element ma pozostać w tym samym miejscu okna podczas przewijania. Która wartość `position` to zapewni? ¦ An element must stay in the same place in the window while scrolling. Which `position` value does that?
++ `fixed` § Położenie liczy się względem okna przeglądarki. ¦ The position is measured from the browser window.
+- `absolute` § absolute liczy się od najbliższego ustawionego przodka i przewija się ze stroną. ¦ absolute refers to the nearest positioned ancestor and scrolls with the page.
+- `relative` § relative przesuwa element względem jego zwykłego miejsca. ¦ relative shifts the element from its normal place.
+- `static` § static to zwykły układ dokumentu. ¦ static is the normal document flow.
+? Względem czego ustawia się element z `position: absolute`? ¦ What is an element with `position: absolute` placed relative to?
++ Najbliższego przodka z position innym niż static ¦ The nearest ancestor whose position is not static § Dlatego rodzicowi często ustawia się `position: relative`. ¦ That is why the parent often gets `position: relative`.
+- Zawsze bezpośredniego rodzica ¦ Always the direct parent § Rodzic liczy się tylko wtedy, gdy sam jest ustawiony. ¦ The parent counts only if it is positioned itself.
+- Poprzedniego elementu na tym samym poziomie ¦ The previous element on the same level § Sąsiedzi nie mają wpływu na punkt odniesienia. ¦ Siblings do not set the reference point.
+- Swojego miejsca w zwykłym układzie ¦ Its own place in normal flow § Tak działa position: relative. ¦ That is how position: relative works.
+? Czym różni się `display: none` od `visibility: hidden`? ¦ How does `display: none` differ from `visibility: hidden`?
++ Nie zostawia pustego miejsca ¦ It leaves no empty space § Element z visibility: hidden jest niewidoczny, ale zajmuje miejsce. ¦ An element with visibility: hidden is invisible but takes up space.
+- Usuwa element z kodu strony ¦ It removes the element from the page code § Element zostaje w DOM i można go znów pokazać. ¦ The element stays in the DOM and can be shown again.
+- Działa tylko na obrazy ¦ It works only on images § display działa na każdy element. ¦ display works on every element.
+- Ukrywa tło, a zostawia tekst ¦ It hides the background but keeps text § Znika cały element razem z tekstem. ¦ The whole element disappears, including text.
+@ CSS/fx1
+? Jak we flexboksie wyrównać elementy do środka na osi **głównej**? ¦ In flexbox, how do you centre items along the **main** axis?
++ `justify-content: center;` § Przy flex-direction: row oś główna biegnie w poziomie. ¦ With flex-direction: row the main axis is horizontal.
+- `align-items: center;` § align-items działa na osi poprzecznej. ¦ align-items works on the cross axis.
+- `flex-wrap: center;` § flex-wrap decyduje o zawijaniu do nowych linii. ¦ flex-wrap decides about wrapping to new lines.
+- `text-align: center;` § text-align wyrównuje tekst, a nie elementy flex. ¦ text-align aligns text, not flex items.
+%dom (()=>{document.body.innerHTML='<div style="display:flex;width:300px;height:50px;$"><i id="k" style="width:100px"></i></div>';return document.querySelector('#k').getBoundingClientRect().left-document.querySelector('div').getBoundingClientRect().left})() => 100
+? Która deklaracja ułoży elementy flex jeden pod drugim? ¦ Which declaration stacks flex items one below another?
++ `flex-direction: column;` § Oś główna biegnie wtedy z góry na dół. ¦ The main axis then runs from top to bottom.
+- `flex-direction: row;` § row to wartość domyślna: obok siebie. ¦ row is the default: side by side.
+- `flex-flow: down;` § down nie jest poprawną wartością. ¦ down is not a valid value.
+- `align-content: column;` § align-content rozkłada linie i nie zmienia kierunku. ¦ align-content distributes lines and does not change direction.
+@ CSS/gr1
+? Która deklaracja tworzy siatkę z trzema równymi kolumnami? ¦ Which declaration creates a grid with three equal columns?
++ `grid-template-columns: 1fr 1fr 1fr;` § fr to część wolnego miejsca; krócej: repeat(3, 1fr). ¦ fr is a share of free space; shorter: repeat(3, 1fr).
+- `grid-template-columns: 3fr;` § To jedna kolumna na całą szerokość. ¦ This is one full-width column.
+- `grid-template-rows: 1fr 1fr 1fr;` § rows opisuje wiersze. ¦ rows describes rows.
+- `grid-columns: 3;` § Taka właściwość nie istnieje. ¦ There is no such property.
+%dom (()=>{document.body.innerHTML='<div style="display:grid;width:300px;$"><i></i></div>';return getComputedStyle(document.querySelector('div')).gridTemplateColumns})() => 100px 100px 100px
+@ CSS/rw1
+? Dla jakich okien zadziałają style wewnątrz `@media (max-width: 600px)`? ¦ For which windows do styles inside `@media (max-width: 600px)` apply?
++ O szerokości 600px i mniejszej ¦ 600px wide and narrower § max-width to górna granica, a 600px jeszcze się w niej mieści. ¦ max-width is an upper limit, and 600px is still included.
+- O szerokości 600px i większej ¦ 600px wide and wider § To zapis min-width. ¦ That is min-width.
+- Tylko o szerokości równej 600px ¦ Exactly 600px wide only § To zapis `width: 600px`. ¦ That is `width: 600px`.
+- Tylko na telefonach, niezależnie od okna ¦ Only on phones, whatever the window § Zapytanie sprawdza szerokość, a nie rodzaj urządzenia. ¦ The query tests width, not the device type.
+? Po co w stronie responsywnej wpisuje się `<meta name="viewport" content="width=device-width, initial-scale=1">`? ¦ Why does a responsive page include `<meta name="viewport" content="width=device-width, initial-scale=1">`?
++ Aby telefon użył prawdziwej szerokości ekranu ¦ So that phones use the real screen width § Bez niego telefon udaje szerokie okno i pomniejsza stronę. ¦ Without it, a phone pretends to have a wide window and shrinks the page.
+- Aby zablokować obracanie ekranu telefonu ¦ To stop the phone screen from rotating § Ten zapis nie wpływa na obracanie. ¦ This has no effect on rotation.
+- Aby strona zajmowała cały ekran bez paska ¦ To make the page full screen without the bar § Tryb pełnoekranowy włącza się inaczej. ¦ Full screen is enabled in another way.
+- Aby obrazy wczytywały się w mniejszym rozmiarze ¦ To load smaller images § Do tego służy srcset. ¦ That is what srcset is for.
+@ CSS/ef1
+? Co opisuje pierwsza liczba w `box-shadow: 4px 6px 8px gray;`? ¦ What does the first number in `box-shadow: 4px 6px 8px gray;` describe?
++ Przesunięcie cienia w poziomie ¦ The horizontal shadow offset § Kolejne liczby to przesunięcie w pionie i rozmycie. ¦ The next numbers are vertical offset and blur.
+- Przesunięcie cienia w pionie ¦ The vertical shadow offset § Pion to druga liczba. ¦ Vertical is the second number.
+- Rozmycie krawędzi cienia ¦ The blur of the shadow edge § Rozmycie to trzecia liczba. ¦ Blur is the third number.
+- Grubość ramki elementu ¦ The width of the element border § Ramkę opisuje border. ¦ A border is set with border.
+@ CSS/an1
+? Która właściwość płynnie zmieni kolor tła przycisku po najechaniu, bez `@keyframes`? ¦ Which property smoothly changes a button’s background on hover, without `@keyframes`?
++ `transition` § Określa, jak długo trwa przejście między dwoma stanami. ¦ It sets how long the change between two states takes.
+- `transform` § transform obraca, skaluje i przesuwa. ¦ transform rotates, scales and moves.
+- `animation` § animation potrzebuje nazwy klatek z @keyframes. ¦ animation needs a @keyframes name.
+- `translate` § translate tylko przesuwa element. ¦ translate only moves the element.
+@ Bootstrap/si1
+? Ile kolumn ma siatka Bootstrap w jednym wierszu? ¦ How many columns are in one row of the Bootstrap grid?
++ 12 § Klasa col-4 zajmuje więc trzecią część szerokości. ¦ So the class col-4 takes a third of the width.
+- 10 § Dziesięć byłoby wygodne w procentach, ale siatka ma 12. ¦ Ten would suit percentages, but the grid has 12.
+- 16 § 16 kolumn mają niektóre inne biblioteki. ¦ Some other libraries have 16 columns.
+- 6 § Klasa col-6 to połowa wiersza, a nie cały. ¦ The class col-6 is half a row, not all of it.

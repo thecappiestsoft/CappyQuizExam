@@ -1,0 +1,162 @@
+# INF.03: HTML
+= html
+@ HTML/st2
+? Co robi deklaracja `<!DOCTYPE html>` na początku pliku? ¦ What does `<!DOCTYPE html>` at the start of a file do?
++ Włącza tryb zgodny ze standardem ¦ It switches on standards mode § Bez niej przeglądarka może użyć trybu zgodności ze starymi stronami. ¦ Without it the browser may use quirks mode for old pages.
+- Ustawia język treści strony ¦ It sets the language of the content § Język ustawia atrybut `lang` w znaczniku html. ¦ Language is set by the `lang` attribute on html.
+- Ustawia kodowanie polskich znaków ¦ It sets the character encoding § Kodowanie podaje `<meta charset="utf-8">`. ¦ Encoding is given by `<meta charset="utf-8">`.
+- Dołącza bibliotekę języka HTML ¦ It loads the HTML library § HTML nie wymaga żadnej biblioteki. ¦ HTML needs no library.
+%dom document.compatMode => CSS1Compat
+? Na stronie zamiast „ż” widać „Å¼”. Czego najpewniej brakuje w sekcji head? ¦ A page shows “Å¼” instead of “ż”. What is most likely missing from the head?
++ `<meta charset="utf-8">` § Przeglądarka odczytała plik w innym kodowaniu, niż został zapisany. ¦ The browser read the file in a different encoding than it was saved in.
+- `<html lang="pl">` § Atrybut lang mówi o języku, ale nie zmienia odczytu bajtów. ¦ The lang attribute states the language but does not change how bytes are read.
+- `<title>Żaba</title>` § Tytuł nie wpływa na kodowanie. ¦ The title does not affect encoding.
+- `<meta name="author">` § To informacja o autorze strony. ¦ This only names the author.
+? Gdzie wyświetla się tekst z elementu `<title>`? ¦ Where does the text of the `<title>` element appear?
++ Na karcie przeglądarki ¦ On the browser tab § Widać go też w zakładkach i wynikach wyszukiwania. ¦ It also shows in bookmarks and search results.
+- Na górze treści strony ¦ At the top of the page content § Widoczny nagłówek tworzy `<h1>`. ¦ A visible heading is made with `<h1>`.
+- W dymku nad obrazem ¦ In a tooltip over an image § Dymek tworzy atrybut `title`, a nie element. ¦ A tooltip comes from the `title` attribute, not the element.
+- W stopce strony ¦ In the page footer § Stopkę tworzy się elementem `<footer>`. ¦ A footer is made with `<footer>`.
+@ HTML/te1
+? Który znacznik tworzy nagłówek najwyższego poziomu? ¦ Which tag creates the top-level heading?
++ `<h1>` § Kolejne poziomy to h2–h6; na stronie warto mieć jeden h1. ¦ The next levels are h2–h6; one h1 per page is good practice.
+- `<h6>` § h6 to nagłówek najniższego poziomu. ¦ h6 is the lowest level.
+- `<head>` § head to sekcja z metadanymi, której nie widać na stronie. ¦ head is the metadata section, not visible on the page.
+- `<header>` § header to sekcja nagłówkowa, która może zawierać h1. ¦ header is an introductory section that may contain an h1.
+@ HTML/te2
+? Który znacznik oznacza tekst **ważny**, a nie tylko pogrubiony? ¦ Which tag marks text as **important**, not just bold?
++ `<strong>` § Ma znaczenie dla czytników ekranu i wyszukiwarek. ¦ It carries meaning for screen readers and search engines.
+- `<b>` § b pogrubia, ale nie mówi, że treść jest ważna. ¦ b makes text bold without saying it is important.
+- `<big>` § Znacznik big jest wycofany i tylko powiększał tekst. ¦ big is obsolete and only enlarged text.
+- `<mark>` § mark zaznacza fragment jak zakreślacz. ¦ mark highlights text like a marker pen.
+? Który znacznik zapisze indeks górny, na przykład dwójkę w m²? ¦ Which tag writes superscript, such as the 2 in m²?
++ `<sup>` § sup pochodzi od superscript. ¦ sup stands for superscript.
+- `<sub>` § sub daje indeks dolny, na przykład w H₂O. ¦ sub gives subscript, as in H₂O.
+- `<small>` § small zmniejsza tekst, ale go nie podnosi. ¦ small shrinks the text but does not raise it.
+- `<top>` § Taki znacznik nie istnieje. ¦ There is no such tag.
+@ HTML/te3
+? Jak zapisać w treści strony znak `<`, żeby przeglądarka nie uznała go za znacznik? ¦ How do you write the `<` character in page content so it is not read as a tag?
++ `&lt;` § lt to skrót od less than. ¦ lt stands for less than.
+- `&gt;` § gt (greater than) daje znak większości. ¦ gt (greater than) gives the opposite sign.
+- `&amp;` § To encja znaku &. ¦ This is the entity for &.
+- `\<` § Ukośnik nie jest w HTML znakiem ucieczki. ¦ The backslash is not an escape character in HTML.
+%dom (d=>{d.innerHTML=String.raw`$`;return d.textContent})(document.createElement('p')) => <
+@ HTML/li1
+? Od jakiej liczby zacznie się numerowanie? ¦ Which number does the list start with?
+~html
+<ol start="5">
+  <li>HTML</li>
+  <li>CSS</li>
+</ol>
+~
++ Od 5 ¦ 5 § Atrybut start ustawia numer pierwszego punktu. ¦ The start attribute sets the first item number.
+- Od 1 ¦ 1 § Od 1 zaczyna się lista bez atrybutu start. ¦ Lists without start begin with 1.
+- Od 6 ¦ 6 § 6 dostanie dopiero drugi punkt. ¦ 6 is given to the second item.
+- Od 0 ¦ 0 § Numerowanie w HTML nie działa jak indeksy tablicy. ¦ HTML numbering is not like array indexes.
+%dom document.querySelector('ol').start => 5
+@ HTML/li2
+? Gdzie umieścić listę zagnieżdżoną, żeby kod był poprawny? ¦ Where must a nested list go for the code to be valid?
++ Wewnątrz elementu `<li>` ¦ Inside an `<li>` element § Bezpośrednim dzieckiem ul i ol może być tylko li (oraz elementy skryptowe). ¦ Only li (and script-supporting elements) may be a direct child of ul and ol.
+- Między dwoma `<li>` ¦ Between two `<li>` elements § Wygląda podobnie, ale walidator zgłosi błąd. ¦ It looks similar, but the validator reports an error.
+- W atrybucie `list` ¦ In the `list` attribute § Atrybut list łączy pole z elementem datalist. ¦ The list attribute links an input with a datalist.
+- Za elementem `</ul>` ¦ After the `</ul>` tag § To będzie osobna lista, a nie zagnieżdżona. ¦ That makes a separate list, not a nested one.
+@ HTML/od1
+? Który odnośnik otworzy stronę w nowej karcie? ¦ Which link opens a page in a new tab?
++ `<a href="a.html" target="_blank">` § Wartość _blank otwiera nowe miejsce przeglądania. ¦ The value _blank opens a new browsing context.
+- `<a href="a.html" target="_self">` § _self to wartość domyślna: ta sama karta. ¦ _self is the default: the same tab.
+- `<a href="a.html" rel="new">` § rel opisuje związek ze stroną i nie otwiera karty. ¦ rel describes the relationship and opens no tab.
+- `<a href="_blank" src="a.html">` § Element a nie ma src, a href wskazuje tu na zły adres. ¦ The a element has no src, and href points to the wrong address.
+? Plik `oferta.html` leży w folderze `strony`, a `logo.png` w folderze `img` obok niego. Jak w `oferta.html` wskazać logo? ¦ `oferta.html` is in the folder `strony`, and `logo.png` is in `img` next to that folder. How does `oferta.html` refer to the logo?
++ `../img/logo.png` § Dwie kropki wychodzą z folderu strony, a potem wchodzimy do img. ¦ Two dots leave the folder strony, then we enter img.
+- `img/logo.png` § Szukałoby folderu img wewnątrz folderu strony. ¦ This looks for img inside the folder strony.
+- `./img/logo.png` § Kropka to bieżący folder, czyli znów strony/img. ¦ One dot is the current folder, so strony/img again.
+- `strony/img/logo.png` § Szukałoby strony/strony/img. ¦ This looks for strony/strony/img.
+%js new URL("$","https://x.pl/w/strony/oferta.html").pathname => /w/img/logo.png
+@ HTML/od2
+? Co zrobi kliknięcie odnośnika `<a href="#cennik">`? ¦ What does clicking `<a href="#cennik">` do?
++ Przewinie stronę do elementu z id „cennik” ¦ Scrolls to the element with id “cennik” § Znak # wskazuje identyfikator na tej samej stronie. ¦ The # sign points to an id on the same page.
+- Przewinie do elementów z klasą „cennik” ¦ Scrolls to elements with class “cennik” § Kotwica używa id, a nie klasy. ¦ An anchor uses an id, not a class.
+- Otworzy plik `cennik.html` z tego folderu ¦ Opens the file `cennik.html` from this folder § Do tego potrzebna jest nazwa pliku bez #. ¦ That needs a file name without #.
+- Zmieni kolor strony na „cennik” ¦ Changes the page colour to “cennik” § Znak # oznacza kolor w CSS, a nie w href. ¦ # means a colour in CSS, not in href.
+@ HTML/ob1
+? Do czego służy atrybut `alt` w elemencie `<img>`? ¦ What is the `alt` attribute of `<img>` for?
++ Zastępuje obraz tekstem, gdy go nie widać ¦ It replaces the image with text when it cannot be seen § Odczytuje go czytnik ekranu, pojawia się też po błędzie wczytania. ¦ Screen readers read it, and it appears when loading fails.
+- Pokazuje podpis pod obrazem dla wszystkich ¦ It shows a caption below the image for everyone § Widoczny podpis tworzy `<figcaption>`. ¦ A visible caption is made with `<figcaption>`.
+- Wskazuje drugi obraz w lepszej jakości ¦ It points to a second, better image § Inne wersje obrazu podaje `srcset`. ¦ Other image versions go into `srcset`.
+- Ustawia obraz z lewej lub z prawej strony ¦ It places the image on the left or right § Położenie ustala się w CSS. ¦ Position is set in CSS.
+@ HTML/tb2
+? Ile kolumn ma ta tabela? ¦ How many columns does this table have?
+~html
+<table>
+  <tr><td colspan="2">A</td><td>B</td></tr>
+  <tr><td>C</td><td>D</td><td>E</td></tr>
+</table>
+~
++ 3 § Komórka A zajmuje dwie kolumny, a B trzecią. ¦ Cell A covers two columns and B takes the third.
+- 2 § To liczba komórek w pierwszym wierszu, bez uwzględnienia colspan. ¦ That is the cell count of row one, ignoring colspan.
+- 4 § colspan nie dodaje kolumny w drugim wierszu. ¦ colspan does not add a column in row two.
+- 5 § 5 to liczba wszystkich komórek w tabeli. ¦ 5 is the number of all cells.
+? Która para atrybutów scala komórki tabeli w pionie i w poziomie? ¦ Which pair of attributes merges table cells vertically and horizontally?
++ `rowspan` i `colspan` ¦ `rowspan` and `colspan` § rowspan łączy wiersze (w pionie), colspan kolumny (w poziomie). ¦ rowspan joins rows (vertically), colspan joins columns (horizontally).
+- `colspan` i `rowspan` ¦ `colspan` and `rowspan` § Kolejność odwrotna: colspan działa w poziomie. ¦ The order is reversed: colspan works horizontally.
+- `cellspacing` i `border` ¦ `cellspacing` and `border` § To dawne atrybuty odstępu i ramki. ¦ These are old spacing and border attributes.
+- `merge` i `span` ¦ `merge` and `span` § Atrybut merge nie istnieje, a span dotyczy col. ¦ merge does not exist, and span belongs to col.
+@ HTML/fo1
+? Pole ma pokazać kropki zamiast wpisywanych znaków. Jaki to `type`? ¦ An input should show dots instead of typed characters. Which `type` is it?
++ `password` § Ukrywa znaki tylko na ekranie, nie szyfruje ich przy wysyłaniu. ¦ It hides characters on screen only and does not encrypt them.
+- `hidden` § Ukryte pole w ogóle nie jest widoczne. ¦ A hidden field is not visible at all.
+- `secret` § Takiej wartości nie ma, więc zadziała jak text. ¦ There is no such value, so it acts like text.
+- `text` § Zwykłe pole pokazuje wpisane znaki. ¦ A plain field shows the typed characters.
+? Co trzeba ustawić, żeby z kilku pól `radio` dało się wybrać tylko jedno? ¦ What makes it possible to select only one of several `radio` inputs?
++ Tę samą wartość `name` ¦ The same `name` value § Pola z tą samą nazwą tworzą jedną grupę. ¦ Inputs sharing a name form one group.
+- Tę samą wartość `id` ¦ The same `id` value § id musi być na stronie niepowtarzalne. ¦ An id must be unique on the page.
+- Tę samą wartość `value` ¦ The same `value` value § Wtedy nie wiadomo, którą opcję wybrano. ¦ Then you could not tell which option was chosen.
+- Atrybut `checked` w każdym ¦ The `checked` attribute on each § checked zaznacza pole na start. ¦ checked preselects the input.
+? Jak powiązać etykietę z polem `<input id="wiek">`? ¦ How do you link a label with `<input id="wiek">`?
++ `<label for="wiek">Wiek</label>` § Wartość for ma być równa id pola; kliknięcie etykiety aktywuje pole. ¦ for must equal the input id; clicking the label focuses the field.
+- `<label id="wiek">Wiek</label>` § Powtórzone id jest błędem i nic nie łączy. ¦ A repeated id is an error and links nothing.
+- `<label name="wiek">Wiek</label>` § Etykieta nie łączy się z polem przez name. ¦ A label is not linked by name.
+- `<label href="#wiek">Wiek</label>` § href działa w odnośnikach, a nie w etykietach. ¦ href works in links, not labels.
+%dom (()=>{document.body.innerHTML=`$<input id="wiek">`;const l=document.querySelector('label');return l.control?l.control.id:'-'})() => wiek
+@ HTML/fv1
+? Które pole przyjmie tylko kod w formacie 00-000? ¦ Which input accepts only a postcode in the 00-000 format?
++ `<input pattern="[0-9]{2}-[0-9]{3}">` § Dwie cyfry, myślnik, trzy cyfry; wzorzec dotyczy całej wartości. ¦ Two digits, a hyphen, three digits; the pattern covers the whole value.
+- `<input pattern="[0-9]{2,3}">` § To 2 lub 3 cyfry, bez myślnika. ¦ This means 2 or 3 digits without a hyphen.
+- `<input pattern="[0-9]-[0-9]">` § To po jednej cyfrze z każdej strony. ¦ This allows one digit on each side.
+- `<input type="number" max="99999">` § Pole liczbowe nie przyjmie myślnika w środku. ¦ A number field will not accept a hyphen in the middle.
+%dom (()=>{document.body.innerHTML=`$`;const i=document.querySelector('input'),t=v=>{i.value=v;return i.value===v&&i.checkValidity()};return [t('12-345'),t('1-2'),t('123'),t('12345')].join()})() => true,false,false,false
+? Które pole nie pozwoli wysłać formularza, gdy zostanie puste? ¦ Which input blocks form submission when left empty?
++ `<input name="imie" required>` § required wymaga wpisania wartości. ¦ required demands a value.
+- `<input name="imie" placeholder="Imię">` § placeholder to tylko podpowiedź w polu. ¦ placeholder is only a hint in the field.
+- `<input name="imie" autofocus>` § autofocus ustawia kursor po otwarciu strony. ¦ autofocus places the cursor on page load.
+- `<input name="imie" readonly>` § readonly blokuje edycję, ale nie wymaga wartości. ¦ readonly blocks editing but requires no value.
+%dom (()=>{document.body.innerHTML=`$`;return document.querySelector('input').checkValidity()})() => false
+@ HTML/fo2
+? Który element tworzy listę rozwijaną z opcjami do wyboru? ¦ Which element creates a drop-down list of options?
++ `<select>` § Opcje zapisuje się w nim elementami option. ¦ Its choices are written as option elements.
+- `<dl>` § dl to lista opisów. ¦ dl is a description list.
+- `<textarea>` § textarea to wielowierszowe pole tekstowe. ¦ textarea is a multi-line text field.
+- `<fieldset>` § fieldset grupuje pola w ramce. ¦ fieldset groups fields in a frame.
+@ HTML/se1
+? Który element najlepiej obejmie główne menu z odnośnikami? ¦ Which element best wraps the main menu with links?
++ `<nav>` § nav mówi przeglądarce i czytnikom, że to nawigacja. ¦ nav tells browsers and screen readers that this is navigation.
+- `<main>` § main zawiera główną treść strony. ¦ main holds the main content.
+- `<menuitem>` § Ten element został usunięty ze standardu. ¦ This element was removed from the standard.
+- `<aside>` § aside to treść poboczna, na przykład reklama. ¦ aside is side content such as an advert.
+? Który element ma znaczenie semantyczne? ¦ Which element carries semantic meaning?
++ `<article>` § Oznacza samodzielną treść, na przykład wpis na blogu. ¦ It marks self-contained content such as a blog post.
+- `<div>` § div to neutralny pojemnik blokowy. ¦ div is a neutral block container.
+- `<span>` § span to neutralny pojemnik w tekście. ¦ span is a neutral inline container.
+- `<font>` § font był tylko opisem wyglądu i jest wycofany. ¦ font only described looks and is obsolete.
+@ HTML/mm1
+? Który zapis pokaże film z przyciskami odtwarzania? ¦ Which code shows a video with playback buttons?
++ `<video src="f.mp4" controls></video>` § controls włącza przyciski przeglądarki. ¦ controls turns on the browser buttons.
+- `<video src="f.mp4" autoplay></video>` § autoplay uruchamia film, ale nie pokazuje przycisków. ¦ autoplay starts the video without buttons.
+- `<video href="f.mp4" controls></video>` § Plik wskazuje src, a nie href. ¦ The file is given in src, not href.
+- `<movie src="f.mp4" controls></movie>` § Element movie nie istnieje. ¦ There is no movie element.
+@ HTML/wl1
+? Do czego służy walidator W3C? ¦ What is the W3C validator for?
++ Sprawdza zgodność kodu ze standardem ¦ It checks code against the standard § Znajdzie na przykład brak zamknięcia znacznika albo powtórzone id. ¦ It finds, for example, unclosed tags or repeated ids.
+- Mierzy szybkość wczytywania strony ¦ It measures page loading speed § Szybkość mierzy na przykład Lighthouse. ¦ Speed is measured by tools such as Lighthouse.
+- Zmniejsza pliki przed publikacją ¦ It shrinks files before publishing § To minifikacja. ¦ That is minification.
+- Poprawia błędy w treści i ortografii ¦ It corrects spelling and content § Walidator nie czyta treści ze zrozumieniem i niczego nie zmienia. ¦ The validator does not understand content and changes nothing.

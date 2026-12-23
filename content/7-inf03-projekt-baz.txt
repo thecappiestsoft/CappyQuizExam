@@ -1,0 +1,122 @@
+# INF.03: pojęcia i projektowanie baz danych
+= dbp
+@ Bazy-Danych/klucze
+? Co jest zadaniem klucza podstawowego (PRIMARY KEY)? ¦ What is the job of a primary key?
++ Jednoznacznie wskazuje wiersz tabeli ¦ It uniquely identifies a table row § Wartości klucza nie mogą się powtarzać ani być puste. ¦ Key values cannot repeat or be empty.
+- Łączy wiersz tabeli z wierszem innej tabeli ¦ It links a row with a row of another table § Łączy klucz obcy, który wskazuje klucz podstawowy. ¦ A foreign key does that, by pointing at a primary key.
+- Szyfruje dane w tabeli ¦ It encrypts the table data § Klucz w bazie nie ma nic wspólnego z szyfrowaniem. ¦ A database key has nothing to do with encryption.
+- Ustala kolejność kolumn ¦ It sets the order of columns § Kolejność kolumn wynika z definicji tabeli. ¦ Column order comes from the table definition.
+? W tabeli `wypozyczenia` jest kolumna `ksiazka_id` wskazująca `id` w tabeli `ksiazki`. Czym jest `ksiazka_id`? ¦ The table `wypozyczenia` has a column `ksiazka_id` pointing to `id` in `ksiazki`. What is `ksiazka_id`?
++ Kluczem obcym ¦ A foreign key § Może się powtarzać: jedną książkę można wypożyczyć wiele razy. ¦ It may repeat: one book can be borrowed many times.
+- Kluczem podstawowym ¦ A primary key § Podstawowy nie mógłby się powtarzać w tabeli wypożyczeń. ¦ A primary key could not repeat in the loans table.
+- Kluczem kandydującym ¦ A candidate key § Kandydujący musiałby być niepowtarzalny w tej tabeli. ¦ A candidate key would have to be unique in this table.
+- Aliasem kolumny ¦ A column alias § Alias to tymczasowa nazwa w zapytaniu. ¦ An alias is a temporary name in a query.
+? Czym jest klucz złożony? ¦ What is a composite key?
++ Kluczem z co najmniej dwóch kolumn ¦ A key made of two or more columns § Na przykład para (uczen_id, kurs_id) w tabeli zapisów. ¦ For example the pair (student_id, course_id) in an enrolment table.
+- Kluczem zawierającym cyfry oraz litery ¦ A key containing both digits and letters § Rodzaj znaków nie ma znaczenia. ¦ The kind of characters does not matter.
+- Kluczem używanym w dwóch bazach ¦ A key used in two databases § Klucz dotyczy jednej tabeli. ¦ A key concerns one table.
+- Kluczem dłuższym niż 10 znaków ¦ A key longer than 10 characters § Długość nie zmienia rodzaju klucza. ¦ Length does not change the key type.
+@ Bazy-Danych/tabela
+? Jak w bazie relacyjnej nazywa się pojedynczy wiersz tabeli? ¦ In a relational database, what is a single table row called?
++ Rekord ¦ A record § Rekord to też krotka: komplet danych o jednym obiekcie. ¦ Also called a tuple: all data about one object.
+- Pole ¦ A field § Pole to jedna wartość w wierszu lub kolumna. ¦ A field is one value in a row, or a column.
+- Encja ¦ An entity § Encja to rodzaj obiektu, na przykład „Książka”. ¦ An entity is a kind of object, such as “Book”.
+- Atrybut ¦ An attribute § Atrybut to cecha, czyli kolumna. ¦ An attribute is a feature, i.e. a column.
+? Co oznacza NULL w komórce tabeli? ¦ What does NULL in a table cell mean?
++ Brak wartości ¦ No value § To nie to samo co 0 ani pusty tekst. ¦ It is not the same as 0 or empty text.
+- Liczbę zero ¦ The number zero § Zero to konkretna, znana wartość. ¦ Zero is a specific, known value.
+- Pusty tekst ¦ Empty text § Pusty tekst '' jest wartością i ma długość 0. ¦ Empty text '' is a value with length 0.
+- Błąd zapisu ¦ A write error § NULL jest poprawnym stanem, jeśli kolumna na to pozwala. ¦ NULL is a valid state if the column allows it.
+@ Bazy-Danych/typ1
+? Jaki typ kolumny wybrać dla ceny w złotych i groszach? ¦ Which column type should be used for a price with two decimal places?
++ DECIMAL(8,2) § Zapisuje liczby dziesiętne dokładnie, bez błędów zaokrągleń. ¦ It stores decimals exactly, without rounding errors.
+- FLOAT § FLOAT przechowuje przybliżenia, więc sumy mogą się nie zgadzać. ¦ FLOAT stores approximations, so totals may be off.
+- INT(8,2) § INT to liczby całkowite i nie ma części ułamkowej. ¦ INT is for whole numbers and has no fraction.
+- VARCHAR(10) § Tekstu nie da się poprawnie sortować ani sumować jak liczb. ¦ Text does not sort or add up properly as numbers.
+? Czym różni się CHAR(10) od VARCHAR(10)? ¦ How does CHAR(10) differ from VARCHAR(10)?
++ CHAR ma stałą długość, a VARCHAR zmienną ¦ CHAR has a fixed length, VARCHAR a variable one § CHAR pasuje do kodów o stałej długości, na przykład PESEL. ¦ CHAR suits fixed-length codes such as ID numbers.
+- CHAR przechowuje liczby, a VARCHAR tekst ¦ CHAR stores numbers, VARCHAR text § Oba typy są tekstowe. ¦ Both are text types.
+- CHAR pozwala na NULL, a VARCHAR nie ¦ CHAR allows NULL, VARCHAR does not § Decyduje o tym NOT NULL, a nie typ. ¦ That depends on NOT NULL, not on the type.
+- CHAR mieści więcej znaków niż VARCHAR ¦ CHAR holds more characters than VARCHAR § W obu przypadkach to najwyżej 10 znaków. ¦ Both hold at most 10 characters here.
+? Jaki typ najlepiej pasuje do daty urodzenia bez godziny? ¦ Which type best suits a date of birth without a time?
++ DATE § Zapisuje rok, miesiąc i dzień oraz pozwala liczyć różnice dat. ¦ It stores year, month and day and lets you calculate differences.
+- DATETIME § Dodałby niepotrzebną godzinę. ¦ It would add an unnecessary time.
+- YEAR § YEAR przechowuje sam rok. ¦ YEAR stores the year only.
+- TEXT § W tekście baza nie sprawdzi, czy data istnieje. ¦ With text the database cannot check that the date exists.
+? Która cecha kolumny nie pozwoli zapisać dwóch takich samych adresów e-mail? ¦ Which column constraint prevents storing two identical email addresses?
++ UNIQUE § UNIQUE pilnuje niepowtarzalności, a kolumna nie musi być kluczem podstawowym. ¦ UNIQUE enforces uniqueness without making the column a primary key.
+- NOT NULL § NOT NULL wymaga wartości, ale pozwala ją powtórzyć. ¦ NOT NULL demands a value but allows repeats.
+- DEFAULT § DEFAULT podaje wartość domyślną. ¦ DEFAULT supplies a default value.
+- UNSIGNED § UNSIGNED dotyczy liczb bez znaku minus. ¦ UNSIGNED concerns numbers without a minus sign.
+@ Bazy-Danych/er2
+? Uczeń chodzi na wiele kółek, a kółko ma wielu uczniów. Jaki to związek? ¦ A student attends many clubs, and a club has many students. What relationship is it?
++ wiele do wielu ¦ many-to-many § Z obu stron występuje „wiele”. ¦ “Many” appears on both sides.
+- jeden do wielu ¦ one-to-many § Tak byłoby, gdyby uczeń mógł wybrać tylko jedno kółko. ¦ That would hold if a student could choose only one club.
+- jeden do jednego ¦ one-to-one § To wymagałoby jednego ucznia na jedno kółko. ¦ That would need one student per club.
+- wiele do jednego ¦ many-to-one § To jeden do wielu czytane od drugiej strony. ¦ That is one-to-many read from the other side.
+? Jak w bazie relacyjnej zapisać związek „wiele do wielu”? ¦ How is a many-to-many relationship implemented in a relational database?
++ Trzecią tabelą z dwoma kluczami obcymi ¦ With a third table holding two foreign keys § Każdy jej wiersz łączy jedną parę, na przykład ucznia i kółko. ¦ Each of its rows links one pair, such as a student and a club.
+- Kolumną z listą id po przecinku ¦ With a column of comma-separated ids § Łamie to pierwszą postać normalną i utrudnia wyszukiwanie. ¦ This breaks first normal form and makes searching hard.
+- Kluczem obcym w jednej z tabel ¦ With a foreign key in one of the tables § Jeden klucz obcy daje tylko „jeden do wielu”. ¦ One foreign key only gives one-to-many.
+- Połączeniem obu tabel w jedną ¦ By merging both tables into one § Dane uczniów i kółek powtarzałyby się w wierszach. ¦ Student and club data would repeat across rows.
+? Jeden klient ma wiele zamówień, a zamówienie należy do jednego klienta. Gdzie umieścić klucz obcy? ¦ One client has many orders, and each order belongs to one client. Where does the foreign key go?
++ W tabeli zamówień ¦ In the orders table § Klucz obcy stoi po stronie „wiele”. ¦ The foreign key sits on the “many” side.
+- W tabeli klientów ¦ In the clients table § Klient musiałby wtedy przechować wiele numerów zamówień. ¦ A client would then have to store many order numbers.
+- W obu tabelach ¦ In both tables § Wystarczy jeden; dwa mogłyby sobie przeczyć. ¦ One is enough; two could contradict each other.
+- W tabeli pośredniej ¦ In a junction table § Tabela pośrednia jest potrzebna przy „wiele do wielu”. ¦ A junction table is needed for many-to-many.
+@ Bazy-Danych/er1
+? Co na diagramie ER w notacji Chena oznacza romb? ¦ What does a diamond mean in a Chen ER diagram?
++ Związek ¦ A relationship § Na przykład „wypożycza” między czytelnikiem a książką. ¦ For example “borrows” between a reader and a book.
+- Encję ¦ An entity § Encja to prostokąt. ¦ An entity is a rectangle.
+- Atrybut ¦ An attribute § Atrybut to owal. ¦ An attribute is an oval.
+- Klucz ¦ A key § Klucz oznacza się podkreśleniem nazwy atrybutu. ¦ A key is marked by underlining the attribute name.
+? Co w notacji kruczej stopki oznacza zakończenie linii w kształcie stopki? ¦ In crow’s foot notation, what does a line ending in a foot mean?
++ Stronę „wiele” ¦ The “many” side § Pojedyncza kreska oznacza stronę „jeden”. ¦ A single bar means the “one” side.
+- Stronę „jeden” ¦ The “one” side § „Jeden” to pojedyncza poprzeczna kreska. ¦ “One” is a single crossing bar.
+- Klucz główny ¦ The primary key § Klucz oznacza się skrótem PK przy atrybucie. ¦ The key is marked PK next to the attribute.
+- Brak związku ¦ No relationship § Brak związku to po prostu brak linii. ¦ No relationship simply means no line.
+@ Bazy-Danych/nf1
+? Tabela ma kolumnę `telefony` z wartościami typu „501…, 602…”. Którą postać normalną łamie? ¦ A table has a column `phones` with values such as “501…, 602…”. Which normal form does it break?
++ Pierwszą ¦ First § 1NF wymaga jednej, niepodzielnej wartości w każdej komórce. ¦ 1NF requires a single, atomic value in each cell.
+- Drugą ¦ Second § 2NF dotyczy zależności od całego klucza złożonego. ¦ 2NF is about depending on the whole composite key.
+- Trzecią ¦ Third § 3NF dotyczy zależności między kolumnami spoza klucza. ¦ 3NF is about dependencies between non-key columns.
+- Żadnej ¦ None § Lista w komórce to typowe naruszenie 1NF. ¦ A list in a cell is a typical 1NF violation.
+@ Bazy-Danych/nf3
+? Tabela uczniów ma kolumny `id`, `nazwisko`, `kod_pocztowy`, `miasto`, a miasto wynika z kodu. Którą postać łamie, choć spełnia 2NF? ¦ A students table has `id`, `surname`, `postcode`, `city`, where city follows from the postcode. Which form does it break while meeting 2NF?
++ Trzecią (3NF) ¦ Third (3NF) § Miasto zależy od kodu, a nie bezpośrednio od klucza; to zależność przechodnia. ¦ City depends on the postcode, not directly on the key: a transitive dependency.
+- Pierwszą (1NF) ¦ First (1NF) § Wartości w komórkach są pojedyncze, więc 1NF jest spełniona. ¦ Cell values are single, so 1NF holds.
+- Drugą (2NF) ¦ Second (2NF) § Klucz ma jedną kolumnę, więc 2NF jest spełniona. ¦ The key has one column, so 2NF holds.
+- Zerową (UNF) ¦ Unnormalised (UNF) § UNF to nazwa stanu przed normalizacją. ¦ UNF names the state before normalisation.
+@ Bazy-Danych/nf0
+? Jaki jest główny cel normalizacji bazy danych? ¦ What is the main goal of normalising a database?
++ Ograniczenie powtarzania danych ¦ Reducing repeated data § Zmiana w jednym miejscu wystarcza, więc dane pozostają spójne. ¦ A change in one place is enough, so data stays consistent.
+- Zmniejszenie liczby tabel ¦ Reducing the number of tables § Tabel zwykle przybywa. ¦ The number of tables usually grows.
+- Zaszyfrowanie poufnych kolumn ¦ Encrypting confidential columns § Normalizacja dotyczy układu danych, a nie szyfrowania. ¦ Normalisation is about data layout, not encryption.
+- Usunięcie kluczy obcych ¦ Removing foreign keys § Kluczy obcych zwykle przybywa. ¦ Foreign keys usually increase.
+@ Bazy-Danych/cechy
+? Co oznacza integralność referencyjna? ¦ What does referential integrity mean?
++ Klucz obcy wskazuje istniejący rekord ¦ A foreign key points to an existing record § Baza nie pozwoli na przykład na zamówienie nieistniejącego klienta. ¦ The database will not allow, say, an order of a client who does not exist.
+- Każda tabela ma tyle samo wierszy ¦ Every table has the same number of rows § Liczba wierszy może być dowolna. ¦ The number of rows can be anything.
+- Każda kolumna tabeli ma inny typ danych ¦ Every column of a table has a different data type § Typy kolumn mogą się powtarzać. ¦ Column types may repeat.
+- Każde zapytanie zwraca jakiś wynik ¦ Every query returns something § Pusty wynik jest poprawny. ¦ An empty result is valid.
+? Przelew składa się z dwóch zmian: odjęcia z jednego konta i dodania do drugiego. Jaka cecha transakcji gwarantuje, że wykonają się obie albo żadna? ¦ A transfer makes two changes: subtracting from one account and adding to another. Which transaction property guarantees both or neither?
++ Niepodzielność ¦ Atomicity § To litera A w skrócie ACID (atomicity). ¦ This is the A in ACID.
+- Izolacja ¦ Isolation § Izolacja oddziela transakcje działające jednocześnie. ¦ Isolation separates transactions running at the same time.
+- Trwałość ¦ Durability § Trwałość mówi, że zatwierdzone zmiany przetrwają awarię. ¦ Durability means committed changes survive a crash.
+- Spójność ¦ Consistency § Spójność mówi o zachowaniu reguł bazy. ¦ Consistency is about keeping database rules.
+@ Bazy-Danych/prj1
+? Który z tych programów **nie** jest systemem zarządzania bazą danych? ¦ Which of these programs is **not** a database management system?
++ Apache HTTP Server § To serwer stron WWW. ¦ It is a web server.
+- PostgreSQL § To darmowy system baz relacyjnych. ¦ It is a free relational database system.
+- MariaDB § To system baz relacyjnych, następca MySQL w XAMPP. ¦ It is a relational system, used in XAMPP in place of MySQL.
+- SQLite § To mała baza w jednym pliku, na przykład w telefonach. ¦ It is a small single-file database used in phones, for example.
+? Czym jest indeks w bazie danych? ¦ What is an index in a database?
++ Strukturą, która przyspiesza wyszukiwanie ¦ A structure that speeds up searching § W zamian zajmuje miejsce i spowalnia nieco zapis. ¦ In return it takes space and slightly slows writing.
+- Kopią zapasową wszystkich danych tabeli ¦ A backup copy of all the table’s data § Kopię tworzy się osobnym narzędziem. ¦ A backup is made with a separate tool.
+- Numerem ostatniego wiersza tabeli ¦ The number of the last table row § Taki numer daje AUTO_INCREMENT. ¦ That number comes from AUTO_INCREMENT.
+- Listą użytkowników z dostępem ¦ A list of users with access § Dostęp opisują uprawnienia. ¦ Access is described by privileges.
+? Do czego w bazie danych służy raport? ¦ What is a report used for in a database?
++ Do czytelnego pokazania lub wydruku danych ¦ To present or print data clearly § Raport tylko prezentuje dane i nie służy do ich wpisywania. ¦ A report only presents data and is not for entering it.
+- Do wprowadzania i poprawiania rekordów w tabeli ¦ To enter and correct records in a table § Do wpisywania służy formularz. ¦ A form is for data entry.
+- Do łączenia tabel kluczami ¦ To link tables with keys § Związki ustala się w strukturze bazy. ¦ Relationships are set in the database structure.
+- Do zmiany typów kolumn ¦ To change column types § Służy do tego ALTER TABLE. ¦ That is done with ALTER TABLE.

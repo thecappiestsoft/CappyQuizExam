@@ -1,0 +1,205 @@
+# INF.04: aplikacje mobilne (głównie Android, trochę iOS i .NET MAUI)
+= mob
+@ Android/st-ide
+? Które środowisko jest oficjalnym narzędziem do tworzenia aplikacji na Androida? ¦ Which environment is the official tool for building Android applications?
++ Android Studio § Ma emulator, edytor układów i Gradle. ¦ It has an emulator, a layout editor and Gradle.
+- Xcode § Xcode służy do aplikacji na iOS. ¦ Xcode is for iOS applications.
+- Visual Studio Code § To ogólny edytor; aplikacje da się w nim pisać, ale nie jest oficjalnym IDE Androida. ¦ It is a general editor, not the official Android IDE.
+- NetBeans § To IDE głównie dla Javy na komputerach. ¦ It is an IDE mainly for desktop Java.
+? Do czego służy emulator (AVD) w Android Studio? ¦ What is the emulator (AVD) in Android Studio for?
++ Uruchamia aplikację na wirtualnym telefonie ¦ It runs the app on a virtual phone § Można wybrać rozmiar ekranu i wersję Androida. ¦ You can choose a screen size and Android version.
+- Zamienia kod Kotlina na kod Swifta ¦ It converts Kotlin into Swift § Emulator nie tłumaczy języków. ¦ An emulator does not translate languages.
+- Publikuje aplikację w sklepie Google Play ¦ It publishes the app on Google Play § Publikacja odbywa się w Konsoli Play. ¦ Publishing happens in the Play Console.
+- Sprawdza pisownię tekstów w aplikacji ¦ It checks spelling in the app § To rola edytora. ¦ That is an editor’s role.
+? Do czego służy Gradle w projekcie Androida? ¦ What is Gradle used for in an Android project?
++ Buduje aplikację i pobiera biblioteki ¦ It builds the app and downloads libraries § Zależności wpisuje się w pliku build.gradle. ¦ Dependencies go in the build.gradle file.
+- Rysuje układ ekranu w podglądzie ¦ It draws the screen layout preview § To edytor układów. ¦ That is the layout editor.
+- Przechowuje dane użytkownika ¦ It stores user data § Dane trzyma na przykład SQLite. ¦ SQLite, for example, stores data.
+- Śledzi zmiany w kodzie całego zespołu ¦ It tracks code changes made by the whole team § To rola Gita. ¦ That is Git’s role.
+@ Android/st-arch
+? Co zawiera plik `AndroidManifest.xml`? ¦ What does `AndroidManifest.xml` contain?
++ Opis składników i uprawnień aplikacji ¦ A description of app components and permissions § System czyta go przed uruchomieniem aplikacji. ¦ The system reads it before launching the app.
+- Układ przycisków na głównym ekranie ¦ The button layout of the main screen § Układy leżą w res/layout. ¦ Layouts are in res/layout.
+- Tłumaczenia tekstów na inne języki ¦ Translations into other languages § Tłumaczenia są w res/values-xx. ¦ Translations are in res/values-xx.
+- Listę zakupów zrobionych w aplikacji ¦ A list of in-app purchases made § To dane, a nie opis aplikacji. ¦ That is data, not an app description.
+@ Android/ne-watki
+? Aplikacja ma pobrać dane z internetu. Co trzeba dopisać w manifeście? ¦ An app must download data from the internet. What must be added to the manifest?
++ `<uses-permission android:name="android.permission.INTERNET" />` § Bez tego połączenie zakończy się błędem. ¦ Without it the connection fails.
+- `<uses-feature android:name="android.hardware.wifi" />` § To wymaganie sprzętu, a nie pozwolenie. ¦ That is a hardware requirement, not a permission.
+- `<uses-permission android:name="android.permission.CAMERA" />` § To dostęp do aparatu. ¦ That is camera access.
+- `<activity android:name=".Internet" />` § To deklaracja ekranu. ¦ That declares a screen.
+? Dlaczego pobierania danych z sieci nie robi się w głównym wątku aplikacji? ¦ Why is network access not done on the app’s main thread?
++ Interfejs przestałby reagować ¦ The interface would stop responding § Główny wątek rysuje ekran i obsługuje dotyk. ¦ The main thread draws the screen and handles touches.
+- Telefon straciłby zasięg ¦ The phone would lose signal § Wątek nie wpływa na zasięg. ¦ A thread does not affect the signal.
+- Dane przyszłyby niezaszyfrowane ¦ Data would arrive unencrypted § Szyfruje HTTPS, a nie wątek. ¦ HTTPS encrypts, not the thread.
+- Główny wątek działa tylko raz ¦ The main thread runs only once § Działa przez cały czas życia aplikacji. ¦ It runs for the whole life of the app.
+@ Android/st-logcat
+? Gdzie w Android Studio zobaczysz komunikat z `Log.d("TEST", "ok")`? ¦ Where in Android Studio do you see a message from `Log.d("TEST", "ok")`?
++ W oknie Logcat ¦ In the Logcat window § Listę można filtrować po etykiecie TEST. ¦ You can filter the list by the tag TEST.
+- Na ekranie telefonu ¦ On the phone screen § Na ekranie pojawi się Toast, a nie Log. ¦ A Toast appears on screen, not a Log.
+- W pliku build.gradle ¦ In the build.gradle file § To plik ustawień budowania. ¦ That is a build settings file.
+- W pasku powiadomień ¦ In the notification bar § Powiadomienia tworzy się osobno. ¦ Notifications are created separately.
+@ Android/to-widoki
+? Jak w aktywności Androida odczytać widok o id `btnOk`? ¦ How do you get the view with id `btnOk` in an Android activity?
++ `findViewById(R.id.btnOk)` § Klasa R zawiera numery zasobów utworzone podczas budowania. ¦ The class R holds resource numbers generated at build time.
+- `getElementById("btnOk")` § To metoda z JavaScriptu. ¦ That is a JavaScript method.
+- `findViewById("btnOk")` § Metoda przyjmuje numer zasobu, a nie tekst. ¦ The method takes a resource number, not text.
+- `R.layout.btnOk` § R.layout wskazuje plik układu. ¦ R.layout points to a layout file.
+@ Android/to-toast
+? Co robi `Toast.makeText(this, "Zapisano", Toast.LENGTH_SHORT)` bez dalszego ciągu? ¦ What does `Toast.makeText(this, "Zapisano", Toast.LENGTH_SHORT)` do on its own?
++ Tworzy komunikat, ale go nie pokazuje ¦ It creates a message but does not show it § Trzeba jeszcze wywołać .show(). ¦ You also need to call .show().
+- Pokazuje komunikat na około 2 sekundy ¦ It shows a message for about 2 seconds § Bez .show() nic się nie pojawi. ¦ Without .show() nothing appears.
+- Pokazuje okno z przyciskiem OK ¦ It shows a window with an OK button § Okno z przyciskami to AlertDialog. ¦ A window with buttons is an AlertDialog.
+- Zapisuje tekst „Zapisano” w pamięci telefonu ¦ It stores the text “Zapisano” on the phone § Toast niczego nie zapisuje. ¦ A Toast stores nothing.
+@ Android/xml-podstawy
+? Co oznacza `android:layout_width="match_parent"`? ¦ What does `android:layout_width="match_parent"` mean?
++ Widok zajmuje szerokość rodzica ¦ The view takes the parent’s width § Dawniej nazywało się to fill_parent. ¦ It used to be called fill_parent.
+- Widok dopasowuje się do swojej treści ¦ The view fits its own content § To wrap_content. ¦ That is wrap_content.
+- Widok ma stałą szerokość 100 pikseli ¦ The view is 100 pixels wide § Stałą szerokość podaje się w dp. ¦ A fixed width is given in dp.
+- Widok jest niewidoczny do czasu dotknięcia ¦ The view is hidden until touched § Widocznością steruje visibility. ¦ visibility controls that.
+? W jakiej jednostce podaje się rozmiar **tekstu** w Androidzie? ¦ Which unit is used for **text** size in Android?
++ `sp` § sp uwzględnia wielkość czcionki ustawioną przez użytkownika. ¦ sp respects the user’s font size setting.
+- `dp` § dp służy do odstępów i rozmiarów widoków. ¦ dp is for spacing and view sizes.
+- `px` § Piksele wyglądają różnie na różnych ekranach. ¦ Pixels look different on different screens.
+- `em` § em to jednostka z CSS. ¦ em is a CSS unit.
+@ Android/xml-linear
+? W poziomym LinearLayout dwa przyciski mają `layout_width="0dp"` i wagi 1 oraz 3. Jaką część szerokości zajmie drugi? ¦ In a horizontal LinearLayout, two buttons have `layout_width="0dp"` and weights 1 and 3. What share of the width does the second take?
++ 75% § Wagi sumują się do 4, a drugi ma 3 z 4 części. ¦ The weights total 4, and the second has 3 of 4 shares.
+- 33% § 1 z 3 nie bierze pod uwagę obu wag. ¦ 1 of 3 ignores the total of the weights.
+- 25% § Tyle ma pierwszy przycisk. ¦ That is the first button.
+- 50% § Tak byłoby przy równych wagach. ¦ That needs equal weights.
+%js Math.round(3/4*100)+"%"==="$" => true
+? Który atrybut ustawi elementy LinearLayout jeden pod drugim? ¦ Which attribute stacks LinearLayout children one below another?
++ `android:orientation="vertical"` § Wartość horizontal układa je obok siebie. ¦ The value horizontal places them side by side.
+- `android:gravity="bottom"` § gravity wyrównuje zawartość do krawędzi. ¦ gravity aligns content to an edge.
+- `android:layout_weight="1"` § Waga dzieli wolne miejsce. ¦ Weight shares free space.
+- `android:direction="column"` § Przypomina CSS, ale w Androidzie nie istnieje. ¦ It resembles CSS but does not exist in Android.
+@ Android/xml-constraint
+? Na czym polega układ ConstraintLayout? ¦ How does ConstraintLayout work?
++ Widoki przyczepia się do siebie i do krawędzi ¦ Views are attached to each other and to edges § Pozwala uniknąć wielu zagnieżdżonych układów. ¦ It avoids many nested layouts.
+- Widoki układają się zawsze w jednej kolumnie ¦ Views always form one column § To LinearLayout w pionie. ¦ That is a vertical LinearLayout.
+- Widoki leżą jeden na drugim jak karty ¦ Views lie on top of one another like cards § Tak działa FrameLayout. ¦ That is FrameLayout.
+- Widoki tworzą tabelę o stałej liczbie pól ¦ Views form a table with fixed cells § To GridLayout lub TableLayout. ¦ That is GridLayout or TableLayout.
+@ Android/xml-kontrolki
+? Który atrybut EditText otworzy klawiaturę z samymi cyframi? ¦ Which EditText attribute opens a digits-only keyboard?
++ `android:inputType="number"` § inputType ustala rodzaj danych i klawiaturę. ¦ inputType sets the data type and keyboard.
+- `android:hint="number"` § hint to szary tekst podpowiedzi. ¦ hint is the grey placeholder text.
+- `android:text="123"` § To tekst wpisany na początku. ¦ That is the initial text.
+- `android:maxLength="9"` § To ogranicza liczbę znaków, a nie ich rodzaj. ¦ That limits the length, not the kind.
+@ Android/li-recycler
+? Dlaczego długą listę lepiej pokazać przez RecyclerView niż przez wiele TextView w LinearLayout? ¦ Why is RecyclerView better for a long list than many TextViews in a LinearLayout?
++ Tworzy tylko wiersze widoczne na ekranie ¦ It creates only the rows visible on screen § Wiersze, które zniknęły, są używane ponownie. ¦ Rows that scroll away are reused.
+- Sortuje dane na liście bez dodatkowego kodu ¦ It sorts the data in the list without extra code § Kolejność danych ustala program. ¦ The program sets the order.
+- Pobiera dane z internetu sam ¦ It downloads data by itself § Dane dostarcza adapter. ¦ An adapter supplies the data.
+- Działa bez pliku układu wiersza ¦ It works without a row layout § Wygląd wiersza trzeba określić. ¦ You must define how a row looks.
+@ Android/li-listview
+? Co robi adapter w ListView lub RecyclerView? ¦ What does an adapter do in a ListView or RecyclerView?
++ Zamienia dane na widoki wierszy ¦ It turns data into row views § Stoi między tablicą danych a listą na ekranie. ¦ It sits between the data and the on-screen list.
+- Ładuje baterię szybciej ¦ It charges the battery faster § To adapter sieciowy, a nie klasa w kodzie. ¦ That is a power adapter, not a class.
+- Tłumaczy teksty na język telefonu ¦ It translates texts to the phone language § Służą do tego zasoby values-xx. ¦ The values-xx resources do that.
+- Zapisuje listę w bazie danych ¦ It saves the list to a database § Adapter tylko pokazuje dane. ¦ An adapter only displays data.
+@ Android/sn-cykl
+? Która metoda aktywności wykonuje się jako **pierwsza** po jej utworzeniu? ¦ Which activity method runs **first** after creation?
++ `onCreate` § Tu ustawia się układ przez setContentView. ¦ This is where setContentView sets the layout.
+- `onStart` § onStart działa, gdy ekran staje się widoczny. ¦ onStart runs when the screen becomes visible.
+- `onResume` § onResume działa, gdy ekran zaczyna reagować na dotyk. ¦ onResume runs when the screen becomes interactive.
+- `onRestart` § onRestart działa po powrocie z zatrzymania. ¦ onRestart runs on returning from a stopped state.
+? Użytkownik nacisnął przycisk ekranu głównego i aplikacja zniknęła z ekranu. Które metody się wykonają? ¦ The user pressed Home and the app left the screen. Which methods run?
++ `onPause`, potem `onStop` ¦ `onPause`, then `onStop` § Aktywność nadal istnieje i może wrócić. ¦ The activity still exists and may return.
+- `onStop`, potem `onPause` ¦ `onStop`, then `onPause` § Najpierw traci aktywność, potem widoczność. ¦ It loses focus first and visibility second.
+- `onDestroy`, potem `onCreate` ¦ `onDestroy`, then `onCreate` § Tak dzieje się na przykład przy obrocie ekranu. ¦ That happens on screen rotation, for example.
+- `onStart`, potem `onResume` ¦ `onStart`, then `onResume` § To powrót na ekran. ¦ That is coming back to the screen.
+@ Android/sn-bundle
+? Po obróceniu telefonu licznik w aplikacji wraca do zera. Dlaczego? ¦ After rotating the phone, an app’s counter goes back to zero. Why?
++ Aktywność jest tworzona od nowa ¦ The activity is created again § Wartość zachowa onSaveInstanceState lub ViewModel. ¦ onSaveInstanceState or a ViewModel keeps the value.
+- Czujnik obrotu czyści pamięć telefonu ¦ The rotation sensor clears the phone’s memory § Czujnik tylko podaje położenie. ¦ The sensor only reports orientation.
+- Licznik działa tylko w pionie ¦ The counter works only in portrait § Zmienne nie zależą od ułożenia ekranu. ¦ Variables do not depend on orientation.
+- System usuwa i instaluje aplikację ¦ The system reinstalls the app § Obrót nie zmienia instalacji. ¦ Rotation does not affect installation.
+@ Android/sn-prefs
+? Gdzie najwygodniej zapisać w Androidzie jedno ustawienie, na przykład tryb ciemny? ¦ What is the simplest place to save one setting in Android, such as dark mode?
++ W SharedPreferences ¦ In SharedPreferences § To pary klucz–wartość, które zostają po zamknięciu aplikacji. ¦ These are key–value pairs kept after the app closes.
+- W zmiennej aktywności ¦ In an activity variable § Zmienna znika razem z aktywnością. ¦ A variable disappears with the activity.
+- W tabeli SQLite z wieloma kolumnami ¦ In an SQLite table with many columns § Zadziała, ale to za dużo pracy dla jednej wartości. ¦ It works but is too much for one value.
+- W pliku strings.xml ¦ In the strings.xml file § Zasobów nie da się zmienić podczas działania. ¦ Resources cannot change while running.
+@ Android/db-helper
+? Kiedy w klasie SQLiteOpenHelper wywoływana jest metoda `onUpgrade`? ¦ When is `onUpgrade` called in an SQLiteOpenHelper class?
++ Gdy wzrośnie numer wersji bazy ¦ When the database version number increases § Można w niej dodać na przykład nową kolumnę. ¦ You can add a new column there, for example.
+- Przy każdym uruchomieniu aplikacji ¦ Every time the app starts § Zwykle baza jest tylko otwierana. ¦ Normally the database is just opened.
+- Gdy bazy jeszcze nie ma ¦ When the database does not exist yet § Wtedy działa onCreate. ¦ Then onCreate runs.
+- Po dodaniu każdego wiersza ¦ After every row is added § Dodawanie danych nie zmienia wersji. ¦ Adding data does not change the version.
+@ Android/zs-wartosci
+? Dlaczego teksty aplikacji trzyma się w `res/values/strings.xml`? ¦ Why are app texts kept in `res/values/strings.xml`?
++ Łatwo je przetłumaczyć bez zmiany kodu ¦ They are easy to translate without changing code § Tłumaczenie trafia na przykład do values-en. ¦ A translation goes to values-en, for example.
+- Teksty wpisane w kodzie nie wyświetlają się ¦ Texts written directly in code are not displayed on screen § Wyświetlą się, ale trudno je utrzymać. ¦ It does display but is hard to maintain.
+- Plik XML szyfruje te teksty ¦ The XML file encrypts the texts § Zasoby da się odczytać z aplikacji. ¦ Resources can be read from the app.
+- Zmniejsza to zużycie baterii ¦ It saves battery § Miejsce zapisu tekstów nie wpływa na baterię. ¦ Where texts are stored does not affect battery.
+@ Android/kw-orientacja
+? W którym folderze umieścić układ ekranu dla telefonu trzymanego poziomo? ¦ In which folder does a layout for a horizontally held phone go?
++ `res/layout-land` § land to skrót od landscape. ¦ land is short for landscape.
+- `res/layout-port` § port to układ pionowy (portrait). ¦ port means portrait.
+- `res/layout-wide` § Takiego kwalifikatora nie ma. ¦ There is no such qualifier.
+- `res/values-land` § values przechowuje na przykład wymiary, a nie układy. ¦ values holds dimensions, for example, not layouts.
+@ Android/pl-ekrany
+? Do czego służy obiekt `Intent` w Androidzie? ¦ What is an `Intent` object for in Android?
++ Do otwarcia innego ekranu lub aplikacji ¦ To open another screen or app § Przez putExtra można też przekazać dane. ¦ putExtra can also pass data.
+- Do trwałego zapisu danych w bazie SQLite ¦ To save data permanently in SQLite § Do zapisu służy SQLiteDatabase lub Room. ¦ SQLiteDatabase or Room does that.
+- Do narysowania animacji przycisku ¦ To draw a button animation § Animacje mają osobne klasy. ¦ Animations have their own classes.
+- Do sprawdzenia wersji systemu ¦ To check the system version § Wersję podaje Build.VERSION. ¦ Build.VERSION gives the version.
+? Jak przekazać tekst `imie` do nowej aktywności? ¦ How do you pass the text `imie` to a new activity?
++ `intent.putExtra("IMIE", imie)` § Nowy ekran odczyta go przez getStringExtra("IMIE"). ¦ The new screen reads it with getStringExtra("IMIE").
+- `intent.getStringExtra("IMIE")` § To odczyt, a nie zapis. ¦ That reads rather than writes.
+- `Toast.putText("IMIE", imie)` § Toast nie przenosi danych między ekranami. ¦ A Toast does not carry data between screens.
+- `R.string.IMIE = imie` § Zasobów nie zmienia się w kodzie. ¦ Resources are not changed in code.
+@ Android/cz-gps
+? Aplikacja chce znać położenie telefonu z GPS. Co musi zrobić poza wpisem w manifeście? ¦ An app wants the phone’s GPS location. What must it do besides the manifest entry?
++ Poprosić o zgodę podczas działania ¦ Ask for permission at runtime § Lokalizacja to uprawnienie niebezpieczne, od Androida 6. ¦ Location is a dangerous permission since Android 6.
+- Zapisać się w Google Play ¦ Register in Google Play § Zgodę daje użytkownik telefonu. ¦ The phone’s user gives permission.
+- Wyłączyć internet w telefonie ¦ Turn off the internet § GPS nie wymaga wyłączenia sieci. ¦ GPS does not require that.
+- Utworzyć własną bazę map na telefonie ¦ Create its own map database on the phone § Współrzędne można odczytać bez map. ¦ Coordinates can be read without maps.
+@ Android/cz-ruch
+? Który czujnik wykryje potrząśnięcie telefonem? ¦ Which sensor detects shaking the phone?
++ Akcelerometr ¦ The accelerometer § Mierzy przyspieszenie w trzech osiach. ¦ It measures acceleration on three axes.
+- Czujnik światła ¦ The light sensor § Mierzy jasność otoczenia. ¦ It measures ambient light.
+- Czujnik zbliżeniowy ¦ The proximity sensor § Wykrywa na przykład ucho przy ekranie. ¦ It detects, for example, an ear near the screen.
+- Barometr ¦ The barometer § Mierzy ciśnienie powietrza. ¦ It measures air pressure.
+@ Android/ne-json
+? Serwer zwraca `{"miasto": "Łódź", "temp": 7}`. W jakim formacie są te dane? ¦ A server returns `{"miasto": "Łódź", "temp": 7}`. What format is it?
++ JSON § Klucze są w cudzysłowie, a obiekt w klamrach. ¦ Keys are in quotes and the object is in braces.
+- XML § XML używa znaczników, na przykład <temp>7</temp>. ¦ XML uses tags such as <temp>7</temp>.
+- CSV § CSV to wartości rozdzielone przecinkami, w wierszach. ¦ CSV is rows of comma-separated values.
+- YAML § YAML zapisuje się zwykle bez klamer, z wcięciami. ¦ YAML is usually written with indentation, without braces.
+@ Android/kt-zmienne
+? Czym w Kotlinie różni się `val` od `var`? ¦ In Kotlin, how does `val` differ from `var`?
++ Do `val` nie można przypisać nowej wartości ¦ `val` cannot be reassigned § var to zwykła zmienna. ¦ var is an ordinary variable.
+- `val` przechowuje tylko liczby ¦ `val` stores only numbers § Oba słowa działają z każdym typem. ¦ Both work with any type.
+- `val` działa tylko w funkcji ¦ `val` works only in functions § Można go użyć także w klasie. ¦ It can be used in classes too.
+- `val` może mieć wartość null, a `var` nie ¦ `val` may be null, `var` may not § O null decyduje znak ? przy typie. ¦ Null depends on the ? after the type.
+@ Android/kt-funkcje
+? Co oznacza typ `String?` w Kotlinie? ¦ What does the type `String?` mean in Kotlin?
++ Tekst albo null ¦ Text or null § Bez znaku zapytania null jest zabroniony. ¦ Without the question mark null is not allowed.
+- Tekst z jednym znakiem ¦ Text of one character § Pojedynczy znak to Char. ¦ A single character is Char.
+- Tekst o nieznanej długości ¦ Text of unknown length § Każdy String może mieć dowolną długość. ¦ Any String can have any length.
+- Pytanie do użytkownika ¦ A question to the user § Znak ? dotyczy typu, a nie okna. ¦ The ? concerns the type, not a window.
+@ Android/pu-wydanie
+? W jakim formacie wysyła się nową aplikację do Google Play? ¦ In which format is a new app sent to Google Play?
++ AAB (Android App Bundle) § Sklep sam tworzy z niego pliki APK dla różnych telefonów. ¦ The store builds APK files for different phones from it.
+- EXE § To program dla Windows. ¦ That is a Windows program.
+- IPA § To pakiet aplikacji iOS. ¦ That is an iOS app package.
+- JAR § To biblioteka lub program Javy. ¦ That is a Java library or program.
+? Po co podpisuje się aplikację Androida kluczem? ¦ Why is an Android app signed with a key?
++ Aby potwierdzić, że aktualizacja jest od tego samego autora ¦ To prove an update comes from the same author § Utrata klucza utrudnia wydanie aktualizacji. ¦ Losing the key makes updates difficult.
+- Aby aplikacja działała szybciej na starszych telefonach ¦ To make the app faster on older phones § Podpis nie wpływa na szybkość. ¦ A signature does not affect speed.
+- Aby użytkownik nie mógł odinstalować aplikacji ¦ To stop users from uninstalling it § Każdą taką aplikację da się odinstalować. ¦ Any such app can be uninstalled.
+- Aby ukryć aplikację przed innymi sklepami ¦ To hide the app from other stores § Podpis nie ogranicza miejsca instalacji. ¦ A signature does not limit where it is installed.
+@ https://developer.apple.com/swift/|Apple: język Swift (po angielsku)|Apple: the Swift language
+? W którym języku pisze się dziś przede wszystkim natywne aplikacje na iOS? ¦ Which language is mainly used today for native iOS apps?
++ Swift § Zastąpił starszy język Objective-C. ¦ It replaced the older Objective-C.
+- Kotlin § Kotlin to główny język Androida. ¦ Kotlin is the main Android language.
+- PHP § PHP działa na serwerach WWW. ¦ PHP runs on web servers.
+- Visual Basic § To język głównie dla Windows. ¦ It is mainly a Windows language.
+@ https://learn.microsoft.com/pl-pl/dotnet/maui/|Microsoft Learn: .NET MAUI|Microsoft Learn: .NET MAUI
+? Która technologia pozwala pisać aplikacje mobilne w C# z interfejsem w XAML? ¦ Which technology lets you write mobile apps in C# with a XAML interface?
++ .NET MAUI § Jeden projekt działa na Androidzie, iOS, macOS i Windows. ¦ One project runs on Android, iOS, macOS and Windows.
+- WPF § WPF działa tylko w systemie Windows. ¦ WPF runs only on Windows.
+- Flutter § Flutter używa języka Dart. ¦ Flutter uses the Dart language.
+- React Native § Tu pisze się w JavaScripcie lub TypeScripcie. ¦ Here you write JavaScript or TypeScript.

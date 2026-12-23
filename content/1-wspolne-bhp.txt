@@ -1,0 +1,107 @@
+# Wspólne dla INF.03 i INF.04: bezpieczeństwo i higiena pracy
+= bhp
+@ https://www.pip.gov.pl/|Państwowa Inspekcja Pracy: prawo pracy i BHP|National Labour Inspectorate (Poland): labour law and safety
+? Która instytucja kontroluje przestrzeganie prawa pracy i przepisów BHP w firmie? ¦ Which Polish institution checks that a company follows labour law and safety rules?
++ Państwowa Inspekcja Pracy ¦ National Labour Inspectorate (PIP) § Inspektor pracy może wejść do firmy, wydać nakaz i nałożyć mandat. ¦ A labour inspector may enter a company, issue orders and impose fines.
+- Państwowa Inspekcja Sanitarna ¦ State Sanitary Inspection (Sanepid) § Sanepid dba o warunki higieniczne i zdrowotne, a nie o prawo pracy. ¦ It looks after hygiene and public health, not labour law.
+- Urząd Dozoru Technicznego ¦ Office of Technical Inspection (UDT) § UDT bada urządzenia, na przykład windy i zbiorniki ciśnieniowe. ¦ It inspects equipment such as lifts and pressure vessels.
+- Zakład Ubezpieczeń Społecznych ¦ Social Insurance Institution (ZUS) § ZUS wypłaca świadczenia po wypadku, ale nie kontroluje stanowisk pracy. ¦ It pays benefits after an accident but does not inspect workplaces.
+? Kto odpowiada za stan bezpieczeństwa i higieny pracy w zakładzie pracy? ¦ Who is responsible for occupational safety and health in a workplace?
++ Pracodawca ¦ The employer § Mówi o tym wprost Kodeks pracy; zatrudnienie specjalisty BHP nie zdejmuje tej odpowiedzialności. ¦ The Labour Code says so directly; hiring a safety specialist does not remove this duty.
+- Służba BHP ¦ The safety service § Służba BHP doradza i kontroluje, ale odpowiedzialność zostaje przy pracodawcy. ¦ It advises and checks, but responsibility stays with the employer.
+- Inspektor pracy ¦ The labour inspector § Inspektor kontroluje z zewnątrz i nie zarządza firmą. ¦ The inspector checks from outside and does not run the company.
+- Lekarz medycyny pracy ¦ The occupational doctor § Lekarz orzeka o zdolności do pracy konkretnej osoby. ¦ The doctor decides whether a given person is fit for work.
+? Której kary **nie** przewiduje Kodeks pracy za naruszenie przepisów BHP przez pracownika? ¦ Which penalty is **not** provided by the Polish Labour Code for an employee breaking safety rules?
++ Obniżenia wymiaru urlopu ¦ A cut in annual leave § Prawa do urlopu nie można odebrać ani skrócić za karę. ¦ The right to leave cannot be taken away or shortened as a penalty.
+- Kary upomnienia ¦ A caution § To najłagodniejsza kara porządkowa z Kodeksu pracy. ¦ This is the mildest disciplinary penalty in the Labour Code.
+- Kary nagany ¦ A reprimand § Nagana jest wymieniona w Kodeksie pracy obok upomnienia. ¦ A reprimand is listed in the Labour Code next to a caution.
+- Kary pieniężnej ¦ A fine § Karę pieniężną można nałożyć między innymi właśnie za naruszenie BHP. ¦ A fine may be imposed for breaking safety rules, among other things.
+? Pracownik wraca do biura po 45 dniach zwolnienia lekarskiego. Na jakie badania kieruje go pracodawca? ¦ An employee returns to the office after 45 days of sick leave. Which medical examination must the employer refer them to?
++ Kontrolne ¦ A check-up examination § Są obowiązkowe po chorobie trwającej dłużej niż 30 dni. ¦ They are mandatory after an illness longer than 30 days.
+- Wstępne ¦ A preliminary examination § Wstępne przechodzi się przed rozpoczęciem pracy lub zmianą stanowiska. ¦ These are done before starting a job or changing position.
+- Okresowe ¦ A periodic examination § Okresowe wyznacza data z ostatniego orzeczenia, a nie długość choroby. ¦ These depend on the date in the last certificate, not on the length of illness.
+- Przesiewowe ¦ A screening examination § Przesiewowe to profilaktyka publiczna, a nie rodzaj badań z Kodeksu pracy. ¦ Screening is public health prevention, not a Labour Code category.
+? Które szkolenie BHP musi odbyć się, zanim nowa osoba zacznie pracować na stanowisku? ¦ Which safety training must take place before a new employee starts working?
++ Wstępne ¦ Initial training § Składa się z instruktażu ogólnego i stanowiskowego. ¦ It consists of general and workplace-specific instruction.
+- Okresowe ¦ Periodic training § Okresowe odświeża wiedzę u osób, które już pracują. ¦ It refreshes knowledge for people who already work.
+- Kontrolne ¦ Check-up training § „Kontrolne” są badania lekarskie po chorobie, a nie szkolenia. ¦ “Check-up” refers to medical examinations after illness, not training.
+- Uzupełniające ¦ Supplementary training § Przepisy dzielą szkolenia BHP tylko na wstępne i okresowe. ¦ The rules recognise only initial and periodic safety training.
+? Co odróżnia wypadek przy pracy od choroby zawodowej? ¦ What distinguishes an accident at work from an occupational disease?
++ Wypadek jest zdarzeniem nagłym ¦ An accident is a sudden event § Choroba zawodowa rozwija się przez dłuższe narażenie, a wypadek dzieje się nagle, z przyczyny zewnętrznej. ¦ A disease develops through long exposure, while an accident is sudden and has an external cause.
+- Wypadek zawsze kończy się śmiercią ¦ An accident always ends in death § Wystarczy uraz; wypadek śmiertelny to osobna kategoria. ¦ An injury is enough; a fatal accident is a separate category.
+- Choroba nie daje prawa do świadczeń ¦ A disease gives no right to benefits § Za stwierdzoną chorobę zawodową też przysługują świadczenia. ¦ A confirmed occupational disease also entitles you to benefits.
+- Wypadek dotyczy tylko pracy fizycznej ¦ Accidents concern manual work only § W biurze też zdarzają się wypadki, na przykład porażenie prądem. ¦ Accidents also happen in offices, for example electric shock.
+@ https://www.ciop.pl/|Centralny Instytut Ochrony Pracy: ergonomia i zagrożenia|Central Institute for Labour Protection (Poland): ergonomics and hazards
+? Ile przerwy przysługuje pracownikowi po każdej godzinie pracy przy monitorze ekranowym? ¦ In Poland, how long a break is an employee entitled to after each hour of work at a screen?
++ Co najmniej 5 minut ¦ At least 5 minutes § Przerwa wlicza się do czasu pracy. ¦ The break counts as working time.
+- Co najmniej 10 minut ¦ At least 10 minutes § Przepis mówi o 5 minutach; dłuższa przerwa to dobra wola pracodawcy. ¦ The rule says 5 minutes; a longer break is up to the employer.
+- Co najmniej 15 minut ¦ At least 15 minutes § 15 minut to osobna przerwa przy co najmniej 6 godzinach pracy na dobę. ¦ 15 minutes is a separate break when working at least 6 hours a day.
+- Co najmniej 30 minut ¦ At least 30 minutes § Tak długiej przerwy co godzinę nie ma w przepisach. ¦ No rule grants such a long break every hour.
+? Pracownik używa laptopa przez większość dnia pracy. Co powinno znaleźć się na stanowisku? ¦ An employee uses a laptop for most of the working day. What should the workstation include?
++ Podstawka lub monitor oraz osobna klawiatura i mysz ¦ A stand or monitor plus a separate keyboard and mouse § Sam laptop zmusza do pochylania głowy, bo ekran jest połączony z klawiaturą. ¦ A bare laptop makes you bend your neck, because the screen is fixed to the keyboard.
+- Podkładka chłodząca i filtr polaryzacyjny na ekran ¦ A cooling pad and a polarising filter on the screen § To dodatki, które nie poprawiają pozycji szyi i rąk. ¦ These extras do not improve the position of the neck and hands.
+- Wyższe krzesło bez podłokietników i niższy blat ¦ A higher chair without armrests and a lower desk § Taki układ dodatkowo pogarsza pozycję ciała. ¦ This setup makes posture even worse.
+- Lampka świecąca prosto na ekran laptopa ¦ A lamp shining straight at the laptop screen § Światło padające na ekran powoduje odbicia i męczy wzrok. ¦ Light falling on the screen causes glare and eye strain.
+? Jak ustawić monitor względem okna, żeby ograniczyć odbicia i olśnienie? ¦ How should a monitor be placed in relation to a window to reduce reflections and glare?
++ Bokiem do okna ¦ Side-on to the window § Światło pada wtedy z boku: nie odbija się w ekranie i nie świeci w oczy. ¦ Light then comes from the side: it neither reflects in the screen nor shines in your eyes.
+- Przodem do okna ¦ With the screen facing the window § Okno odbija się wtedy w ekranie. ¦ The window is then reflected in the screen.
+- Tyłem do okna ¦ With its back to the window § Patrzysz wtedy pod światło, a jasne tło męczy oczy. ¦ You then look against the light, and the bright background strains your eyes.
+- Pod oknem dachowym ¦ Under a roof window § Światło z góry też daje odbicia i zmienia się w ciągu dnia. ¦ Light from above also causes reflections and changes during the day.
+? Jaka jest najniższa dopuszczalna temperatura w pomieszczeniu biurowym? ¦ What is the lowest permitted temperature in an office in Poland?
++ 18°C § Tyle wymagają ogólne przepisy BHP dla biur i lekkiej pracy fizycznej. ¦ General safety rules require this for offices and light physical work.
+- 14°C § 14°C to minimum dla pomieszczeń pracy ogólnie, na przykład magazynów. ¦ 14°C is the general minimum for work rooms such as warehouses.
+- 16°C § Takiego progu nie ma w ogólnych przepisach BHP. ¦ There is no such limit in the general safety rules.
+- 21°C § To temperatura zalecana dla wygody, a nie minimum z przepisów. ¦ This is a comfortable temperature, not the legal minimum.
+? Długotrwałe trzymanie wygiętego nadgarstka przy myszy sprzyja przede wszystkim ¦ Holding a bent wrist on a mouse for long periods mainly contributes to
++ zespołowi cieśni nadgarstka ¦ carpal tunnel syndrome § Ucisk nerwu pośrodkowego daje drętwienie palców; pomaga prosty nadgarstek i przerwy. ¦ Pressure on the median nerve makes fingers go numb; a straight wrist and breaks help.
+- zespołowi suchego oka ¦ dry eye syndrome § Suche oko bierze się z rzadkiego mrugania przed ekranem. ¦ Dry eye comes from blinking less in front of a screen.
+- skoliozie piersiowej ¦ thoracic scoliosis § Skolioza to skrzywienie kręgosłupa, a nie problem dłoni. ¦ Scoliosis is a curved spine, not a hand problem.
+- szumom usznym ¦ tinnitus § Szumy uszne wiążą się z hałasem, a nie z myszą. ¦ Tinnitus is linked to noise, not to using a mouse.
+? Które rozwiązanie jest środkiem ochrony **zbiorowej** przed hałasem serwerów? ¦ Which solution is a **collective** protection measure against server noise?
++ Obudowa dźwiękochłonna szafy ¦ A soundproof rack enclosure § Ochrona zbiorowa działa na źródło lub otoczenie i chroni wszystkich naraz. ¦ Collective protection acts on the source or surroundings and protects everyone at once.
+- Zatyczki do uszu ¦ Earplugs § Zatyczki chronią tylko osobę, która je nosi. ¦ Earplugs protect only the person wearing them.
+- Nauszniki przeciwhałasowe ¦ Ear defenders § To ochrona indywidualna, tak jak zatyczki. ¦ This is personal protection, like earplugs.
+- Słuchawki z redukcją szumów ¦ Noise-cancelling headphones § Też działają tylko dla jednej osoby. ¦ These also work for one person only.
+@ https://www.gov.pl/web/kgpsp|Komenda Główna Państwowej Straży Pożarnej|State Fire Service of Poland
+? Czym można gasić palący się komputer podłączony do sieci 230 V? ¦ What may be used to put out a burning computer connected to 230 V mains?
++ Gaśnicą śniegową (CO₂) ¦ A carbon dioxide (CO₂) extinguisher § Dwutlenek węgla nie przewodzi prądu i nie zostawia osadu. ¦ Carbon dioxide does not conduct electricity and leaves no residue.
+- Gaśnicą pianową ¦ A foam extinguisher § Piana zawiera wodę, więc przewodzi prąd i grozi porażeniem. ¦ Foam contains water, so it conducts electricity and may cause a shock.
+- Wodą z hydrantu ¦ Water from a hydrant § Woda przewodzi prąd; to najgroźniejszy wybór. ¦ Water conducts electricity; this is the most dangerous choice.
+- Wilgotnym kocem gaśniczym ¦ A damp blanket thrown over the whole case § Mokra tkanina przewodzi prąd i wymaga podejścia bardzo blisko. ¦ Wet fabric conducts electricity and requires getting very close.
+? Litera B na gaśnicy oznacza, że nadaje się ona do gaszenia ¦ The letter B on a fire extinguisher means it is suitable for
++ cieczy palnych ¦ flammable liquids § Do grupy B należą na przykład benzyna, alkohol i lakiery. ¦ Class B includes petrol, alcohol and varnish.
+- ciał stałych ¦ solids § Ciała stałe, na przykład papier i drewno, to grupa A. ¦ Solids such as paper and wood are class A.
+- gazów palnych ¦ flammable gases § Gazy, na przykład metan, to grupa C. ¦ Gases such as methane are class C.
+- metali lekkich ¦ light metals § Metale, na przykład magnez, to grupa D. ¦ Metals such as magnesium are class D.
+? Kolega z pracy został porażony prądem i nadal dotyka przewodu. Co robisz najpierw? ¦ A colleague has had an electric shock and is still touching the wire. What do you do first?
++ Odłączam zasilanie ¦ I cut the power § Dopóki prąd płynie, dotknięcie poszkodowanej osoby grozi porażeniem także tobie. ¦ While current flows, touching the casualty may electrocute you as well.
+- Odciągam go za rękę ¦ I pull them away by the hand § Ciało przewodzi prąd, więc porażona będzie też osoba, która pomaga. ¦ The body conducts electricity, so the helper would be shocked too.
+- Zaczynam uciskać klatkę ¦ I start chest compressions § Najpierw bezpieczeństwo własne i ocena oddechu, potem uciski. ¦ Your own safety and a breathing check come before compressions.
+- Polewam przewód wodą ¦ I pour water on the wire § Woda zwiększa ryzyko porażenia. ¦ Water increases the risk of electric shock.
+@ https://www.prc.krakow.pl/|Polska Rada Resuscytacji: wytyczne pierwszej pomocy|Polish Resuscitation Council: first aid guidelines
+? Jaki jest stosunek uciśnięć klatki piersiowej do oddechów ratowniczych u osoby dorosłej? ¦ What is the ratio of chest compressions to rescue breaths for an adult?
++ 30 : 2 § Uciskamy w tempie 100–120 na minutę, a przerwa na dwa oddechy ma być jak najkrótsza. ¦ Compress at 100–120 per minute and keep the pause for two breaths as short as possible.
+- 15 : 2 § Taki schemat stosuje u dzieci przeszkolony personel. ¦ Trained staff use this ratio for children.
+- 5 : 1 § To dawny schemat, od lat niezalecany. ¦ This is an old ratio, not recommended for years.
+- 30 : 5 § Pięć oddechów wykonuje się na początku u dziecka, a nie w każdym cyklu. ¦ Five breaths are given at the start for a child, not in every cycle.
+? Osoba dorosła jest nieprzytomna, ale oddycha prawidłowo i nie ma urazu. Co należy zrobić? ¦ An adult is unconscious but breathing normally, with no injury. What should you do?
++ Ułożyć ją w pozycji bezpiecznej ¦ Put them in the recovery position § Drożne drogi oddechowe chronią przed zachłyśnięciem; potem wzywamy pomoc i kontrolujemy oddech. ¦ An open airway prevents choking; then call for help and keep checking breathing.
+- Posadzić ją i podać jej wodę ¦ Sit them up and give them water § Osoba nieprzytomna może się zadławić. ¦ An unconscious person may choke.
+- Rozpocząć uciskanie klatki ¦ Start chest compressions § Uciski wykonuje się, gdy osoba nie oddycha prawidłowo. ¦ Compressions are for someone who is not breathing normally.
+- Zostawić ją w spokoju na plecach ¦ Leave them resting on their back § Na plecach język lub wymiociny mogą zablokować oddech. ¦ On the back, the tongue or vomit may block the airway.
+? Pracownik oparzył dłoń gorącą grotem lutownicy. Co należy zrobić od razu? ¦ An employee burned a hand on a hot soldering iron. What should be done at once?
++ Chłodzić dłoń bieżącą wodą ¦ Cool the hand under running water § Chłodna (nie lodowata) woda przez kilkanaście minut zmniejsza głębokość oparzenia. ¦ Cool (not icy) water for around 20 minutes limits the depth of the burn.
+- Posmarować dłoń tłuszczem ¦ Spread grease on the hand § Tłuszcz zatrzymuje ciepło i utrudnia leczenie. ¦ Grease traps heat and makes treatment harder.
+- Przyłożyć lód do skóry ¦ Put ice directly on the skin § Lód może dodatkowo odmrozić uszkodzoną skórę. ¦ Ice may cause frostbite on damaged skin.
+- Przebić powstałe pęcherze ¦ Burst the blisters § Przebity pęcherz otwiera drogę zakażeniu. ¦ A burst blister opens the way to infection.
+? Pracownik mówi niewyraźnie, a kącik ust i jedna ręka mu opadają. Na co to wskazuje? ¦ An employee speaks unclearly, and one corner of the mouth and one arm droop. What does this suggest?
++ Udar mózgu ¦ A stroke § Twarz, ręka, mowa: przy tych objawach od razu dzwoń pod 112 lub 999. ¦ Face, arm, speech: with these signs call 112 immediately.
+- Zawał serca ¦ A heart attack § Zawał daje zwykle ból w klatce piersiowej i duszność. ¦ A heart attack usually brings chest pain and shortness of breath.
+- Zwykłe omdlenie ¦ Ordinary fainting § Omdlenie to krótka utrata przytomności, bez opadania jednej strony ciała. ¦ Fainting is a short loss of consciousness without one-sided drooping.
+- Napad astmy ¦ An asthma attack § Astma objawia się dusznością i świszczącym oddechem. ¦ Asthma shows as breathlessness and wheezing.
+@ https://www.gov.pl/web/klimat|Ministerstwo Klimatu i Środowiska: odpady|Ministry of Climate and Environment (Poland): waste
+? Co zrobić ze zużytą baterią z laptopa? ¦ What should you do with a worn-out laptop battery?
++ Oddać do punktu zbierania ¦ Take it to a collection point § Akumulator zawiera szkodliwe i palne substancje; przyjmują go sklepy i PSZOK. ¦ It contains harmful, flammable substances; shops and recycling centres accept it.
+- Wyrzucić do pojemnika na metal ¦ Throw it in the metal bin § Zgnieciony akumulator litowy może się zapalić w śmieciarce. ¦ A crushed lithium battery may catch fire in the lorry.
+- Wrzucić do odpadów zmieszanych ¦ Put it in mixed waste § Przekreślony kosz na baterii zakazuje właśnie tego. ¦ The crossed-out bin on the battery forbids exactly this.
+- Rozebrać na osobne ogniwa ¦ Take it apart into cells § Naruszone ogniwo litowe może się zapalić. ¦ A damaged lithium cell may catch fire.

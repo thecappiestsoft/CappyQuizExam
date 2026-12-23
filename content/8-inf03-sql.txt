@@ -1,0 +1,248 @@
+# INF.03: język SQL. Zapytania sprawdzane na MariaDB 10.4 z content/fixture.sql
+= sql
+@ Bazy-Danych/select1
+? Które zapytanie pokaże tylko tytuły i ceny z tabeli `ksiazki`? ¦ Which query shows only titles and prices from the table `ksiazki`?
++ `SELECT tytul, cena FROM ksiazki;` § Kolumny wymienia się po przecinku zaraz po SELECT. ¦ Columns are listed with commas right after SELECT.
+- `SELECT * FROM ksiazki;` § Gwiazdka zwraca wszystkie kolumny. ¦ The asterisk returns all columns.
+- `SELECT tytul AND cena FROM ksiazki;` § AND to działanie logiczne: wynikiem będzie jedna kolumna. ¦ AND is a logical operator: the result is a single column.
+- `SHOW tytul, cena IN ksiazki;` § SHOW wyświetla na przykład listę tabel, a nie dane. ¦ SHOW lists tables, for example, not data.
+%sql $ => HTML od zera, 40.00; CSS w praktyce, 50.00; SQL bez stresu, 60.00; PHP i MySQL, 80.00; Python dla Ciebie, 70.00; Notatnik, 10.00
+@ Bazy-Danych/alias
+? Co robi `AS` w zapytaniu `SELECT cena * 1.23 AS brutto FROM ksiazki;`? ¦ What does `AS` do in `SELECT cena * 1.23 AS brutto FROM ksiazki;`?
++ Nadaje kolumnie wyniku nazwę „brutto” ¦ Names the result column “brutto” § To alias: tabela się nie zmienia. ¦ It is an alias: the table does not change.
+- Tworzy w tabeli nową kolumnę „brutto” ¦ Creates a new table column “brutto” § Kolumnę dodaje ALTER TABLE … ADD. ¦ A column is added with ALTER TABLE … ADD.
+- Zapisuje wynik w tabeli „brutto” ¦ Saves the result in a table “brutto” § Do tego służy na przykład CREATE TABLE … SELECT. ¦ That is done with CREATE TABLE … SELECT, for example.
+- Zamienia wartości na typ „brutto” ¦ Converts values to the type “brutto” § Typ zmienia CAST, a takiego typu nie ma. ¦ CAST changes types, and there is no such type.
+@ Bazy-Danych/distinct
+? Tabela `ksiazki` ma działy: WWW, WWW, Bazy, WWW, Programowanie i jeden NULL. Które zapytanie wypisze każdy podany dział jeden raz, bez NULL? ¦ The table `ksiazki` has sections: WWW, WWW, Bazy, WWW, Programowanie and one NULL. Which query lists each given section once, without NULL?
++ `SELECT DISTINCT dzial FROM ksiazki WHERE dzial IS NOT NULL;` § DISTINCT usuwa powtórzenia, a warunek pomija brak wartości. ¦ DISTINCT removes repeats, and the condition skips missing values.
+- `SELECT DISTINCT dzial FROM ksiazki;` § DISTINCT zostawia też jeden wiersz z NULL. ¦ DISTINCT also keeps one NULL row.
+- `SELECT dzial FROM ksiazki WHERE dzial IS NOT NULL;` § Bez DISTINCT dział WWW pojawi się trzy razy. ¦ Without DISTINCT, WWW appears three times.
+- `SELECT UNIQUE(dzial) FROM ksiazki WHERE dzial <> NULL;` § Porównanie z NULL nigdy nie jest prawdą. ¦ Comparing with NULL is never true.
+%sql $ => WWW; Bazy; Programowanie
+@ Bazy-Danych/order
+? Które zapytanie ustawi książki od najdroższej do najtańszej? ¦ Which query lists books from the most to the least expensive?
++ `SELECT tytul FROM ksiazki ORDER BY cena DESC;` § DESC to porządek malejący. ¦ DESC means descending order.
+- `SELECT tytul FROM ksiazki ORDER BY cena;` § Domyślny porządek jest rosnący (ASC). ¦ The default order is ascending (ASC).
+- `SELECT tytul FROM ksiazki SORT BY cena DESC;` § W SQL nie ma klauzuli SORT BY. ¦ SQL has no SORT BY clause.
+- `SELECT tytul FROM ksiazki GROUP BY cena;` § GROUP BY łączy wiersze w grupy, a nie sortuje malejąco. ¦ GROUP BY groups rows and does not sort in descending order.
+%sql $ => PHP i MySQL; Python dla Ciebie; SQL bez stresu; CSS w praktyce; HTML od zera; Notatnik
+@ Bazy-Danych/limit
+? Które zapytanie zwróci dwie najdroższe książki? ¦ Which query returns the two most expensive books?
++ `SELECT tytul FROM ksiazki ORDER BY cena DESC LIMIT 2;` § Najpierw sortowanie malejące, potem obcięcie do dwóch wierszy. ¦ First sort in descending order, then keep two rows.
+- `SELECT tytul FROM ksiazki ORDER BY cena LIMIT 2;` § To dwie najtańsze książki. ¦ These are the two cheapest books.
+- `SELECT tytul FROM ksiazki LIMIT 2 ORDER BY cena DESC;` § LIMIT musi stać po ORDER BY, więc to błąd składni. ¦ LIMIT must follow ORDER BY, so this is a syntax error.
+- `SELECT MAX(cena, 2) FROM ksiazki;` § MAX przyjmuje jedno wyrażenie i zwraca jedną wartość. ¦ MAX takes one expression and returns one value.
+%sql $ => PHP i MySQL; Python dla Ciebie
+? Które wiersze zwróci `LIMIT 5, 10` w MariaDB? ¦ Which rows does `LIMIT 5, 10` return in MariaDB?
++ Od szóstego, najwyżej 10 wierszy ¦ From the sixth, at most 10 rows § Pierwsza liczba mówi, ile wierszy pominąć, a druga, ile zwrócić. ¦ The first number is how many rows to skip, the second how many to return.
+- Od piątego do dziesiątego wiersza ¦ From the fifth to the tenth row § Druga liczba to ilość, a nie numer ostatniego wiersza. ¦ The second number is a count, not the last row number.
+- Od dziesiątego, najwyżej 5 wierszy ¦ From the tenth, at most 5 rows § Znaczenie liczb jest odwrotne. ¦ The meaning of the numbers is reversed.
+- Pierwsze 5 i ostatnie 10 wierszy ¦ The first 5 and the last 10 rows § LIMIT zwraca jeden ciągły fragment. ¦ LIMIT returns one continuous part.
+@ Bazy-Danych/porownania
+? Które zapytanie zwróci książki w cenie od 50 do 70 zł, razem z granicami? ¦ Which query returns books priced from 50 to 70, including both limits?
++ `SELECT tytul FROM ksiazki WHERE cena BETWEEN 50 AND 70;` § BETWEEN obejmuje obie granice. ¦ BETWEEN includes both limits.
+- `SELECT tytul FROM ksiazki WHERE cena > 50 AND cena < 70;` § Ostre nierówności pomijają 50 i 70. ¦ Strict inequalities leave out 50 and 70.
+- `SELECT tytul FROM ksiazki WHERE cena IN (50, 70);` § IN sprawdza tylko te dwie wartości, bez 60. ¦ IN tests only these two values, missing 60.
+- `SELECT tytul FROM ksiazki WHERE cena >= 50 OR cena <= 70;` § Przy OR warunek spełnia każda cena. ¦ With OR, every price meets the condition.
+%sql $ => CSS w praktyce; SQL bez stresu; Python dla Ciebie
+? Które zapytanie zwróci książki z 2021 lub 2023 roku? ¦ Which query returns books from 2021 or 2023?
++ `SELECT id FROM ksiazki WHERE rok IN (2021, 2023);` § IN zastępuje kilka warunków połączonych OR. ¦ IN replaces several conditions joined by OR.
+- `SELECT id FROM ksiazki WHERE rok = 2021 AND rok = 2023;` § Rok nie może być równy obu liczbom naraz. ¦ The year cannot equal both numbers at once.
+- `SELECT id FROM ksiazki WHERE rok BETWEEN 2021 AND 2023;` § Zakres doda też rok 2022. ¦ The range also adds 2022.
+- `SELECT id FROM ksiazki WHERE rok = (2021, 2023);` § Nie można porównać liczby z parą liczb. ¦ A number cannot be compared with a pair.
+%sql $ => 3; 4; 5
+@ Bazy-Danych/logiczne
+? Który warunek oznacza to samo co `NOT (cena > 50 OR rok = 2019)`? ¦ Which condition means the same as `NOT (cena > 50 OR rok = 2019)`?
++ `cena <= 50 AND rok <> 2019` § Prawo De Morgana: zaprzeczamy oba warunki, a OR zmienia się w AND. ¦ De Morgan’s law: negate both conditions and turn OR into AND.
+- `cena <= 50 OR rok <> 2019` § Operator też musi się zmienić. ¦ The operator must change as well.
+- `cena < 50 AND rok <> 2019` § Zaprzeczeniem > jest <=, więc 50 też się mieści. ¦ The negation of > is <=, so 50 is included.
+- `cena > 50 AND rok = 2019` § Zmieniono operator, ale nie zaprzeczono warunków. ¦ The operator changed but the conditions were not negated.
+%sql SELECT id FROM ksiazki WHERE $ => 1; 2
+@ Bazy-Danych/like
+? Który warunek znajdzie nazwiska zaczynające się na literę K? ¦ Which condition finds surnames starting with the letter K?
++ `WHERE nazwisko LIKE 'K%'` § Znak % zastępuje dowolny ciąg, także pusty. ¦ The % sign stands for any text, even empty.
+- `WHERE nazwisko LIKE '%K'` § To nazwiska kończące się na k. ¦ These are surnames ending with k.
+- `WHERE nazwisko = 'K%'` § Przy = znak % jest zwykłym znakiem. ¦ With =, the % sign is an ordinary character.
+- `WHERE nazwisko LIKE 'K_'` § Podkreślenie to dokładnie jeden znak, więc pasują nazwiska dwuliterowe. ¦ An underscore is exactly one character, so only two-letter names match.
+%sql SELECT nazwisko FROM autorzy $ => Kowal
+? Ile znaków ma tekst pasujący do wzorca `LIKE '_a__'`? ¦ How many characters does text matching `LIKE '_a__'` have?
++ Dokładnie 4 ¦ Exactly 4 § Każde podkreślenie to jeden znak, a litera a stoi na drugim miejscu. ¦ Each underscore is one character, and the letter a is second.
+- Co najmniej 1 ¦ At least 1 § Tak byłoby dla wzorca '%a%'. ¦ That would be the pattern '%a%'.
+- Dokładnie 3 ¦ Exactly 3 § To liczba podkreśleń, bez litery a. ¦ That counts underscores without the letter a.
+- Najwyżej 4 ¦ At most 4 § Podkreślenie nie może być puste. ¦ An underscore cannot be empty.
+%sql SELECT 'baza' LIKE '_a__', 'bazy1' LIKE '_a__', 'baz' LIKE '_a__' => 1, 0, 0
+@ Bazy-Danych/null
+? Które zapytanie znajdzie wypożyczenia, które jeszcze nie zostały oddane (`data_do` nie ma wartości)? ¦ Which query finds loans not yet returned (`data_do` has no value)?
++ `SELECT id FROM wypozyczenia WHERE data_do IS NULL;` § Brak wartości sprawdza się tylko przez IS NULL. ¦ A missing value is tested only with IS NULL.
+- `SELECT id FROM wypozyczenia WHERE data_do = NULL;` § Porównanie = NULL nigdy nie jest prawdą, więc wynik jest pusty. ¦ = NULL is never true, so the result is empty.
+- `SELECT id FROM wypozyczenia WHERE NOT data_do;` § Zaprzeczenie NULL nadal daje NULL. ¦ Negating NULL still gives NULL.
+- `SELECT id FROM wypozyczenia WHERE data_do = 'NULL';` § To porównanie ze słowem NULL jako tekstem. ¦ This compares with the word NULL as text.
+%sql $ => 2; 3
+@ Bazy-Danych/tekst
+? Co zwróci `SELECT CONCAT(imie, ' ', nazwisko)` dla osoby Anna Nowak? ¦ What does `SELECT CONCAT(imie, ' ', nazwisko)` return for Anna Nowak?
++ Anna Nowak § CONCAT łączy teksty w podanej kolejności, a środkowy argument to spacja. ¦ CONCAT joins texts in order, and the middle argument is a space.
+- AnnaNowak § Spacja jest osobnym argumentem i też zostanie dołączona. ¦ The space is a separate argument and is included too.
+- Nowak Anna § Kolejność wynika z kolejności argumentów. ¦ The order follows the order of arguments.
+- imie nazwisko § Bez apostrofów to nazwy kolumn, a nie teksty. ¦ Without quotes these are column names, not text.
+%sql SELECT CONCAT(imie, ' ', nazwisko) FROM autorzy WHERE id = 1 => Anna Nowak
+@ Bazy-Danych/daty
+? Która funkcja zwróci sam rok z daty w kolumnie `data_od`? ¦ Which function returns just the year of the date in `data_od`?
++ `YEAR(data_od)` § Podobnie działają MONTH i DAY. ¦ MONTH and DAY work similarly.
+- `DATE(data_od)` § DATE zwraca całą datę bez godziny. ¦ DATE returns the whole date without the time.
+- `NOW(data_od)` § NOW zwraca bieżącą datę i godzinę i nie przyjmuje kolumny. ¦ NOW returns the current date and time and takes no column.
+- `LEFT(data_od, 2)` § To dwa pierwsze znaki, czyli „20”. ¦ That gives the first two characters, “20”.
+%sql SELECT $ FROM wypozyczenia WHERE id = 1 => 2026
+? Która funkcja policzy, ile dni trwało wypożyczenie? ¦ Which function calculates how many days a loan lasted?
++ `DATEDIFF(data_do, data_od)` § Zwraca pierwszą datę minus drugą, w dniach. ¦ It returns the first date minus the second, in days.
+- `DATEDIFF(data_od, data_do)` § Odwrotna kolejność da liczbę ujemną. ¦ The reverse order gives a negative number.
+- `DAY(data_do, data_od)` § DAY przyjmuje jedną datę i zwraca dzień miesiąca. ¦ DAY takes one date and returns the day of the month.
+- `data_do - data_od + 1` § Daty zamienią się w liczby typu 20260120; wynik nie jest pewny między miesiącami. ¦ Dates turn into numbers like 20260120, so this fails across months.
+%sql SELECT $ FROM wypozyczenia WHERE id = 1 => 10
+@ Bazy-Danych/liczby
+? Co zwróci `SELECT ROUND(12.345, 1);`? ¦ What does `SELECT ROUND(12.345, 1);` return?
++ 12.3 § Druga liczba to ilość miejsc po przecinku. ¦ The second number is the count of decimal places.
+- 12 § Tak byłoby bez drugiego argumentu. ¦ That would be without the second argument.
+- 12.35 § To zaokrąglenie do dwóch miejsc. ¦ That is rounding to two places.
+- 12.4 § Cyfra 4 na drugim miejscu zaokrągla w dół. ¦ The digit 4 in second place rounds down.
+%sql SELECT ROUND(12.345, 1) => 12.3
+@ Bazy-Danych/warunkowe
+? Co wypisze `SELECT IF(cena > 50, 'droga', 'tania')` dla ceny równej 50? ¦ What does `SELECT IF(cena > 50, 'droga', 'tania')` print for a price of exactly 50?
++ tania § 50 nie jest większe od 50, więc wybrany zostaje trzeci argument. ¦ 50 is not greater than 50, so the third argument is chosen.
+- droga § Tak byłoby przy warunku >= 50. ¦ That would need the condition >= 50.
+- NULL § NULL pojawi się, gdy warunek zwróci drugi lub trzeci argument o tej wartości. ¦ NULL would appear only if the chosen argument were NULL.
+- 1 § IF zwraca podany tekst, a nie wartość warunku. ¦ IF returns the given text, not the value of the condition.
+%sql SELECT IF(cena > 50, 'droga', 'tania') FROM ksiazki WHERE id = 2 => tania
+@ Bazy-Danych/g1
+? Kolumna `dzial` ma 6 wierszy, w tym jeden NULL. Ile zwróci `SELECT COUNT(dzial) FROM ksiazki;`? ¦ Column `dzial` has 6 rows, one of them NULL. What does `SELECT COUNT(dzial) FROM ksiazki;` return?
++ 5 § COUNT(kolumna) pomija NULL. ¦ COUNT(column) skips NULL.
+- 6 § Tyle zwróci COUNT(*), które liczy wszystkie wiersze. ¦ COUNT(*) returns that, as it counts all rows.
+- 3 § Tyle jest różnych działów, czyli COUNT(DISTINCT dzial). ¦ That is the number of different sections: COUNT(DISTINCT dzial).
+- 1 § To liczba wierszy z NULL, a nie z wartością. ¦ That is the number of NULL rows, not of values.
+%sql SELECT COUNT(dzial) FROM ksiazki => 5
+? Kolumna `ocena` ma wartości 4, NULL i 2. Ile wyniesie `AVG(ocena)`? ¦ Column `ocena` has the values 4, NULL and 2. What is `AVG(ocena)`?
++ 3 § AVG pomija NULL, więc liczy (4 + 2) : 2. ¦ AVG skips NULL, so it calculates (4 + 2) / 2.
+- 2 § Tak byłoby, gdyby NULL liczyć jako 0. ¦ That would treat NULL as 0.
+- 6 § To suma, a nie średnia. ¦ That is the sum, not the average.
+- NULL § NULL zwróci tylko średnia z samych NULL. ¦ AVG returns NULL only when all values are NULL.
+%sql SELECT AVG(o)+0 = $ FROM (SELECT 4 o UNION ALL SELECT NULL UNION ALL SELECT 2) t => 1
+@ Bazy-Danych/g2
+? Które zapytanie policzy książki w każdym dziale? ¦ Which query counts the books in each section?
++ `SELECT dzial, COUNT(*) FROM ksiazki GROUP BY dzial;` § Każdy dział tworzy grupę, a COUNT liczy jej wiersze. ¦ Each section forms a group, and COUNT counts its rows.
+- `SELECT dzial, COUNT(*) FROM ksiazki ORDER BY dzial;` § Bez GROUP BY cała tabela jest jedną grupą. ¦ Without GROUP BY the whole table is one group.
+- `SELECT dzial, SUM(*) FROM ksiazki GROUP BY dzial;` § SUM wymaga kolumny, a nie gwiazdki. ¦ SUM needs a column, not an asterisk.
+- `SELECT DISTINCT dzial, COUNT(*) FROM ksiazki;` § DISTINCT nie tworzy grup dla COUNT. ¦ DISTINCT does not create groups for COUNT.
+%sql $ => NULL, 1; Bazy, 1; Programowanie, 1; WWW, 3
+@ Bazy-Danych/g3
+? Które zapytanie pokaże tylko działy, w których są **co najmniej 2** książki? ¦ Which query shows only sections with **at least 2** books?
++ `SELECT dzial FROM ksiazki GROUP BY dzial HAVING COUNT(*) >= 2;` § HAVING filtruje gotowe grupy. ¦ HAVING filters finished groups.
+- `SELECT dzial FROM ksiazki WHERE COUNT(*) >= 2 GROUP BY dzial;` § WHERE działa przed grupowaniem i nie zna wyniku COUNT. ¦ WHERE runs before grouping and does not know COUNT.
+- `SELECT dzial FROM ksiazki GROUP BY dzial WHERE COUNT(*) >= 2;` § WHERE nie może stać po GROUP BY. ¦ WHERE cannot come after GROUP BY.
+- `SELECT dzial FROM ksiazki GROUP BY dzial HAVING cena >= 2;` § To warunek na cenę, a nie na liczbę książek. ¦ That tests the price, not the number of books.
+%sql $ => WWW
+? W jakiej kolejności zapisuje się klauzule zapytania SELECT? ¦ In what order are the clauses of a SELECT query written?
++ WHERE, GROUP BY, HAVING, ORDER BY § Najpierw filtr wierszy, potem grupy, filtr grup i sortowanie. ¦ First filter rows, then group, filter groups and sort.
+- GROUP BY, WHERE, HAVING, ORDER BY § WHERE filtruje wiersze jeszcze przed grupowaniem. ¦ WHERE filters rows before grouping.
+- WHERE, HAVING, GROUP BY, ORDER BY § HAVING potrzebuje już gotowych grup. ¦ HAVING needs groups to exist.
+- WHERE, ORDER BY, GROUP BY, HAVING § Sortuje się dopiero gotowy wynik. ¦ Only the finished result is sorted.
+@ Bazy-Danych/j1
+? Które zapytanie wypisze tytuły książek razem z nazwiskami ich autorów? ¦ Which query lists book titles together with their authors’ surnames?
++ `SELECT tytul, nazwisko FROM ksiazki JOIN autorzy ON autor_id = autorzy.id;` § ON łączy klucz obcy z kluczem podstawowym autora. ¦ ON links the foreign key with the author’s primary key.
+- `SELECT tytul, nazwisko FROM ksiazki JOIN autorzy ON ksiazki.id = autorzy.id;` § Porównuje numer książki z numerem autora, więc pary są przypadkowe. ¦ It compares book numbers with author numbers, so pairs are accidental.
+- `SELECT tytul, nazwisko FROM ksiazki, autorzy;` § Bez warunku powstaje każda para: 6 × 4 = 24 wiersze. ¦ Without a condition every pair appears: 6 × 4 = 24 rows.
+- `SELECT tytul, nazwisko FROM ksiazki UNION autorzy;` § UNION łączy wyniki dwóch zapytań SELECT, jeden pod drugim. ¦ UNION stacks the results of two SELECT queries.
+%sql $ => HTML od zera, Nowak; CSS w praktyce, Nowak; SQL bez stresu, Kowal; PHP i MySQL, Kowal; Python dla Ciebie, Black
+@ Bazy-Danych/j2
+? Które zapytanie pokaże **wszystkich** autorów, także tych bez książek? ¦ Which query shows **all** authors, including those without books?
++ `SELECT nazwisko, tytul FROM autorzy LEFT JOIN ksiazki ON autorzy.id = autor_id;` § LEFT JOIN zachowuje wszystkie wiersze lewej tabeli, a brak uzupełnia NULL. ¦ LEFT JOIN keeps all rows of the left table and fills gaps with NULL.
+- `SELECT nazwisko, tytul FROM autorzy JOIN ksiazki ON autorzy.id = autor_id;` § Zwykłe JOIN pominie autora bez książek. ¦ A plain JOIN skips an author without books.
+- `SELECT nazwisko, tytul FROM autorzy RIGHT JOIN ksiazki ON autorzy.id = autor_id;` § RIGHT JOIN zachowa wszystkie książki, a nie autorów. ¦ RIGHT JOIN keeps all books, not authors.
+- `SELECT nazwisko, tytul FROM autorzy CROSS JOIN ksiazki;` § CROSS JOIN tworzy każdą możliwą parę. ¦ CROSS JOIN creates every possible pair.
+%sql SELECT GROUP_CONCAT(DISTINCT nazwisko ORDER BY nazwisko), COUNT(*) FROM (${;}) t => Black,Kowal,Nowak,Zima, 6
+@ Bazy-Danych/j3
+? Jak znaleźć autorów, którzy **nie mają** żadnej książki? ¦ How do you find authors who have **no** books?
++ `… FROM autorzy a LEFT JOIN ksiazki k ON a.id = k.autor_id WHERE k.id IS NULL` § Po LEFT JOIN brak pary widać jako NULL w kolumnach książki. ¦ After LEFT JOIN, a missing pair shows as NULL in the book columns.
+- `… FROM autorzy a JOIN ksiazki k ON a.id = k.autor_id WHERE k.id IS NULL` § JOIN od razu odrzuca autorów bez pary. ¦ JOIN drops authors without a match at once.
+- `… FROM autorzy a LEFT JOIN ksiazki k ON a.id = k.autor_id WHERE k.id = 0` § Brak pary to NULL, a nie zero. ¦ A missing pair is NULL, not zero.
+- `… FROM autorzy a JOIN ksiazki k ON a.id <> k.autor_id` § To pary autorów z cudzymi książkami. ¦ That pairs authors with other people’s books.
+%sql SELECT a.nazwisko ${…} => Zima
+@ Bazy-Danych/sq1
+? Które zapytanie znajdzie książki droższe od średniej ceny? ¦ Which query finds books that cost more than the average price?
++ `SELECT tytul FROM ksiazki WHERE cena > (SELECT AVG(cena) FROM ksiazki);` § Podzapytanie liczy średnią, a zewnętrzne porównuje z nią każdy wiersz. ¦ The subquery finds the average, and the outer query compares each row with it.
+- `SELECT tytul FROM ksiazki WHERE cena > AVG(cena);` § Funkcji agregującej nie można użyć wprost w WHERE. ¦ An aggregate function cannot be used directly in WHERE.
+- `SELECT tytul FROM ksiazki GROUP BY id HAVING cena > AVG(cena);` § Każda grupa ma jedną książkę, więc cena równa się średniej. ¦ Each group has one book, so its price equals the average.
+- `SELECT tytul FROM ksiazki WHERE AVG(cena > cena);` § Nie ma tu porównania ze średnią i jest błąd użycia AVG. ¦ There is no comparison with the average, and AVG is misused.
+%sql $ => SQL bez stresu; PHP i MySQL; Python dla Ciebie
+@ Bazy-Danych/ins1
+? Które polecenie doda autora z id 5 i nazwiskiem Lis, a pozostałe pola zostawi puste? ¦ Which command adds an author with id 5 and surname Lis, leaving other fields empty?
++ `INSERT INTO autorzy (id, nazwisko) VALUES (5, 'Lis');` § Lista kolumn mówi, gdzie trafią wartości. ¦ The column list says where the values go.
+- `INSERT INTO autorzy VALUES (5, 'Lis');` § Bez listy kolumn trzeba podać wszystkie cztery wartości. ¦ Without a column list, all four values are needed.
+- `ADD INTO autorzy (id, nazwisko) VALUES (5, 'Lis');` § Polecenia ADD INTO nie ma. ¦ There is no ADD INTO command.
+- `UPDATE autorzy SET id = 5, nazwisko = 'Lis';` § UPDATE zmienia istniejące wiersze. ¦ UPDATE changes existing rows.
+%sql $; SELECT * FROM autorzy WHERE id = 5 => 5, NULL, Lis, NULL
+@ Bazy-Danych/upd1
+? Które polecenie podniesie o 10% ceny książek tylko z działu WWW? ¦ Which command raises prices by 10% only for books in the WWW section?
++ `UPDATE ksiazki SET cena = cena * 1.1 WHERE dzial = 'WWW';` § WHERE ogranicza zmianę do wybranych wierszy. ¦ WHERE limits the change to chosen rows.
+- `UPDATE ksiazki SET cena = cena * 1.1;` § Bez WHERE zmienią się wszystkie ceny. ¦ Without WHERE all prices change.
+- `UPDATE ksiazki SET cena = cena + 10 WHERE dzial = 'WWW';` § To dodaje 10 zł, a nie 10%. ¦ This adds 10, not 10%.
+- `ALTER TABLE ksiazki SET cena = cena * 1.1 WHERE dzial = 'WWW';` § ALTER TABLE zmienia strukturę, a nie dane. ¦ ALTER TABLE changes structure, not data.
+%sql $; SELECT cena FROM ksiazki => 44.00; 55.00; 60.00; 88.00; 70.00; 10.00
+@ Bazy-Danych/del1
+? Co zrobi polecenie `DELETE FROM wypozyczenia;`? ¦ What does the command `DELETE FROM wypozyczenia;` do?
++ Usunie wszystkie wiersze, a tabela zostanie ¦ Deletes all rows but keeps the table § Bez WHERE polecenie dotyczy całej zawartości. ¦ Without WHERE the command affects all content.
+- Usunie tabelę razem ze strukturą ¦ Deletes the table with its structure § To robi DROP TABLE. ¦ DROP TABLE does that.
+- Usunie tylko pierwszy wiersz ¦ Deletes only the first row § DELETE nie ma takiego ograniczenia bez LIMIT. ¦ DELETE has no such restriction without LIMIT.
+- Zgłosi błąd z powodu braku WHERE ¦ Reports an error because WHERE is missing § WHERE jest opcjonalne, dlatego łatwo o wypadek. ¦ WHERE is optional, which is why accidents happen.
+%sql DELETE FROM wypozyczenia; SELECT COUNT(*) FROM wypozyczenia => 0
+@ Bazy-Danych/del3
+? Które polecenie usuwa tabelę razem z jej strukturą? ¦ Which command removes a table together with its structure?
++ `DROP TABLE klienci;` § Po nim tabela przestaje istnieć. ¦ Afterwards the table no longer exists.
+- `DELETE FROM klienci;` § Usuwa wiersze, a pusta tabela zostaje. ¦ Removes rows and leaves an empty table.
+- `TRUNCATE TABLE klienci;` § Opróżnia tabelę, ale jej struktura zostaje. ¦ Empties the table but keeps its structure.
+- `REMOVE TABLE klienci;` § Takiego polecenia nie ma w SQL. ¦ SQL has no such command.
+%sql CREATE TABLE klienci(id INT); $; SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='klienci' => 0
+? Czym w MariaDB różni się `TRUNCATE TABLE t` od `DELETE FROM t` dla tabeli z AUTO_INCREMENT? ¦ In MariaDB, how does `TRUNCATE TABLE t` differ from `DELETE FROM t` for a table with AUTO_INCREMENT?
++ TRUNCATE zaczyna numerowanie od nowa ¦ TRUNCATE restarts the numbering § Po DELETE licznik zwykle liczy dalej od ostatniej wartości. ¦ After DELETE the counter normally continues from the last value.
+- TRUNCATE usuwa także strukturę tabeli ¦ TRUNCATE also removes the table structure § Strukturę usuwa dopiero DROP TABLE. ¦ Only DROP TABLE removes the structure.
+- TRUNCATE pozwala dodać warunek WHERE ¦ TRUNCATE accepts a WHERE condition § Warunek przyjmuje tylko DELETE. ¦ Only DELETE accepts a condition.
+- TRUNCATE usuwa tylko powtórzone wiersze ¦ TRUNCATE removes only repeated rows § Oba polecenia usuwają tu wszystkie wiersze. ¦ Both commands remove all rows here.
+%sql TRUNCATE TABLE wypozyczenia; INSERT INTO wypozyczenia(osoba) VALUES('x'); SELECT id FROM wypozyczenia => 1
+@ Bazy-Danych/ogr1
+? Co zapewnia `AUTO_INCREMENT` w definicji kolumny `id`? ¦ What does `AUTO_INCREMENT` provide for the column `id`?
++ Kolejny numer nadawany przez bazę ¦ The next number assigned by the database § Przy INSERT można wtedy pominąć id. ¦ With INSERT you may then leave out id.
+- Ponowne użycie numerów po usunięciu ¦ Reuse of numbers after deletion § Usunięte numery zwykle nie wracają. ¦ Deleted numbers are normally not reused.
+- Zwiększanie numeru przy każdej edycji ¦ A higher number after every edit § Numer nadawany jest tylko przy dodaniu wiersza. ¦ The number is set only when a row is added.
+- Sortowanie wyników według tej kolumny ¦ Results sorted by this column § Kolejność zapewnia tylko ORDER BY. ¦ Only ORDER BY guarantees the order.
+@ Bazy-Danych/ogr2
+? Zapis `FOREIGN KEY (autor_id) REFERENCES autorzy(id) ON DELETE CASCADE` sprawi, że po usunięciu autora ¦ With `FOREIGN KEY (autor_id) REFERENCES autorzy(id) ON DELETE CASCADE`, deleting an author
++ zostaną usunięte także jego książki ¦ also deletes their books § CASCADE przenosi usunięcie na wiersze zależne. ¦ CASCADE passes the deletion on to dependent rows.
+- jego książki dostaną `autor_id` równe NULL ¦ sets `autor_id` of their books to NULL § Tak działa ON DELETE SET NULL. ¦ That is ON DELETE SET NULL.
+- baza odmówi, bo istnieją książki ¦ is refused because books exist § Tak działa RESTRICT, czyli zachowanie domyślne. ¦ That is RESTRICT, the default behaviour.
+- książki zostaną z numerem dawnego autora ¦ leaves the books with the old author number § Integralność referencyjna na to nie pozwala. ¦ Referential integrity does not allow that.
+%sql CREATE TABLE p(id INT PRIMARY KEY); CREATE TABLE d(id INT, p INT, FOREIGN KEY(p) REFERENCES p(id) ON DELETE CASCADE); INSERT INTO p VALUES(1); INSERT INTO d VALUES(1,1); DELETE FROM p; SELECT COUNT(*) FROM d => 0
+@ Bazy-Danych/alt1
+? Które polecenie doda do tabeli `ksiazki` kolumnę `strony`? ¦ Which command adds a column `strony` to the table `ksiazki`?
++ `ALTER TABLE ksiazki ADD strony INT;` § ALTER TABLE zmienia strukturę istniejącej tabeli. ¦ ALTER TABLE changes the structure of an existing table.
+- `UPDATE TABLE ksiazki ADD strony INT;` § UPDATE zmienia dane w wierszach. ¦ UPDATE changes data in rows.
+- `INSERT INTO ksiazki COLUMN strony INT;` § INSERT dodaje wiersze, a nie kolumny. ¦ INSERT adds rows, not columns.
+- `CREATE COLUMN strony INT IN ksiazki;` § Takiego polecenia nie ma. ¦ There is no such command.
+%sql $; SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='ksiazki' AND column_name='strony' => 1
+@ Bazy-Danych/alt2
+? Które polecenie w MariaDB usunie kolumnę `rok` z tabeli `ksiazki`? ¦ Which MariaDB command removes the column `rok` from `ksiazki`?
++ `ALTER TABLE ksiazki DROP COLUMN rok;` § Znikną też wszystkie dane z tej kolumny. ¦ All data in that column disappears too.
+- `DROP COLUMN rok FROM ksiazki;` § DROP nie działa na kolumnę bez ALTER TABLE. ¦ DROP does not work on a column without ALTER TABLE.
+- `DELETE rok FROM ksiazki;` § DELETE usuwa wiersze. ¦ DELETE removes rows.
+- `ALTER TABLE ksiazki MODIFY rok NULL;` § MODIFY zmienia definicję kolumny, a nie usuwa jej. ¦ MODIFY changes a column definition instead of removing it.
+%sql $; SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='ksiazki' AND column_name='rok' => 0
+@ Bazy-Danych/ark1
+? Do której grupy poleceń SQL należą CREATE, ALTER i DROP? ¦ Which group of SQL commands includes CREATE, ALTER and DROP?
++ DDL § To język definiowania struktury danych. ¦ This is the data definition language.
+- DML § DML zmienia dane: INSERT, UPDATE, DELETE. ¦ DML changes data: INSERT, UPDATE, DELETE.
+- DCL § DCL steruje uprawnieniami: GRANT, REVOKE. ¦ DCL controls privileges: GRANT, REVOKE.
+- DQL § DQL to zapytania SELECT. ¦ DQL is SELECT queries.
+? Co zwraca `UNION` użyte między dwoma zapytaniami? ¦ What does `UNION` between two queries return?
++ Wiersze obu wyników bez powtórzeń ¦ Rows of both results without repeats § Powtórzenia zachowa UNION ALL. ¦ UNION ALL keeps the repeats.
+- Wiersze obu wyników razem z powtórzeniami ¦ Rows of both results including repeats § To UNION ALL. ¦ That is UNION ALL.
+- Tylko wiersze wspólne dla obu wyników ¦ Only rows common to both results § To część wspólna, czyli INTERSECT. ¦ That is the intersection, INTERSECT.
+- Kolumny obu wyników obok siebie ¦ Columns of both results side by side § Tabele obok siebie łączy JOIN. ¦ JOIN puts tables side by side.
+%sql SELECT COUNT(*) FROM (SELECT 1 a UNION SELECT 1 UNION SELECT 2) t => 2

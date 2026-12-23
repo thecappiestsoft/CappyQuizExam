@@ -1,0 +1,63 @@
+# INF.03: środowisko pracy, testowanie i dokumentowanie aplikacji internetowych
+= srod
+@ JavaScript/js2
+? Gdzie w przeglądarce zobaczysz tekst z `console.log()`? ¦ Where in a browser do you see text from `console.log()`?
++ W zakładce Konsola narzędzi programisty ¦ In the Console tab of developer tools § Otwiera je klawisz F12. ¦ Press F12 to open them.
+- W treści strony pod ostatnim elementem ¦ In the page below the last element § Do strony pisze się przez DOM. ¦ You write to the page through the DOM.
+- W okienku z przyciskiem OK ¦ In a small window with an OK button § Okienko otwiera alert(). ¦ alert() opens such a window.
+- W pliku log.txt na serwerze ¦ In log.txt on the server § Skrypt przeglądarki nie pisze do plików serwera. ¦ A browser script does not write server files.
+? Do czego służy punkt wstrzymania (breakpoint) w debuggerze? ¦ What is a breakpoint in a debugger for?
++ Zatrzymuje program w wybranym wierszu ¦ It pauses the program at a chosen line § Można wtedy podejrzeć zmienne i iść krok po kroku. ¦ You can then inspect variables and step through.
+- Usuwa błąd z wiersza wskazanego przez programistę ¦ It removes the bug from the line you point at § Debugger pomaga znaleźć błąd, ale go nie poprawi. ¦ A debugger helps find a bug but does not fix it.
+- Kończy pętlę przed czasem ¦ It ends a loop early § To robi instrukcja break w kodzie. ¦ The break statement does that.
+- Zapisuje kopię pliku z kodem ¦ It saves a copy of the code file § Historię kodu przechowuje system kontroli wersji. ¦ Version control keeps code history.
+? Program działa bez komunikatów, ale zamiast średniej podaje sumę. Jaki to błąd? ¦ A program runs with no messages but gives the sum instead of the average. What kind of error is it?
++ Logiczny ¦ Logical § Kod jest poprawny językowo, ale robi co innego, niż miał. ¦ The code is valid but does something other than intended.
+- Składniowy ¦ Syntax § Błąd składni nie pozwoliłby uruchomić kodu. ¦ A syntax error would stop the code from running.
+- Wykonania ¦ Runtime § Błąd wykonania przerywa działanie, na przykład przez brak pliku. ¦ A runtime error interrupts the program, e.g. a missing file.
+- Kompilacji ¦ Compilation § Błąd kompilacji pojawia się przed uruchomieniem. ¦ A compilation error appears before running.
+@ PHP/st1
+? Co wykonuje kod PHP strony internetowej? ¦ What runs the PHP code of a website?
++ Serwer, zanim wyśle stronę ¦ The server, before sending the page § Do przeglądarki trafia już gotowy HTML. ¦ The browser receives finished HTML.
+- Przeglądarka po wczytaniu strony ¦ The browser, after loading the page § W przeglądarce działa JavaScript. ¦ JavaScript runs in the browser.
+- System operacyjny gościa ¦ The visitor’s operating system § Na komputerze gościa PHP nie jest potrzebny. ¦ The visitor’s computer needs no PHP.
+- Baza danych przy zapytaniu ¦ The database, during a query § Baza wykonuje SQL, a nie PHP. ¦ The database runs SQL, not PHP.
+? W jakim folderze XAMPP umieszcza się pliki strony? ¦ In which XAMPP folder do you put website files?
++ `htdocs` § Folder `htdocs/sklep` otworzysz pod adresem localhost/sklep. ¦ `htdocs/sklep` opens at localhost/sklep.
+- `phpMyAdmin` § To gotowa aplikacja do zarządzania bazą. ¦ That is the ready-made database tool.
+- `mysql/data` § Tu serwer trzyma pliki baz danych. ¦ The server keeps database files there.
+- `apache/logs` § Tu trafiają dzienniki serwera. ¦ Server logs go there.
+? Strona zwraca kod HTTP 404. Co to oznacza? ¦ A page returns HTTP code 404. What does it mean?
++ Pod tym adresem niczego nie ma ¦ There is nothing at this address § Najczęściej winna jest literówka w nazwie pliku. ¦ Usually there is a typo in the file name.
+- Skrypt na serwerze zakończył się błędem ¦ The server script failed § To kod 500. ¦ That is code 500.
+- Brakuje uprawnień do zasobu ¦ You lack permission for the resource § To kod 403. ¦ That is code 403.
+- Strona została przeniesiona na stałe ¦ The page has moved permanently § To kod 301. ¦ That is code 301.
+@ PHP/st3
+? Który komunikat PHP mówi, że błąd jest w składni kodu? ¦ Which PHP message says the error is in the code syntax?
++ Parse error § Skrypt w ogóle się nie uruchomi, a błąd bywa wiersz wyżej. ¦ The script does not run at all, and the mistake may be one line above.
+- Warning § Ostrzeżenie nie przerywa skryptu. ¦ A warning does not stop the script.
+- Notice § To drobna uwaga podczas działania. ¦ That is a minor remark while running.
+- Deprecated § Oznacza użycie przestarzałej funkcji. ¦ It marks the use of an outdated function.
+@ JavaScript/ak1
+? Który komentarz w kodzie jest najbardziej przydatny? ¦ Which code comment is the most useful?
++ `// rabat liczymy od ceny netto, tak chce klient` ¦ `// discount uses the net price, as the client asked` § Mówi, dlaczego tak jest, a tego z kodu nie widać. ¦ It says why, which the code does not show.
+- `// zwiększamy zmienną i o jeden` ¦ `// we increase the variable i by one` § Powtarza to, co już widać w kodzie. ¦ It repeats what the code already shows.
+- `// tu coś nie działa, nie ruszać` ¦ `// something is broken here, do not touch` § Nie mówi, co nie działa ani dlaczego. ¦ It does not say what is broken or why.
+- `// zmienna x, zmienna y, zmienna z` ¦ `// variable x, variable y, variable z` § Lepiej nadać zmiennym zrozumiałe nazwy. ¦ It is better to give variables clear names.
+? Co powinna zawierać instrukcja dla **użytkownika** sklepu internetowego? ¦ What should the **user** guide of an online shop contain?
++ Opis kroków składania zamówienia ¦ Steps for placing an order § Osoba kupująca chce wiedzieć, jak coś zrobić. ¦ The shopper wants to know how to do things.
+- Listę wszystkich funkcji i ich parametrów ¦ A list of all functions and their parameters § To dokumentacja techniczna dla programistów. ¦ That is technical documentation for developers.
+- Hasło do bazy danych sklepu ¦ The password to the shop database § Haseł nigdy nie umieszcza się w dokumentacji dla użytkowników. ¦ Passwords never go into user documentation.
+- Diagram klas i tabel w bazie ¦ A diagram of classes and tables § To opis projektu, przydatny zespołowi. ¦ That describes the design and helps the team.
+@ React/tools
+? Czym IDE różni się od zwykłego edytora tekstu? ¦ How does an IDE differ from a plain text editor?
++ Łączy edytor z uruchamianiem i debugowaniem ¦ It combines editing with running and debugging § Ma też podpowiedzi składni i obsługę projektów. ¦ It also offers code completion and project support.
+- Pozwala pisać kod tylko w jednym języku ¦ It supports only one language § Większość IDE obsługuje wiele języków. ¦ Most IDEs support many languages.
+- Działa wyłącznie na serwerze internetowym ¦ It works only on a web server § IDE zwykle działa na komputerze programisty. ¦ An IDE usually runs on the developer’s computer.
+- Zamienia kod na stronę bez programowania ¦ It builds websites without programming § To raczej kreator stron. ¦ That is more like a site builder.
+@ JavaScript/dm1
+? Które wyrażenie jQuery wybiera wszystkie elementy z klasą `karta`? ¦ Which jQuery expression selects all elements with class `karta`?
++ `$(".karta")` § jQuery używa selektorów CSS, a kropka oznacza klasę. ¦ jQuery uses CSS selectors, and a dot means a class.
+- `$("#karta")` § # wybiera element o danym id. ¦ # selects the element with that id.
+- `$("karta")` § To znacznik o nazwie karta. ¦ That is a tag called karta.
+- `jQuery.class("karta")` § Takiej metody nie ma. ¦ There is no such method.

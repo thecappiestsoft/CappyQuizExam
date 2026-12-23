@@ -1,0 +1,120 @@
+# INF.04: planowanie projektu, wzorce, kontrola wersji, prawo autorskie
+= proj
+@ https://scrumguides.org/|Scrum Guide: zasady pracy w Scrumie|The Scrum Guide: rules of Scrum
+? Co wyróżnia model kaskadowy (waterfall)? ¦ What characterises the waterfall model?
++ Kolejny etap zaczyna się po zakończeniu poprzedniego ¦ A stage starts after the previous one ends § Dlatego późna zmiana wymagań jest kosztowna. ¦ That is why late requirement changes are expensive.
+- Program powstaje w krótkich, wielokrotnie powtarzanych cyklach ¦ The program is built in short cycles repeated many times § Tak pracują metodyki zwinne. ¦ That is how agile methods work.
+- Klient dostaje najpierw szybki, roboczy szkic ¦ The client first gets a quick rough version § To model prototypowy. ¦ That is prototyping.
+- Zespół pracuje bez planu i dokumentacji ¦ The team works without a plan or documents § Kaskada opiera się właśnie na planie i dokumentach. ¦ Waterfall is built on plans and documents.
+? Ile najwyżej może trwać sprint w Scrumie? ¦ What is the maximum length of a Scrum sprint?
++ Jeden miesiąc ¦ One month § Wiele zespołów wybiera dwa tygodnie. ¦ Many teams choose two weeks.
+- Jeden dzień ¦ One day § Dzień dzieli kolejne spotkania Daily Scrum. ¦ One day separates Daily Scrums.
+- Trzy miesiące ¦ Three months § To za długo, by szybko zbierać uwagi. ¦ That is too long for quick feedback.
+- Bez ograniczeń ¦ No limit § Stała, krótka długość to podstawa Scruma. ¦ A fixed short length is central to Scrum.
+? Co jest najważniejszą zasadą tablicy Kanban? ¦ What is the key rule of a Kanban board?
++ Ograniczanie liczby zadań w toku ¦ Limiting work in progress § Dzięki temu zadania są kończone, a nie tylko zaczynane. ¦ That way tasks get finished, not just started.
+- Przydzielanie zadań na cały rok ¦ Assigning tasks for the whole year § Kanban działa w ciągłym przepływie. ¦ Kanban works as a continuous flow.
+- Ocenianie ludzi za liczbę kart ¦ Rating people by number of cards § Karty pokazują pracę, a nie oceny osób. ¦ Cards show work, not grades.
+- Ukrywanie opóźnionych zadań ¦ Hiding late tasks § Tablica ma właśnie pokazywać problemy. ¦ The board exists to show problems.
+? Które wymaganie jest **niefunkcjonalne**? ¦ Which requirement is **non-functional**?
++ Strona wczytuje się w mniej niż 2 sekundy ¦ The page loads in under 2 seconds § Opisuje jakość działania, a nie to, co program robi. ¦ It describes quality, not what the program does.
+- Klient może dodać produkt do koszyka ¦ A customer can add a product to the cart § To funkcja programu. ¦ That is a program feature.
+- Administrator może usunąć konto ¦ An administrator can delete an account § To funkcja dla administratora. ¦ That is a feature for administrators.
+- Program wysyła potwierdzenie e-mailem ¦ The program sends an email confirmation § To zachowanie, czyli wymaganie funkcjonalne. ¦ That is behaviour, so it is functional.
+? W której kolejności przebiega typowy cykl życia programu? ¦ What is the typical order of the software life cycle?
++ analiza, projekt, implementacja, testy, wdrożenie ¦ analysis, design, implementation, testing, deployment § Po wdrożeniu następuje jeszcze utrzymanie. ¦ Deployment is followed by maintenance.
+- projekt, analiza, implementacja, testy, wdrożenie ¦ design, analysis, implementation, testing, deployment § Najpierw trzeba wiedzieć, czego chce klient. ¦ You must first know what the client wants.
+- analiza, implementacja, projekt, wdrożenie, testy ¦ analysis, implementation, design, deployment, testing § Projekt powstaje przed kodem, a testy przed wdrożeniem. ¦ Design comes before code, and testing before deployment.
+- implementacja, testy, analiza, projekt, wdrożenie ¦ implementation, testing, analysis, design, deployment § Bez analizy łatwo zbudować niepotrzebny program. ¦ Without analysis you may build the wrong thing.
+@ WPF/interfejsy
+? Do czego służy diagram przypadków użycia UML? ¦ What is a UML use case diagram for?
++ Pokazuje, co użytkownicy mogą zrobić w systemie ¦ It shows what users can do in the system § Ludzikami są aktorzy, a owalami przypadki użycia. ¦ Stick figures are actors, and ovals are use cases.
+- Pokazuje pola, metody i powiązania każdej z klas ¦ It shows the fields, methods and links of each class § To diagram klas. ¦ That is a class diagram.
+- Pokazuje wywołania metod w czasie ¦ It shows method calls over time § To diagram sekwencji. ¦ That is a sequence diagram.
+- Pokazuje zadania i terminy projektu ¦ It shows project tasks and dates § To diagram Gantta. ¦ That is a Gantt chart.
+? Co na diagramie klas UML oznacza strzałka z pustym trójkątem? ¦ What does an arrow with a hollow triangle mean in a UML class diagram?
++ Dziedziczenie ¦ Inheritance § Trójkąt wskazuje klasę bazową. ¦ The triangle points to the base class.
+- Kompozycję ¦ Composition § Kompozycja to wypełniony romb. ¦ Composition is a filled diamond.
+- Agregację ¦ Aggregation § Agregacja to pusty romb. ¦ Aggregation is a hollow diamond.
+- Zwykłe powiązanie ¦ Plain association § Powiązanie to linia bez trójkąta. ¦ An association is a line without a triangle.
+@ CS/statyczne
+? Program ma mieć tylko jeden obiekt ustawień, dostępny w wielu miejscach. Który wzorzec to opisuje? ¦ A program should have exactly one settings object used in many places. Which pattern describes this?
++ Singleton § Prywatny konstruktor i statyczne pole pilnują jednej instancji. ¦ A private constructor and a static field ensure one instance.
+- Obserwator ¦ Observer § Obserwator powiadamia wiele obiektów o zmianie. ¦ Observer notifies many objects about a change.
+- Fasada ¦ Facade § Fasada upraszcza dostęp do złożonego podsystemu. ¦ Facade simplifies access to a complex subsystem.
+- Kompozyt ¦ Composite § Kompozyt buduje drzewo z elementów i grup. ¦ Composite builds a tree of items and groups.
+@ CS/abstrakcja
+? Klasa bazowa ustala kolejność kroków algorytmu, a klasy pochodne wypełniają wybrane kroki. Jaki to wzorzec? ¦ A base class fixes the order of algorithm steps, and subclasses fill in some of them. Which pattern is it?
++ Metoda szablonowa ¦ Template method § Szkielet jest w klasie bazowej, a szczegóły w pochodnych. ¦ The skeleton is in the base class, details in subclasses.
+- Metoda wytwórcza ¦ Factory method § Wytwórcza decyduje, jaki obiekt utworzyć. ¦ A factory method decides which object to create.
+- Adapter ¦ Adapter § Adapter dopasowuje niezgodny interfejs. ¦ An adapter fits an incompatible interface.
+- Singleton ¦ Singleton § Singleton pilnuje jednej instancji. ¦ A singleton ensures one instance.
+@ CS/interfejsy
+? Jedna klasa ukrywa za prostą metodą `Zamow()` pracę magazynu, płatności i wysyłki. Jaki to wzorzec? ¦ One class hides stock, payment and delivery behind a simple method `Zamow()`. Which pattern is it?
++ Fasada ¦ Facade § Reszta programu zna tylko jedno proste wejście. ¦ The rest of the program knows only one simple entry point.
+- Obserwator ¦ Observer § Obserwator rozsyła powiadomienia o zdarzeniach. ¦ Observer sends notifications about events.
+- Strategia ¦ Strategy § Strategia pozwala wymieniać algorytm. ¦ Strategy lets you swap an algorithm.
+- Dekorator ¦ Decorator § Dekorator dokłada zachowanie do obiektu. ¦ Decorator adds behaviour to an object.
+? Folder może zawierać pliki i inne foldery, a program liczy rozmiar obu tak samo. Który wzorzec tu pasuje? ¦ A folder can hold files and other folders, and the program measures both the same way. Which pattern fits?
++ Kompozyt ¦ Composite § Element i grupa mają wspólny interfejs, a całość tworzy drzewo. ¦ Item and group share an interface, forming a tree.
+- Fasada ¦ Facade § Fasada nie buduje drzewa elementów. ¦ Facade does not build a tree.
+- Budowniczy ¦ Builder § Budowniczy składa złożony obiekt krok po kroku. ¦ Builder assembles a complex object step by step.
+- Pośrednik ¦ Proxy § Pośrednik zastępuje obiekt i kontroluje dostęp. ¦ Proxy stands in for an object and controls access.
+@ React/usestate
+? Za co odpowiada kontroler we wzorcu MVC? ¦ What is the controller responsible for in MVC?
++ Odbiera działania użytkownika i zleca pracę modelowi ¦ It receives user actions and directs the model § Łączy widok z modelem, sam nie trzyma danych. ¦ It connects the view and the model without holding data.
+- Przechowuje dane i pilnuje reguł działania całego programu ¦ It stores the data and enforces the rules of the program § To zadanie modelu. ¦ That is the model’s job.
+- Rysuje na ekranie dane, które dostał ¦ It draws the data it receives § To zadanie widoku. ¦ That is the view’s job.
+- Kopiuje dane na serwer zapasowy ¦ It copies data to a backup server § Kopie nie należą do wzorca MVC. ¦ Backups are not part of MVC.
+? Na czym polega architektura klient-serwer? ¦ What is client-server architecture?
++ Klient wysyła żądania, a serwer odpowiada ¦ The client sends requests and the server replies § Serwer obsługuje wielu klientów naraz. ¦ One server handles many clients.
+- Wszystkie komputery mają równe role ¦ All computers have equal roles § To sieć równorzędna (peer-to-peer). ¦ That is peer-to-peer.
+- Program działa tylko na jednym komputerze ¦ The program runs on one computer only § To aplikacja lokalna. ¦ That is a local application.
+- Serwer wysyła żądania, a klient odpowiada ¦ The server sends requests and the client replies § Role są zamienione. ¦ The roles are swapped.
+@ https://git-scm.com/book/pl/v2|Pro Git: darmowa książka o Gicie|Pro Git: a free book about Git
+? Które polecenie zapisuje przygotowane zmiany w **lokalnej** historii Gita? ¦ Which command records staged changes in the **local** Git history?
++ `git commit -m "opis"` § Commit to punkt w historii na twoim komputerze. ¦ A commit is a point in history on your computer.
+- `git add plik.txt` § add tylko przygotowuje zmiany do zapisania. ¦ add only stages changes.
+- `git push origin main` § push wysyła gotowe commity na serwer. ¦ push sends existing commits to a server.
+- `git status` § status pokazuje stan plików i nic nie zapisuje. ¦ status shows file states and records nothing.
+? Które polecenie pobiera zmiany z serwera i od razu łączy je z bieżącą gałęzią? ¦ Which command downloads changes from the server and merges them into the current branch at once?
++ `git pull` § To git fetch i połączenie w jednym kroku. ¦ It is git fetch plus integration in one step.
+- `git fetch` § fetch pobiera zmiany, ale ich nie łączy. ¦ fetch downloads changes without merging.
+- `git push` § push działa w drugą stronę. ¦ push works the other way.
+- `git clone` § clone kopiuje całe repozytorium do nowego folderu. ¦ clone copies a whole repository into a new folder.
+? Kiedy w Gicie powstaje konflikt przy łączeniu gałęzi? ¦ When does a merge conflict occur in Git?
++ Gdy obie gałęzie zmieniły te same wiersze ¦ When both branches changed the same lines § Git nie wie, którą wersję zostawić, więc decyduje człowiek. ¦ Git cannot tell which version to keep, so a person decides.
+- Gdy gałęzie mają różne nazwy ¦ When the branches have different names § Gałęzie zawsze mają różne nazwy. ¦ Branches always have different names.
+- Gdy każda gałąź zmieniła zupełnie inny plik ¦ When each branch changed a completely different file § Takie zmiany Git łączy sam. ¦ Git merges such changes itself.
+- Gdy brakuje połączenia z internetem ¦ When there is no internet connection § Łączenie gałęzi działa lokalnie. ¦ Merging works locally.
+? Po co w projekcie jest plik `.gitignore`? ¦ What is the `.gitignore` file for?
++ Wskazuje pliki, których Git ma nie śledzić ¦ It lists files Git should not track § Na przykład foldery node_modules i bin lub pliki z hasłami. ¦ For example node_modules, bin, or files with passwords.
+- Usuwa wskazane pliki z dysku ¦ It deletes listed files from disk § Pliki zostają na dysku. ¦ The files stay on disk.
+- Ukrywa repozytorium przed osobami spoza zespołu ¦ It hides the repository from people outside the team § Prywatność ustawia się na serwerze. ¦ Privacy is set on the server.
+- Zawiera opis projektu dla użytkownika ¦ It describes the project for users § Opis umieszcza się w README. ¦ The description goes in README.
+@ https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19940240083|Ustawa o prawie autorskim i prawach pokrewnych (ISAP)|Polish Copyright Act (ISAP, in Polish)
+? Które prawo autorskie w Polsce **nigdy** nie wygasa i nie można go sprzedać? ¦ Under Polish law, which copyright **never** expires and cannot be sold?
++ Prawo do autorstwa utworu ¦ The right to be named as the author § To autorskie prawo osobiste. ¦ This is a moral right.
+- Prawo do zarabiania na utworze ¦ The right to earn from the work § To prawo majątkowe: można je przenieść i wygasa. ¦ This is an economic right: it can be transferred and expires.
+- Prawo do kopiowania utworu ¦ The right to copy the work § Zwielokrotnianie należy do praw majątkowych. ¦ Reproduction is an economic right.
+- Prawo do rozpowszechniania utworu za opłatą ¦ The right to distribute it for a fee § To też prawo majątkowe. ¦ This is an economic right too.
+? Jak długo zwykle trwają autorskie prawa majątkowe w Polsce, gdy twórca jest znany? ¦ How long do economic copyrights usually last in Poland when the author is known?
++ 70 lat od śmierci twórcy ¦ 70 years after the author’s death § Liczy się pełne lata następujące po roku śmierci. ¦ Full years are counted after the year of death.
+- 70 lat od powstania utworu ¦ 70 years after creation § Punktem startu jest śmierć twórcy, a nie powstanie dzieła. ¦ The starting point is the author’s death, not creation.
+- 25 lat od publikacji ¦ 25 years after publication § Taki okres dotyczy innych, węższych przypadków. ¦ That period applies to other, narrower cases.
+- Bezterminowo ¦ Forever § Bez terminu trwają prawa osobiste. ¦ Only moral rights last forever.
+? Na co pozwala licencja GPL, ale z jakim warunkiem? ¦ What does the GPL licence allow, and on what condition?
++ Można zmieniać kod, a rozpowszechnianą wersję trzeba udostępnić na GPL ¦ You may change the code, but a distributed version must also be under GPL § To licencja typu copyleft. ¦ It is a copyleft licence.
+- Można używać programu tylko prywatnie, bez prawa do sprzedaży kopii ¦ You may use the program only privately, with no right to sell copies § GPL pozwala na użycie komercyjne i sprzedaż. ¦ GPL allows commercial use and selling.
+- Można czytać kod, ale każda zmiana wymaga pisemnej zgody autora ¦ You may read the code, but each change needs written permission § GPL daje tę zgodę z góry. ¦ GPL grants that permission in advance.
+- Można wszystko, nawet zamknąć zmieniony kod przed odbiorcami ¦ You may do anything, even close the changed code to recipients § Na to pozwalają licencje takie jak MIT. ¦ Licences such as MIT allow that.
+? Co trzeba zrobić, używając w programie biblioteki na licencji MIT? ¦ What must you do when using an MIT-licensed library?
++ Zachować informację o autorze i treść licencji ¦ Keep the copyright notice and licence text § Poza tym można jej używać także w płatnych programach. ¦ Beyond that you may use it even in paid software.
+- Udostępnić kod całego swojego programu ¦ Publish the code of your whole program § Tego wymaga GPL, a nie MIT. ¦ GPL requires that, not MIT.
+- Zapłacić autorowi za każdą rozpowszechnioną kopię ¦ Pay the author for every copy you distribute § MIT nie wymaga opłat. ¦ MIT requires no fees.
+- Używać jej tylko w szkole ¦ Use it only at school § MIT nie ogranicza celu użycia. ¦ MIT does not limit the purpose.
+? Program można testować za darmo przez 30 dni, a potem trzeba kupić licencję. Jaki to typ? ¦ A program can be tested free for 30 days, then a licence must be bought. What type is it?
++ Trial (shareware) § Pełny lub ograniczony program na czas próby. ¦ A full or limited program for a trial period.
+- Freeware § Freeware jest darmowe bez limitu czasu. ¦ Freeware is free with no time limit.
+- Open source § Tu dostępny jest kod źródłowy, bez terminu. ¦ Here source code is available, with no expiry.
+- Adware § Adware zarabia na wyświetlaniu reklam. ¦ Adware earns by showing adverts.

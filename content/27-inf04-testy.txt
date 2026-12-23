@@ -1,0 +1,117 @@
+# INF.04: testowanie i dokumentowanie aplikacji
+= test
+@ Testy-Jednostkowe/cs-aaa
+? Co sprawdza test jednostkowy? ¦ What does a unit test check?
++ Pojedynczą metodę lub klasę w oderwaniu od reszty ¦ A single method or class in isolation § Dzięki temu działa szybko i od razu wskazuje miejsce błędu. ¦ So it is fast and points straight at the fault.
+- Współpracę kilku modułów programu ¦ Several modules working together § To test integracyjny. ¦ That is an integration test.
+- Cały program z punktu widzenia klienta ¦ The whole program from the client’s view § To test akceptacyjny. ¦ That is an acceptance test.
+- Zachowanie serwera przy tysiącu osób ¦ A server under a thousand users § To test obciążeniowy. ¦ That is a load test.
+? W jakiej kolejności układa się części testu według wzorca AAA? ¦ In what order do the parts of a test go in the AAA pattern?
++ przygotowanie, działanie, sprawdzenie ¦ arrange, act, assert § Skrót AAA pochodzi od angielskich nazw tych kroków. ¦ The three words give the name AAA.
+- działanie, przygotowanie, sprawdzenie ¦ act, arrange, assert § Nie da się działać bez przygotowanych danych. ¦ You cannot act without prepared data.
+- sprawdzenie, działanie, przygotowanie ¦ assert, act, arrange § Najpierw musi powstać wynik do sprawdzenia. ¦ A result must exist before it can be checked.
+- przygotowanie, sprawdzenie, działanie ¦ arrange, assert, act § Sprawdza się wynik działania, więc na końcu. ¦ The outcome of the action is checked, so it comes last.
+@ Testy-Jednostkowe/cs-equal
+? W jakiej kolejności podaje się argumenty w `Assert.AreEqual` (MSTest)? ¦ In what order are arguments given in MSTest `Assert.AreEqual`?
++ wartość oczekiwana, wartość otrzymana ¦ expected value, actual value § Zamiana miejsc da mylący komunikat po błędzie. ¦ Swapping them gives a misleading failure message.
+- wartość otrzymana, wartość oczekiwana ¦ actual value, expected value § Test zadziała, ale komunikat będzie mylący. ¦ The test works, but the message misleads.
+- nazwa testu, wartość otrzymana ¦ test name, actual value § Nazwę testu daje metoda. ¦ The method provides the test name.
+- komunikat, wartość oczekiwana ¦ message, expected value § Komunikat może być dopiero na końcu. ¦ A message may come only at the end.
+@ Testy-Jednostkowe/cs-projekt
+? Jakim atrybutem oznacza się metodę testową w MSTest? ¦ Which attribute marks a test method in MSTest?
++ `[TestMethod]` § Klasę z testami oznacza [TestClass]. ¦ The class is marked [TestClass].
+- `[Fact]` § To atrybut z xUnit. ¦ That is from xUnit.
+- `[Test]` § To atrybut z NUnit. ¦ That is from NUnit.
+- `@Test` § To adnotacja z JUnit w Javie. ¦ That is from JUnit in Java.
+@ Testy-Jednostkowe/cs-bva
+? Pole przyjmuje wiek od 18 do 65 lat. Które dane najlepiej sprawdzają **wartości brzegowe**? ¦ A field accepts ages 18 to 65. Which data best tests the **boundary values**?
++ 17, 18, 65, 66 § Błędy najczęściej kryją się tuż przy granicach. ¦ Bugs most often hide right at the limits.
+- 20, 30, 40, 50 § To cztery wartości ze środka tego samego przedziału. ¦ These are four values from the middle of one range.
+- 0, 100, 200, 300 § Leżą daleko od granic. ¦ They lie far from the limits.
+- 18, 30, 45, 65 § Brakuje wartości tuż poza granicami. ¦ Values just outside the limits are missing.
+? Na czym polegają klasy równoważności w testowaniu? ¦ What are equivalence classes in testing?
++ Na podziale danych na grupy traktowane tak samo ¦ Groups of data that are treated the same way § Wystarczy wtedy sprawdzić po jednej wartości z grupy. ¦ Then one value per group is enough.
+- Na łączeniu podobnych klas w jednym pliku ¦ Joining similar classes in one file § Chodzi o dane, a nie o klasy w kodzie. ¦ This is about data, not code classes.
+- Na porównaniu dwóch wersji programu ¦ Comparing two versions of a program § To test porównawczy. ¦ That is a comparison test.
+- Na sprawdzeniu po kolei wszystkich możliwych danych ¦ Checking every possible input value one after another § Podział służy właśnie temu, by tego uniknąć. ¦ The split exists to avoid exactly that.
+@ Testy-Jednostkowe/cs-throws
+? Metoda ma zgłosić wyjątek dla ujemnej kwoty. Jak to sprawdzić w teście? ¦ A method should throw for a negative amount. How do you test that?
++ Oczekiwać wyjątku w asercji ¦ Expect the exception in an assertion § Na przykład Assert.ThrowsException w MSTest. ¦ For example Assert.ThrowsException in MSTest.
+- Podać tylko kwotę dodatnią ¦ Pass only a positive amount § Wtedy zachowanie dla złych danych pozostaje niesprawdzone. ¦ Then the behaviour for bad data stays untested.
+- Usunąć wyjątek z metody ¦ Remove the exception from the method § Test nie powinien zmieniać wymagań. ¦ A test should not change requirements.
+- Uznać test za nieudany, gdy wystąpi wyjątek ¦ Fail the test when an exception occurs § Tu wyjątek jest właśnie poprawnym zachowaniem. ¦ Here the exception is the correct behaviour.
+@ Testy-Jednostkowe/cs-float
+? Dlaczego wyniki typu `double` porównuje się w testach z tolerancją? ¦ Why are `double` results compared with a tolerance in tests?
++ Mają małe błędy zaokrągleń ¦ They contain tiny rounding errors § Na przykład 0.1 + 0.2 nie daje dokładnie 0.3. ¦ For example 0.1 + 0.2 is not exactly 0.3.
+- Porównanie dokładne trwa za długo ¦ Exact comparison takes too long § Różnica w czasie nie ma znaczenia. ¦ The time difference does not matter.
+- Test nie obsługuje przecinka ¦ Tests do not support decimals § Testy przyjmują ułamki. ¦ Tests accept fractions.
+- Kompilator zabrania operatora == ¦ The compiler forbids == § Kompilator na to pozwala, choć to ryzykowne. ¦ The compiler allows it, though it is risky.
+@ Python/unittest
+? Co wypisze kod Pythona? ¦ What does this Python code print?
+~py!
+def rabat(cena):
+    return cena * 0.9 if cena > 100 else cena
+
+try:
+    assert rabat(100) == 90
+    print("OK")
+except AssertionError:
+    print("BLAD")
+~
++ BLAD § Dla 100 warunek cena > 100 jest fałszywy, więc rabatu nie ma. ¦ For 100 the condition cena > 100 is false, so there is no discount.
+- OK § Rabat zacznie działać dopiero powyżej 100. ¦ The discount starts only above 100.
+- 90 § Wynik funkcji nie jest wypisywany. ¦ The function result is not printed.
+- AssertionError § Wyjątek został przechwycony. ¦ The exception was caught.
+@ Testy-Jednostkowe/cs-zrzuty
+? Czym są testy regresji? ¦ What are regression tests?
++ Sprawdzają, czy zmiana nie zepsuła działających funkcji ¦ They check that a change did not break working features § Warto uruchamiać je automatycznie po każdej zmianie. ¦ They are worth running automatically after every change.
+- Sprawdzają, czy starsza wersja działa szybciej od nowej ¦ They check whether an older version was faster than the new one § To porównanie wydajności. ¦ That is a performance comparison.
+- Cofają program do wersji sprzed ostatniej zmiany w kodzie ¦ They return a program to its version before the last change § To zadanie systemu kontroli wersji. ¦ That is a job for version control.
+- Sprawdzają program na coraz starszych komputerach ¦ They test a program on older and older computers § To testy zgodności ze sprzętem. ¦ That is hardware compatibility testing.
+? Tester zna tylko wymagania i ekran programu, a nie zagląda do kodu. Jaki to rodzaj testu? ¦ A tester knows only the requirements and the screen, not the code. What kind of test is it?
++ Czarnoskrzynkowy ¦ Black-box § Program jest jak zamknięte pudełko: liczy się wejście i wyjście. ¦ The program is a closed box: only input and output matter.
+- Białoskrzynkowy ¦ White-box § Tu tester zna budowę kodu. ¦ Here the tester knows the code structure.
+- Jednostkowy ¦ Unit § Pisze się go, znając metody w kodzie. ¦ It is written with knowledge of the methods.
+- Statyczny ¦ Static § Test statyczny ogląda kod bez uruchamiania. ¦ A static test examines code without running it.
+@ Testy-Jednostkowe/cs-nazwy
+? Która nazwa testu najlepiej mówi, co się zepsuło? ¦ Which test name best tells you what broke?
++ `Wyplac_KwotaWiekszaNizSaldo_ZglaszaWyjatek` ¦ `Withdraw_AmountAboveBalance_Throws` § Zawiera metodę, sytuację i oczekiwany wynik. ¦ It names the method, the situation and the expected result.
+- `Test1_KontoBankowe_WersjaPoprawiona` ¦ `Test1_BankAccount_FixedVersion` § Nie wiadomo, jakie zachowanie sprawdza. ¦ It does not say which behaviour is tested.
+- `SprawdzCzyKlasaKontoDzialaPoprawnie` ¦ `CheckThatAccountClassWorksCorrectly` § „Działa poprawnie” niczego nie wskazuje. ¦ “Works correctly” points at nothing.
+- `Wyplac_Wyplac2_Wyplac3_Wszystko` ¦ `Withdraw_Withdraw2_Withdraw3_All` § Jeden test powinien sprawdzać jedno zachowanie. ¦ One test should check one behaviour.
+@ Testy-Jednostkowe/cs-zastepnik
+? Metoda pobiera kurs waluty z internetu. Jak przetestować obliczenia bez sieci? ¦ A method gets an exchange rate from the internet. How do you test the calculation offline?
++ Podstawić obiekt zwracający stały kurs ¦ Use an object that returns a fixed rate § To zastępnik (stub): wynik testu nie zależy od sieci. ¦ This is a stub: the result does not depend on the network.
+- Uruchamiać test tylko przy dobrym łączu ¦ Run the test only with a good connection § Test będzie zawodny, a kurs i tak się zmienia. ¦ The test is unreliable, and the rate changes anyway.
+- Usunąć z testu sprawdzanie wyniku ¦ Remove the check from the test § Test bez sprawdzenia nic nie mówi. ¦ A test without a check says nothing.
+- Wpisać w kod programu kurs z dzisiaj ¦ Put today’s rate into the program code § Program przestałby działać poprawnie jutro. ¦ The program would be wrong tomorrow.
+@ CS/hello
+? Do czego w C# służą komentarze `/// <summary>` nad metodą? ¦ What are `/// <summary>` comments above a C# method for?
++ Tworzą opis widoczny w podpowiedziach IDE ¦ They create a description shown in IDE hints § Z takich komentarzy można też wygenerować dokumentację. ¦ Documentation can also be generated from them.
+- Wyłączają metodę z kompilacji ¦ They exclude the method from compilation § Komentarz stoi nad metodą, a metoda nadal działa. ¦ The comment is above the method, which still works.
+- Mierzą czas działania metody ¦ They measure the method’s running time § Do pomiaru służy na przykład Stopwatch. ¦ Stopwatch, for example, measures time.
+- Oznaczają metodę jako przestarzałą i zbędną ¦ They mark the method as outdated and unnecessary § Do tego służy atrybut [Obsolete]. ¦ The [Obsolete] attribute does that.
+@ React/npmscripts
+? Co powinien zawierać plik README projektu? ¦ What should a project README file contain?
++ Krótki opis i sposób uruchomienia programu ¦ A short description and how to run the program § To pierwsza rzecz, którą czyta nowa osoba w projekcie. ¦ It is the first thing a newcomer reads.
+- Pełny kod źródłowy wszystkich klas ¦ The full source code of all classes § Kod jest w swoich plikach. ¦ The code is in its own files.
+- Hasła i klucze potrzebne do połączenia z serwerem ¦ Passwords and keys needed to connect to the server § Tajnych danych nie umieszcza się w repozytorium. ¦ Secrets do not belong in a repository.
+- Tylko listę błędów z ostatniego roku ¦ Only last year’s list of bugs § Błędy zgłasza się w systemie zgłoszeń. ¦ Bugs go into an issue tracker.
+@ Django/traceback
+? Program w Pythonie kończy się błędem i wypisuje traceback. Gdzie szukać rodzaju błędu? ¦ A Python program fails and prints a traceback. Where is the type of error?
++ W ostatnim wierszu komunikatu ¦ In the last line of the message § Wyżej widać kolejne wywołania, które do niego doprowadziły. ¦ Above it are the calls that led there.
+- W pierwszym wierszu komunikatu ¦ In the first line of the message § Pierwszy wiersz to tylko nagłówek Traceback. ¦ The first line is only the Traceback header.
+- W pliku README projektu ¦ In the project README file § README opisuje projekt, a nie bieżący błąd. ¦ README describes the project, not the current error.
+- W kodzie zakończenia systemu ¦ In the system exit code § Kod mówi tylko, że był błąd. ¦ It only says that something failed.
+@ React/postman
+? Do czego służy program Postman? ¦ What is Postman used for?
++ Do wysyłania żądań do API i oglądania odpowiedzi ¦ Sending requests to an API and viewing responses § Pozwala testować serwer bez gotowego interfejsu. ¦ It lets you test a server without a finished interface.
+- Do rozsyłania wiadomości e-mail do użytkowników ¦ Sending email messages to users § Nazwa kojarzy się z pocztą, ale to narzędzie do API. ¦ The name suggests post, but it is an API tool.
+- Do rysowania ekranów aplikacji przed kodowaniem ¦ Drawing application screens before coding § Do makiet służy na przykład Figma. ¦ Figma, for example, is for mock-ups.
+- Do zarządzania pakietami w projekcie Node.js ¦ Managing packages in a Node.js project § Pakietami zarządza npm. ¦ npm manages packages.
+@ Django/debug
+? Co robi polecenie „Step Into” w debuggerze? ¦ What does the “Step Into” command do in a debugger?
++ Wchodzi do wnętrza wywoływanej metody ¦ It enters the method being called § „Step Over” wykona metodę bez wchodzenia do środka. ¦ “Step Over” runs the method without entering it.
+- Wykonuje metodę bez wchodzenia do środka ¦ It runs the method without entering it § To „Step Over”. ¦ That is “Step Over”.
+- Kończy bieżącą metodę i wraca wyżej ¦ It finishes the current method and returns § To „Step Out”. ¦ That is “Step Out”.
+- Działa dalej do następnego punktu wstrzymania ¦ It runs on to the next breakpoint § To „Continue”. ¦ That is “Continue”.

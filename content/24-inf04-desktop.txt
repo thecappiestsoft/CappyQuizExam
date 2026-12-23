@@ -1,0 +1,170 @@
+# INF.04: aplikacje desktopowe (głównie WPF i XAML)
+= desk
+@ WPF/wpfintro
+? Do czego w WPF służy język XAML? ¦ What is XAML used for in WPF?
++ Opisuje wygląd i układ okna ¦ It describes the look and layout of a window § Zachowanie okna zapisuje się w C#. ¦ Behaviour is written in C#.
+- Łączy program z bazą danych ¦ It connects the program to a database § Do bazy prowadzi kod C# i biblioteka. ¦ C# code and a library do that.
+- Kompiluje kod C# do pliku exe ¦ It compiles C# into an exe § To robi kompilator. ¦ The compiler does that.
+- Zapisuje ustawienia użytkownika ¦ It stores user settings § Ustawienia trafiają do osobnego pliku. ¦ Settings go to a separate file.
+? Czym jest framework? ¦ What is a framework?
++ Szkieletem aplikacji, który wywołuje twój kod ¦ An application skeleton that calls your code § Zwykłą bibliotekę to twój kod wywołuje, kiedy chce. ¦ With a plain library, your code calls it when it wants.
+- Programem do rysowania ramek i przycisków okien ¦ A program for drawing window frames and buttons § To dosłowne rozumienie słowa frame. ¦ That is a literal reading of “frame”.
+- Językiem zastępującym C# lub Javę ¦ A language replacing C# or Java § Framework korzysta z istniejącego języka. ¦ A framework uses an existing language.
+- Zbiorem licencji na oprogramowanie ¦ A set of software licences § Licencja jest osobnym dokumentem. ¦ A licence is a separate document.
+? Które środowisko najlepiej pasuje do tworzenia aplikacji WPF? ¦ Which environment best suits building WPF applications?
++ Visual Studio § Ma projektanta okien XAML i debugger dla .NET. ¦ It has a XAML window designer and a .NET debugger.
+- Android Studio § Służy do aplikacji na Androida. ¦ It is for Android applications.
+- Xcode § Służy do aplikacji Apple i działa na macOS. ¦ It is for Apple applications and runs on macOS.
+- phpMyAdmin § Służy do zarządzania bazą MySQL. ¦ It manages MySQL databases.
+? Co oznacza skrót RAD przy narzędziach takich jak projektant okien? ¦ What does RAD mean for tools such as a window designer?
++ Szybkie tworzenie aplikacji ¦ Rapid application development § Gotowe kontrolki przeciąga się na okno. ¦ Ready-made controls are dragged onto a window.
+- Zdalny dostęp do danych ¦ Remote access to data § Skrót pochodzi od rapid application development. ¦ The letters stand for rapid application development.
+- Losowe testowanie programu ¦ Random application debugging § Litera R to rapid, czyli szybkie. ¦ The letter R stands for rapid.
+- Raport o awarii programu ¦ A report about a crash § To nie ma związku z projektantem okien. ¦ This is unrelated to window designers.
+@ WPF/kontrolki
+? Która kontrolka WPF służy do wpisywania krótkiego tekstu? ¦ Which WPF control is for typing short text?
++ `TextBox` § Wpisany tekst jest we właściwości Text. ¦ The typed text is in the Text property.
+- `TextBlock` § TextBlock tylko wyświetla tekst. ¦ TextBlock only displays text.
+- `Label` § Label opisuje inne kontrolki. ¦ Label describes other controls.
+- `ListBox` § ListBox pokazuje listę elementów do wyboru. ¦ ListBox shows a list of items to choose from.
+? Która kontrolka pozwoli wybrać **jedną** z trzech widocznych opcji? ¦ Which control lets the user pick **one** of three visible options?
++ `RadioButton` § Przyciski z tą samą GroupName wykluczają się. ¦ Buttons with the same GroupName exclude one another.
+- `CheckBox` § CheckBoxy można zaznaczyć niezależnie. ¦ CheckBoxes can be ticked independently.
+- `Slider` § Slider wybiera liczbę z zakresu. ¦ A Slider picks a number from a range.
+- `ProgressBar` § ProgressBar tylko pokazuje postęp. ¦ A ProgressBar only shows progress.
+? Jak nadać przycisk nazwę, żeby odwołać się do niego w kodzie C#? ¦ How do you name a button so that C# code can refer to it?
++ `<Button x:Name="btnOk" />` § W kodzie dostępne jest wtedy pole btnOk. ¦ The code then has a field btnOk.
+- `<Button Content="btnOk" />` § Content to napis na przycisku. ¦ Content is the text on the button.
+- `<Button Tag="btnOk" />` § Tag przechowuje dowolne dane, ale nie tworzy pola. ¦ Tag stores any data but creates no field.
+- `<Button id="btnOk" />` § id to atrybut z HTML. ¦ id is an HTML attribute.
+? Kontrolka ComboBox `cbKolor` ma zaznaczony drugi element. Ile wynosi `cbKolor.SelectedIndex`? ¦ The ComboBox `cbKolor` has its second item selected. What is `cbKolor.SelectedIndex`?
++ 1 § Elementy liczy się od zera. ¦ Items are counted from zero.
+- 2 § 2 miałby trzeci element. ¦ 2 would be the third item.
+- 0 § 0 ma pierwszy element. ¦ 0 is the first item.
+- -1 § −1 oznacza, że nic nie zaznaczono. ¦ −1 means nothing is selected.
+? Co zwraca `checkBox.IsChecked` w WPF? ¦ What does `checkBox.IsChecked` return in WPF?
++ Wartość typu `bool?` ¦ A value of type `bool?` § Trzeci stan to null, dlatego pisze się IsChecked == true. ¦ The third state is null, so people write IsChecked == true.
+- Wartość typu `int` ¦ A value of type `int` § Nie jest to 0 ani 1. ¦ It is neither 0 nor 1.
+- Wartość typu `string` ¦ A value of type `string` § Napis obok pola jest we właściwości Content. ¦ The caption is in the Content property.
+- Wartość typu `CheckBox` ¦ A value of type `CheckBox` § To typ kontrolki, a nie jej stanu. ¦ That is the control type, not its state.
+@ WPF/uklad
+? Który panel WPF układa elementy w wierszach i kolumnach? ¦ Which WPF panel arranges elements in rows and columns?
++ `Grid` § Wiersze i kolumny opisują RowDefinitions i ColumnDefinitions. ¦ Rows and columns are set by RowDefinitions and ColumnDefinitions.
+- `StackPanel` § Układa elementy w jednej linii. ¦ It stacks elements in one line.
+- `Canvas` § Ustawia elementy według współrzędnych. ¦ It places elements by coordinates.
+- `DockPanel` § Przykleja elementy do krawędzi. ¦ It docks elements to edges.
+? Co zrobi `<StackPanel Orientation="Horizontal">`? ¦ What does `<StackPanel Orientation="Horizontal">` do?
++ Ułoży elementy obok siebie ¦ It places elements side by side § Domyślnie jest Vertical, czyli jeden pod drugim. ¦ The default is Vertical, one below another.
+- Ułoży elementy jeden pod drugim ¦ It places elements one below another § To ustawienie domyślne: Vertical. ¦ That is the default: Vertical.
+- Obróci elementy o 90 stopni ¦ It rotates elements by 90 degrees § Do obrotu służy RotateTransform. ¦ RotateTransform does that.
+- Rozciągnie okno na szerokość ekranu ¦ It stretches the window to the screen width § Panel nie zmienia rozmiaru okna. ¦ A panel does not resize the window.
+? W siatce Grid kolumny mają szerokości `100`, `*` i `2*`, a okno ma 700 jednostek. Ile ma ostatnia kolumna? ¦ Grid columns have widths `100`, `*` and `2*`, and the grid is 700 units wide. How wide is the last column?
++ 400 § Zostaje 600 na trzy części po 200; ostatnia bierze dwie. ¦ 600 is left for three shares of 200; the last takes two.
+- 200 § Tyle ma kolumna z jedną gwiazdką. ¦ That is the column with one star.
+- 600 § To całe wolne miejsce, dzielone na dwie kolumny. ¦ That is all the free space, shared by two columns.
+- 350 § Najpierw trzeba odjąć stałe 100. ¦ The fixed 100 must be subtracted first.
+%js (700-100)/3*2===$ => true
+? Jak umieścić przycisk w drugim wierszu i trzeciej kolumnie siatki Grid? ¦ How do you place a button in the second row and third column of a Grid?
++ `<Button Grid.Row="1" Grid.Column="2" />` § Numery zaczynają się od zera. ¦ Numbering starts at zero.
+- `<Button Grid.Row="2" Grid.Column="3" />` § To trzeci wiersz i czwarta kolumna. ¦ That is row three and column four.
+- `<Button Row="1" Column="2" />` § Brakuje przedrostka Grid. ¦ The Grid prefix is missing.
+- `<Button Grid.Row="2" Grid.Column="1" />` § Wiersz i kolumna są zamienione. ¦ Row and column are swapped.
+? Co oznacza `Margin="10,5,0,0"` w XAML? ¦ What does `Margin="10,5,0,0"` mean in XAML?
++ 10 z lewej, 5 z góry ¦ 10 on the left, 5 on top § W XAML kolejność to lewa, góra, prawa, dół. ¦ In XAML the order is left, top, right, bottom.
+- 10 z góry, 5 z prawej ¦ 10 on top, 5 on the right § To kolejność z CSS. ¦ That is the CSS order.
+- 10 z góry, 5 z lewej ¦ 10 on top, 5 on the left § Pierwsza liczba to lewa strona. ¦ The first number is the left side.
+- 10 w poziomie, 5 w pionie ¦ 10 horizontally, 5 vertically § To znaczenie zapisu z dwiema liczbami. ¦ That is the two-number form.
+@ WPF/zdarzenia
+? Który zapis podpina metodę `Zapisz_Click` do przycisku w XAML? ¦ Which code attaches the method `Zapisz_Click` to a button in XAML?
++ `<Button Click="Zapisz_Click" />` § Metoda musi mieć parametry (object sender, RoutedEventArgs e). ¦ The method needs parameters (object sender, RoutedEventArgs e).
+- `<Button OnClick="Zapisz_Click()" />` § Tak wygląda zapis z HTML. ¦ That looks like HTML.
+- `<Button Name="Zapisz_Click" />` § Name nadaje nazwę kontrolce. ¦ Name names the control.
+- `<Button Command="Zapisz_Click()" />` § Command wiąże obiekt polecenia, a nie wywołanie metody. ¦ Command binds a command object, not a method call.
+? Czym jest parametr `sender` w metodzie obsługi zdarzenia? ¦ What is the `sender` parameter in an event handler?
++ Obiektem, który zgłosił zdarzenie ¦ The object that raised the event § Można go rzutować, na przykład (Button)sender. ¦ You can cast it, for example (Button)sender.
+- Osobą, która uruchomiła program ¦ The person who started the program § Zdarzenie nie zna użytkownika systemu. ¦ An event does not know the system user.
+- Godziną wystąpienia zdarzenia ¦ The time of the event § sender to kontrolka, a nie czas. ¦ sender is a control, not a time.
+- Adresem serwera z danymi ¦ The address of a data server § Nazwa nie dotyczy sieci. ¦ The name has nothing to do with networks.
+? Które zdarzenie obsłużysz, by zareagować na naciśnięcie klawisza Enter w polu tekstowym WPF? ¦ Which event do you handle to react to the Enter key in a WPF text box?
++ `KeyDown` § W metodzie sprawdza się e.Key == Key.Enter. ¦ In the handler you test e.Key == Key.Enter.
+- `MouseDown` § To naciśnięcie przycisku myszy. ¦ That is a mouse button press.
+- `TextChanged` § Enter w jednowierszowym polu nie zmienia tekstu. ¦ Enter does not change text in a single-line box.
+- `Loaded` § Loaded działa po wczytaniu kontrolki. ¦ Loaded fires when the control is loaded.
+@ WPF/dialogi
+? Czym okno **modalne** różni się od niemodalnego? ¦ How does a **modal** window differ from a modeless one?
++ Blokuje inne okna aplikacji do zamknięcia ¦ It blocks other application windows until closed § W WPF otwiera je ShowDialog(). ¦ In WPF ShowDialog() opens it.
+- Zawsze zajmuje cały ekran ¦ It always fills the screen § Rozmiar nie ma związku z modalnością. ¦ Size is unrelated to being modal.
+- Nie ma przycisku zamykania ¦ It has no close button § Zwykle ma przycisk zamykania. ¦ It usually has one.
+- Znika samo po kilku sekundach ¦ It disappears after a few seconds § Tak działają krótkie powiadomienia. ¦ That is how brief notifications behave.
+? Która metoda WPF otwiera drugie okno i **nie** wstrzymuje pierwszego? ¦ Which WPF method opens a second window **without** blocking the first?
++ `okno.Show()` § Oba okna działają wtedy niezależnie. ¦ Both windows then work independently.
+- `okno.ShowDialog()` § Kod czeka na zamknięcie okna. ¦ The code waits until the window closes.
+- `okno.Hide()` § Hide ukrywa okno. ¦ Hide hides the window.
+- `okno.Activate()` § Activate wysuwa na wierzch już otwarte okno. ¦ Activate brings an open window to the front.
+? Które polecenie wyświetli pytanie z przyciskami Tak i Nie? ¦ Which command shows a question with Yes and No buttons?
++ `MessageBox.Show("Usunąć?", "Pytanie", MessageBoxButton.YesNo)` § Wynik porównuje się z MessageBoxResult.Yes. ¦ Compare the result with MessageBoxResult.Yes.
+- `MessageBox.Show("Usunąć?", "Tak", "Nie")` § Przycisków nie podaje się jako tekstów. ¦ Buttons are not given as text.
+- `Console.WriteLine("Usunąć? Tak/Nie")` § To wypisuje tekst w konsoli. ¦ This prints text in the console.
+- `new Dialog("Usunąć?").YesNo()` § Takiej klasy nie ma w WPF. ¦ WPF has no such class.
+? Która kontrolka tworzy pasek menu na górze okna WPF? ¦ Which control creates the menu bar at the top of a WPF window?
++ `Menu` z elementami `MenuItem` ¦ `Menu` with `MenuItem` elements § Elementy MenuItem można zagnieżdżać. ¦ MenuItem elements can be nested.
+- `ContextMenu` z elementami `MenuItem` ¦ `ContextMenu` with `MenuItem` elements § To menu pod prawym przyciskiem myszy. ¦ That is the right-click menu.
+- `StatusBar` z elementami `TextBlock` ¦ `StatusBar` with `TextBlock` elements § Pasek stanu jest zwykle na dole. ¦ A status bar is usually at the bottom.
+- `TabControl` z elementami `TabItem` ¦ `TabControl` with `TabItem` elements § To zakładki. ¦ Those are tabs.
+? Której klasy użyć, żeby użytkownik wskazał plik do otwarcia? ¦ Which class lets the user choose a file to open?
++ `OpenFileDialog` § Po zatwierdzeniu ścieżka jest w FileName. ¦ After confirmation the path is in FileName.
+- `SaveFileDialog` § To wybór miejsca zapisu. ¦ That chooses where to save.
+- `StreamReader` § Czyta plik, ale nie pokazuje okna wyboru. ¦ It reads a file without showing a dialog.
+- `DirectoryInfo` § Opisuje folder na dysku. ¦ It describes a folder on disk.
+@ WPF/binding
+? Co daje zapis `Text="{Binding ElementName=suwak, Path=Value}"`? ¦ What does `Text="{Binding ElementName=suwak, Path=Value}"` do?
++ Tekst sam pokazuje bieżącą wartość suwaka ¦ The text always shows the slider value § Wiązanie aktualizuje się bez kodu C#. ¦ The binding updates without C# code.
+- Suwak dostaje nazwę Value ¦ The slider is renamed Value § Path wskazuje właściwość, a nie nową nazwę. ¦ Path names a property, not a new name.
+- Tekst jest kopiowany tylko raz, przy starcie okna ¦ The text is copied only once, when the window starts § Tak działa tryb OneTime. ¦ That is the OneTime mode.
+- Wartość jest zapisywana do pliku ¦ The value is saved to a file § Wiązanie nie zapisuje niczego na dysku. ¦ A binding saves nothing to disk.
+? Klasa ma powiadamiać okno WPF, że zmieniła się jej właściwość. Jaki interfejs realizuje? ¦ A class must tell a WPF window that its property changed. Which interface does it implement?
++ `INotifyPropertyChanged` § Zgłasza zdarzenie PropertyChanged z nazwą właściwości. ¦ It raises PropertyChanged with the property name.
+- `IDisposable` § Służy do zwalniania zasobów. ¦ It is for releasing resources.
+- `IEnumerable` § Pozwala przechodzić kolekcję w foreach. ¦ It lets foreach go through a collection.
+- `IComparable` § Służy do porównywania obiektów. ¦ It is for comparing objects.
+? Lista w oknie ma sama pokazywać nowe elementy dodane w kodzie. Której kolekcji użyć? ¦ A list on screen should show items added in code by itself. Which collection fits?
++ `ObservableCollection<T>` § Powiadamia widok o dodaniu i usunięciu elementu. ¦ It notifies the view when items are added or removed.
+- `List<T>` § List nie wysyła powiadomień. ¦ List sends no notifications.
+- `Dictionary<K, V>` § Słownik też nie powiadamia widoku. ¦ A dictionary does not notify the view either.
+- `T[]` § Tablica nie zmienia rozmiaru. ¦ An array does not change size.
+@ WPF/style
+? Gdzie umieścić styl WPF, żeby działał w **całej** aplikacji? ¦ Where should a WPF style go to work in the **whole** application?
++ W zasobach pliku `App.xaml` ¦ In the resources of `App.xaml` § Zasoby aplikacji widzą wszystkie okna. ¦ All windows see application resources.
+- W zasobach jednego okna ¦ In the resources of one window § Styl zadziała tylko w tym oknie. ¦ The style works only in that window.
+- W atrybutach jednej kontrolki ¦ In the attributes of one control § Zmieni się tylko ta kontrolka. ¦ Only that control changes.
+- W pliku `styles.css` ¦ In a `styles.css` file § WPF nie używa CSS. ¦ WPF does not use CSS.
+? Styl `<Style TargetType="Button">` nie ma `x:Key`. Do czego zostanie użyty? ¦ The style `<Style TargetType="Button">` has no `x:Key`. What does it apply to?
++ Do wszystkich przycisków w swoim zasięgu ¦ All buttons in its scope § To styl niejawny. ¦ This is an implicit style.
+- Tylko do pierwszego przycisku ¦ Only the first button § Kolejność przycisków nie ma znaczenia. ¦ The order of buttons does not matter.
+- Do niczego, bo styl nie ma podanego klucza ¦ To nothing, because the style has no key given § Klucz jest potrzebny, gdy styl wybiera się ręcznie. ¦ A key is needed when you choose a style by hand.
+- Do wszystkich kontrolek w oknie ¦ All controls in the window § TargetType ogranicza styl do przycisków. ¦ TargetType limits it to buttons.
+@ WPF/konwersja
+? Pole `txtWiek` ma być zamienione na liczbę, a użytkownik może wpisać litery. Który kod jest najbezpieczniejszy? ¦ Text from `txtWiek` must become a number, and the user may type letters. Which code is safest?
++ `if (int.TryParse(txtWiek.Text, out int w)) { … }` § Dla błędnych danych można wtedy pokazać komunikat. ¦ For bad data you can then show a message.
+- `int w = int.Parse(txtWiek.Text);` § Litery wywołają wyjątek i zamkną program. ¦ Letters cause an exception and may crash the program.
+- `int w = (int)txtWiek.Text;` § Kod się nie skompiluje. ¦ This does not compile.
+- `int w = txtWiek.Text.Length;` § To liczba znaków, a nie wiek. ¦ That is the number of characters, not the age.
+@ WPF/ksztalty
+? Która kontrolka WPF pokaże obraz z pliku PNG? ¦ Which WPF control displays a PNG image?
++ `Image` z ustawionym `Source` ¦ `Image` with `Source` set § Stretch decyduje o dopasowaniu do miejsca. ¦ Stretch controls how it fits.
+- `Picture` z ustawionym `Path` ¦ `Picture` with `Path` set § Takiej kontrolki nie ma w WPF. ¦ WPF has no such control.
+- `Rectangle` z ustawionym `Stroke` ¦ `Rectangle` with `Stroke` set § Stroke to kolor obramowania. ¦ Stroke is the outline colour.
+- `Label` z ustawionym `Src` ¦ `Label` with `Src` set § Src pochodzi z HTML. ¦ Src comes from HTML.
+@ CS/pliki
+? Co stanie się z treścią istniejącego pliku po `File.WriteAllText("a.txt", "Nowe");`? ¦ What happens to an existing file’s content after `File.WriteAllText("a.txt", "Nowe");`?
++ Zostanie zastąpiona słowem „Nowe” ¦ It is replaced with “Nowe” § Do dopisywania służy File.AppendAllText. ¦ Use File.AppendAllText to add text.
+- Na końcu dopisze się „Nowe” ¦ “Nowe” is added at the end § Tak działa AppendAllText. ¦ That is AppendAllText.
+- Na początku dopisze się „Nowe” ¦ “Nowe” is added at the start § Żadna z tych metod nie dopisuje na początku. ¦ Neither method adds text at the start.
+- Zgłosi wyjątek, bo plik istnieje ¦ It throws because the file exists § Istniejący plik nie jest błędem. ¦ An existing file is not an error.
+%cs var p = Path.GetTempFileName(); File.WriteAllText(p, "stare"); File.WriteAllText(p, "Nowe"); Console.WriteLine(File.ReadAllText(p)); File.Delete(p); => Nowe
+@ WPF/interfejsy
+? Biblioteka Qt służy przede wszystkim do tworzenia ¦ The Qt library is mainly used to create
++ aplikacji okienkowych na wiele systemów ¦ window applications for many systems § Używa się jej w C++ oraz w Pythonie (PyQt, PySide). ¦ It is used in C++ and Python (PyQt, PySide).
+- stron internetowych po stronie serwera ¦ server-side websites § Do tego służy na przykład Django lub Express. ¦ Django or Express, for example, do that.
+- baz danych w jednym pliku ¦ single-file databases § To SQLite. ¦ That is SQLite.
+- testów jednostkowych w języku C# ¦ unit tests in C# § To MSTest, NUnit lub xUnit. ¦ That is MSTest, NUnit or xUnit.

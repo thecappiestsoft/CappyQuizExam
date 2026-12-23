@@ -1,0 +1,123 @@
+# Wspólne dla INF.03 i INF.04: język obcy zawodowy (angielski), kompetencje społeczne, praca w zespole
+= jez
+@ JavaScript/js2
+? Komunikat brzmi: “Unexpected token ‘}’ on line 12”. Co należy sprawdzić? ¦ A message says: “Unexpected token ‘}’ on line 12”. What should you check?
++ Nawiasy w okolicy wiersza 12 ¦ The brackets around line 12 § „Unexpected token” to nieoczekiwany znak, zwykle nadmiarowy albo źle domknięty nawias. ¦ An unexpected character is usually an extra or badly closed bracket.
+- Połączenie z bazą danych ¦ The database connection § O bazie mówiłoby na przykład „connection refused”. ¦ A database problem would say, for example, “connection refused”.
+- Uprawnienia do pliku ¦ The file permissions § Brak uprawnień to „permission denied”. ¦ Missing rights are “permission denied”.
+- Ilość wolnej pamięci ¦ The amount of free memory § Brak pamięci to „out of memory”. ¦ Lack of memory is “out of memory”.
+? Dokumentacja mówi: “This method is deprecated”. Co to oznacza? ¦ Documentation says: “This method is deprecated”. What does it mean?
++ Metoda działa, ale nie należy jej używać w nowym kodzie ¦ The method works but should not be used in new code § Może zniknąć w przyszłej wersji, więc szukaj zalecanego zamiennika. ¦ It may disappear in a future version, so look for the recommended replacement.
+- Metoda została już usunięta, więc jej wywołanie zgłosi błąd ¦ The method has already been removed, so calling it raises an error § Usunięta to „removed”. ¦ That would be “removed”.
+- Metoda jest nowa i jeszcze testowana ¦ The method is new and still being tested § Testowa to „experimental”. ¦ That would be “experimental”.
+- Metoda wymaga wykupienia licencji ¦ The method requires buying a licence § Licencja to „licence” lub „license”. ¦ That would mention a licence.
+? Instrukcja mówi: “Back up the database before you proceed”. Co należy zrobić najpierw? ¦ The manual says: “Back up the database before you proceed”. What must be done first?
++ Wykonać kopię zapasową bazy ¦ Make a copy of the database § „Back up” to zrobić kopię zapasową, a „proceed” – kontynuować. ¦ “Back up” means make a safety copy, and “proceed” means continue.
+- Przywrócić bazę z kopii ¦ Bring the database back from a copy § Przywrócić to „restore”. ¦ That would be “restore”.
+- Usunąć starą bazę danych ¦ Remove the old database § Usunąć to „delete” lub „drop”. ¦ That would be “delete” or “drop”.
+- Cofnąć ostatnią zmianę w bazie ¦ Undo the last database change § Cofnąć to „undo” lub „roll back”. ¦ That would be “undo” or “roll back”.
+? Które słowo pasuje do zdania: “A variable must be ___ before it is used”? ¦ Which word fits: “A variable must be ___ before it is used”?
++ declared § „Declare a variable” to zadeklarować zmienną. ¦ We say “declare a variable”.
+- compiled § Kompiluje się program, a nie zmienną. ¦ A program is compiled, not a variable.
+- uploaded § „Upload” to wysłać plik na serwer. ¦ “Upload” means send a file to a server.
+- subscribed § „Subscribe” to zapisać się na coś, na przykład na powiadomienia. ¦ “Subscribe” means sign up for something.
+? Co znaczy angielskie “loop”? ¦ Which programming idea is called a “loop”?
++ pętla ¦ repeating instructions § Na przykład „a for loop” to pętla for. ¦ For example, “a for loop” repeats a block.
+- tablica ¦ an ordered set of values § Tablica to „array”. ¦ That is an “array”.
+- warunek ¦ choosing between paths § Warunek to „condition”. ¦ That is a “condition”.
+- łańcuch znaków ¦ a piece of text § Łańcuch to „string”. ¦ That is a “string”.
+? Co znaczy “inheritance” w opisie klas? ¦ What does “inheritance” mean when describing classes?
++ dziedziczenie ¦ a class taking over members of another class § Klasa pochodna przejmuje składniki klasy bazowej. ¦ A derived class takes over the members of its base class.
+- hermetyzacja ¦ hiding data inside a class § To „encapsulation”. ¦ That is “encapsulation”.
+- przeciążanie ¦ many methods with one name and different parameters § To „overloading”. ¦ That is “overloading”.
+- przesłanianie ¦ replacing a base class method in a derived class § To „overriding”. ¦ That is “overriding”.
+? Zdanie “The request timed out” oznacza, że ¦ The sentence “The request timed out” means that
++ odpowiedź nie nadeszła w wyznaczonym czasie ¦ no reply came within the set time § „Time out” to przekroczyć limit czasu. ¦ “Time out” means the time limit was exceeded.
+- żądanie zostało wysłane o złej godzinie ¦ the request was sent at the wrong hour § Nie chodzi o porę dnia. ¦ It is not about the time of day.
+- odpowiedź nadeszła wcześniej niż zwykle ¦ the reply arrived earlier than usual § Jest odwrotnie: odpowiedzi zabrakło. ¦ It is the opposite: the reply was missing.
+- żądanie zapisano do wykonania później ¦ the request was saved for later § To byłoby „scheduled” lub „queued”. ¦ That would be “scheduled” or “queued”.
+? “Read-only file” to plik, który ¦ A “read-only file” is a file that
++ można odczytać, ale nie zmienić ¦ can be read but not changed § „Read-only” znaczy tylko do odczytu. ¦ “Read-only” forbids writing.
+- można odczytać tylko jeden raz ¦ can be read only once § „Only” odnosi się do czynności, a nie do liczby odczytów. ¦ “Only” refers to the action, not the number of reads.
+- został już przez kogoś odczytany ¦ somebody has already read § To byłoby „already read”. ¦ That would be “already read”.
+- może czytać wyłącznie administrator ¦ only the administrator can read § To byłoby „readable by the administrator only”. ¦ That would be “readable by the administrator only”.
+? Jak po angielsku nazywa się osoba, która zgłasza wymagania i ustala kolejność zadań w Scrumie? ¦ In Scrum, who gathers requirements and sets the order of tasks?
++ Product Owner § Odpowiada za wartość produktu i kolejność w Backlogu Produktu. ¦ They are accountable for product value and Product Backlog order.
+- Scrum Master § Scrum Master dba o proces i usuwa przeszkody. ¦ The Scrum Master looks after the process and removes obstacles.
+- Team Leader § Scrum nie ma takiej roli. ¦ Scrum has no such role.
+- Stakeholder § Interesariusz ma potrzeby, ale to nie on układa Backlog. ¦ A stakeholder has needs but does not order the Backlog.
+? Co znaczy przycisk “Submit” pod formularzem? ¦ What does the “Submit” button below a form do?
++ Wysyła dane ¦ It sends the data § „Submit” to przesłać lub zatwierdzić. ¦ “Submit” means hand in or send.
+- Czyści pola ¦ It clears the fields § To „Reset” lub „Clear”. ¦ That is “Reset” or “Clear”.
+- Zamyka okno ¦ It closes the window § To „Close”. ¦ That is “Close”.
+- Cofa zmiany ¦ It reverses the changes § To „Undo” lub „Cancel”. ¦ That is “Undo” or “Cancel”.
+@ HTML/dw1
+? Które zdanie najlepiej opisuje “responsive layout”? ¦ Which sentence best describes a “responsive layout”?
++ Układ dopasowuje się do szerokości ekranu ¦ The layout adapts to the screen width § „Responsive” znaczy tu reagujący na rozmiar okna. ¦ Here “responsive” means reacting to window size.
+- Układ szybko odpowiada na kliknięcia i dotyk ¦ The layout quickly responds to clicks and touches § To dosłowne tłumaczenie; chodzi o rozmiar ekranu. ¦ That is a literal reading; the term is about screen size.
+- Układ ma formularz do odpowiedzi ¦ The layout has a reply form § „Response” i „responsive” to nie to samo. ¦ “Response” and “responsive” are not the same.
+- Układ jest odpowiedzialny prawnie ¦ The layout is legally responsible § Odpowiedzialny to „responsible”. ¦ That confuses it with “responsible”.
+@ Testy-Jednostkowe/cs-nazwy
+? Tester pisze: “I cannot reproduce this bug”. Co chce przekazać? ¦ A tester writes: “I cannot reproduce this bug”. What do they mean?
++ Błąd nie występuje mimo powtórzenia kroków ¦ The bug does not appear after repeating the steps § „Reproduce” to odtworzyć; potrzebny jest dokładniejszy opis. ¦ “Reproduce” means make it happen again; a more exact description is needed.
+- Błąd został już naprawiony w kodzie ¦ The bug has already been fixed in the code § To byłoby „fixed” lub „resolved”. ¦ That would be “fixed” or “resolved”.
+- Błąd pojawia się za każdym razem ¦ The bug appears every single time § To dokładne przeciwieństwo. ¦ That is the exact opposite.
+- Błąd jest zbyt drobny, żeby się nim zająć ¦ The bug is too small to deal with § To byłoby „minor” albo „won’t fix”. ¦ That would be “minor” or “won’t fix”.
+? Co oznacza skrót FAQ na stronie z pomocą? ¦ What does FAQ stand for on a help page?
++ Frequently Asked Questions § Czyli najczęściej zadawane pytania. ¦ These are the questions people ask most often.
+- Fast Answer Query § Brzmi rozsądnie, ale taki skrót nie istnieje. ¦ It sounds sensible but no such abbreviation exists.
+- File Access Queue § To przypadkowe słowa z informatyki. ¦ These are random computing words.
+- Free Advice Quarter § Pomoc bywa darmowa, ale skrót znaczy co innego. ¦ Help may be free, but the abbreviation means something else.
+@ https://scrumguides.org/|Scrum Guide: zasady pracy w Scrumie|The Scrum Guide: rules of Scrum
+? Co dzieje się podczas Codziennego Scruma (Daily Scrum)? ¦ What happens during the Daily Scrum?
++ Zespół planuje najbliższy dzień pracy ¦ The team plans the next day of work § To najwyżej 15 minut na sprawdzenie postępu do Celu Sprintu. ¦ It takes at most 15 minutes to check progress toward the Sprint Goal.
+- Klient odbiera gotowy produkt ¦ The client accepts the finished product § Efekty pokazuje się na Przeglądzie Sprintu. ¦ Results are shown at the Sprint Review.
+- Zespół ocenia swój sposób pracy ¦ The team evaluates how it works § To cel Retrospektywy. ¦ That is the purpose of the Retrospective.
+- Kierownik rozdziela zadania i oceny ¦ A manager hands out tasks and grades § Zespół w Scrumie sam organizuje pracę. ¦ A Scrum team organises its own work.
+? Co powinno powstać na retrospektywie sprintu? ¦ What should come out of a Sprint Retrospective?
++ Pomysły na poprawę współpracy ¦ Ideas for working together better § Zespół omawia ludzi, proces i narzędzia. ¦ The team discusses people, process and tools.
+- Nowa wersja programu dla klienta ¦ A new version of the program for the client § Program powstaje w trakcie całego sprintu. ¦ The program is built throughout the sprint.
+- Lista osób winnych opóźnienia ¦ A list of people to blame for delays § Szukanie winnych niszczy zaufanie w zespole. ¦ Looking for culprits destroys trust.
+- Wycena całego projektu w złotych ¦ A price for the whole project § Wycena należy do planowania i umowy. ¦ Pricing belongs to planning and the contract.
+@ https://www.pip.gov.pl/|Państwowa Inspekcja Pracy: prawa i obowiązki w pracy|National Labour Inspectorate (Poland): rights and duties at work
+? Klient w rozmowie podnosi głos i krytykuje aplikację. Jak zareagować asertywnie? ¦ A client raises their voice and criticises the app. What is an assertive reaction?
++ Spokojnie zapytać o fakty i zaproponować rozwiązanie ¦ Calmly ask for facts and propose a solution § Asertywność łączy szacunek do rozmówcy i do siebie. ¦ Assertiveness combines respect for the other person and for yourself.
+- Przyznać rację we wszystkim i zakończyć rozmowę ¦ Agree with everything and end the call § To uległość, a problem zostaje nierozwiązany. ¦ That is submission, and the problem stays unsolved.
+- Podnieść głos, żeby klient zaczął słuchać ¦ Raise your voice so that the client listens § To agresja, która zaostrza konflikt. ¦ That is aggression and makes the conflict worse.
+- Milczeć i poskarżyć się na klienta w zespole ¦ Stay silent and complain about the client to the team § To bierność: klient nie dostaje żadnej odpowiedzi. ¦ That is passive: the client gets no answer.
+? Która informacja zwrotna o kodzie jest konstruktywna? ¦ Which piece of code feedback is constructive?
++ „Ta funkcja robi trzy rzeczy, podziel ją” ¦ “This function does three things, split it up” § Dotyczy kodu, jest konkretna i mówi, co poprawić. ¦ It is about the code, specific, and says what to improve.
+- „Znowu nie umiesz napisać funkcji” ¦ “You cannot write a function, again” § Ocenia osobę, a nie kod. ¦ It judges the person, not the code.
+- „Coś mi się tutaj nie podoba” ¦ “There is something here I don’t like” § Brakuje konkretu, więc nie wiadomo, co zmienić. ¦ It is vague, so nobody knows what to change.
+- „Wszystko świetnie, nie czytałem” ¦ “All great, I haven’t read it” § Pochwała bez czytania nic nie wnosi. ¦ Praise without reading helps nobody.
+? Zespół ma dwa pilne zadania, ale starczy czasu na jedno. Od czego zacząć? ¦ A team has two urgent tasks but time for only one. Where should it start?
++ Od ustalenia priorytetu z zamawiającym ¦ By agreeing the priority with the client § Osoba zamawiająca wie, co ma większą wartość. ¦ The client knows which one is worth more.
+- Od zadania, które jest łatwiejsze ¦ With the task that is easier § Łatwość nie mówi nic o wartości dla klienta. ¦ Being easy says nothing about value.
+- Od obu zadań jednocześnie ¦ With both tasks at the same time § Przy takim czasie prawdopodobnie żadne nie będzie gotowe. ¦ With so little time, probably neither will be finished.
+- Od przesunięcia terminu bez uzgodnienia ¦ By moving the deadline without asking § Zmianę terminu trzeba uzgodnić. ¦ A change of deadline must be agreed.
+? Co należy do tajemnicy zawodowej programisty tworzącego sklep internetowy? ¦ What must a developer building an online shop keep confidential?
++ Dane klientów i hasła do serwera klienta ¦ Customer data and the client’s server passwords § Ich ujawnienie szkodzi zamawiającemu i łamie prawo. ¦ Disclosing them harms the client and breaks the law.
+- Nazwa języka, w którym powstaje sklep ¦ The name of the language the shop is written in § Zwykle nie jest tajna i często widać ją z zewnątrz. ¦ It is usually not secret and often visible from outside.
+- Publiczny cennik i regulamin tego sklepu ¦ The public price list and terms of the shop § To informacje przeznaczone dla wszystkich. ¦ This information is meant for everyone.
+- Nazwa użytej biblioteki open source ¦ The name of an open-source library used § Wiele licencji wręcz wymaga podania autora. ¦ Many licences even require naming the author.
+? Do czego służy diagram Gantta w pracy zespołu? ¦ What is a Gantt chart used for in teamwork?
++ Pokazuje zadania na osi czasu ¦ It shows tasks on a timeline § Widać początek, koniec i zależności między zadaniami. ¦ You can see starts, ends and dependencies between tasks.
+- Pokazuje klasy i ich związki ¦ It shows classes and their relations § To diagram klas UML. ¦ That is a UML class diagram.
+- Pokazuje podległość pracowników ¦ It shows who reports to whom § To schemat organizacyjny. ¦ That is an organisation chart.
+- Pokazuje tabele i klucze w bazie ¦ It shows tables and keys in a database § To diagram ER. ¦ That is an ER diagram.
+? Które zachowanie jest zgodne z netykietą w firmowej korespondencji? ¦ Which behaviour follows netiquette in business email?
++ Krótki temat, który mówi, czego dotyczy wiadomość ¦ A short subject line saying what the message is about § Odbiorca od razu wie, czym się zająć. ¦ The reader knows at once what to deal with.
+- Cała wiadomość pisana wielkimi literami ¦ Writing the whole message in capital letters § Wielkie litery odbierane są jak krzyk. ¦ Capitals are read as shouting.
+- Dodawanie wszystkich osób z firmy do każdej odpowiedzi ¦ Adding everyone in the company to every single reply § Zasypuje ludzi zbędną pocztą. ¦ It floods people with needless email.
+- Wysyłanie dużych plików bez uprzedzenia ¦ Sending huge files without warning § Lepiej wysłać link do pliku. ¦ It is better to send a link to the file.
+@ Algorytmy/alg-problem
+? Angielskie polecenie “Round the result to two decimal places” każe ¦ The instruction “Round the result to two decimal places” tells you to
++ zaokrąglić wynik do dwóch miejsc po przecinku ¦ keep two digits after the decimal point § Na przykład 3.14159 staje się 3.14. ¦ For example 3.14159 becomes 3.14.
+- podzielić wynik na dwa równe składniki ¦ divide the result into two equal parts § „Round” to nie „divide”. ¦ “Round” does not mean “divide”.
+- podać wynik w systemie dwójkowym ¦ give the result in the binary system § Dwójkowy to „binary”. ¦ That would say “binary”.
+- wypisać wynik dwa razy ¦ print the result twice § Dwa razy to „twice”. ¦ That would say “twice”.
+? Zdanie “The function returns true if the array is empty” opisuje funkcję, która ¦ The comment “returns true if the array is empty” describes a function that
++ sprawdza, czy tablica nie ma elementów ¦ checks whether the array has no elements § „Empty” znaczy pusta. ¦ “Empty” means there is nothing inside.
+- usuwa z tablicy wszystkie elementy ¦ removes all elements from the array § Funkcja tylko sprawdza, niczego nie opróżnia. ¦ It only checks and empties nothing.
+- tworzy nową tablicę bez elementów ¦ creates a new array without elements § „Returns true” to wartość logiczna, a nie tablica. ¦ “Returns true” is a Boolean, not an array.
+- sprawdza, czy tablica ma jakieś elementy ¦ checks whether the array has any elements § To warunek odwrotny. ¦ That is the opposite condition.

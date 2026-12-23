@@ -1,0 +1,232 @@
+# INF.04: zaawansowane aplikacje webowe (React, Node.js, Django, Angular, ASP.NET Core)
+= web
+@ React/first
+? Czym jest komponent w React? ¦ What is a component in React?
++ Funkcją, która zwraca fragment interfejsu ¦ A function that returns a piece of the interface § Nazwa komponentu zaczyna się wielką literą. ¦ A component name starts with a capital letter.
+- Plikiem ze stylami całej strony ¦ A file with styles for the whole page § Style można dołączyć, ale to nie komponent. ¦ Styles can be attached, but they are not a component.
+- Tabelą w bazie danych serwera ¦ A table in the server database § React działa po stronie interfejsu. ¦ React works on the interface side.
+- Poleceniem, które instaluje wybrane pakiety ¦ A command that installs the chosen npm packages § Pakiety instaluje npm. ¦ npm installs packages.
+@ React/jsxsyntax
+? Który zapis JSX jest poprawny? ¦ Which JSX code is correct?
++ `<p className="opis">{tekst}</p>` § W JSX pisze się className, a wartości w klamrach. ¦ JSX uses className and puts values in braces.
+- `<p class="opis">{{tekst}}</p>` § class to zapis z HTML, a podwójne klamry tworzą obiekt. ¦ class is HTML, and double braces create an object.
+- `<p className="opis">$tekst</p>` § To wypisze znak dolara i słowo tekst. ¦ This prints a dollar sign and the word.
+- `<p className=opis>{tekst}</p>` § Wartość tekstowa wymaga cudzysłowu. ¦ A text value needs quotes.
+? Dlaczego komponent React nie może zwrócić dwóch elementów `<h1>` i `<p>` bez opakowania? ¦ Why can’t a React component return `<h1>` and `<p>` without a wrapper?
++ JSX musi mieć jeden element główny ¦ JSX must have a single root element § Wystarczy fragment: <>…</>. ¦ A fragment is enough: <>…</>.
+- Nagłówek nie może stać przed akapitem ¦ A heading cannot come before a paragraph § Kolejność elementów jest dowolna. ¦ The order of elements is free.
+- React obsługuje tylko elementy div ¦ React supports only div elements § React obsługuje wszystkie znaczniki HTML. ¦ React supports all HTML tags.
+- Element p wymaga osobnego pliku ¦ The p element needs its own file § W jednym pliku może być wiele elementów. ¦ One file can hold many elements.
+@ React/lists
+? Do czego w liście React służy właściwość `key`? ¦ What is the `key` property for in a React list?
++ Pozwala rozpoznać elementy po zmianie listy ¦ It identifies items when the list changes § Najlepsze jest stałe id z danych. ¦ A stable id from the data is best.
+- Ustala kolejność elementów listy na ekranie ¦ It sets the order of the list items on screen § Kolejność wynika z tablicy. ¦ The order comes from the array.
+- Zabezpiecza element hasłem ¦ It protects the item with a password § To nie jest klucz szyfrujący. ¦ It is not an encryption key.
+- Nadaje elementowi skrót klawiszowy ¦ It gives the item a keyboard shortcut § Do tego służy accessKey. ¦ accessKey does that.
+? Która metoda tablicy najczęściej zamienia dane na listę elementów JSX? ¦ Which array method most often turns data into a list of JSX elements?
++ `map` § Zwraca nową tablicę z wynikiem funkcji dla każdego elementu. ¦ It returns a new array with the function result for each item.
+- `forEach` § forEach niczego nie zwraca. ¦ forEach returns nothing.
+- `push` § push dodaje element i zmienia tablicę. ¦ push adds an item and changes the array.
+- `find` § find zwraca tylko jeden element. ¦ find returns only one item.
+%js JSON.stringify([1,2].$(x=>x*2)) => [2,4]
+@ React/props
+? Co jest prawdą o `props` w React? ¦ What is true about `props` in React?
++ Komponent tylko je odczytuje ¦ A component only reads them § Dane płyną z góry, od rodzica do dziecka. ¦ Data flows down from parent to child.
+- Komponent może je dowolnie zmieniać ¦ A component may change them freely § Do zmian służy stan. ¦ State is for changes.
+- Są wspólne dla całej aplikacji ¦ They are shared by the whole app § Wspólne dane daje na przykład Context. ¦ Context, for example, shares data.
+- Zapisują się w ciasteczkach ¦ They are saved in cookies § props istnieją tylko w pamięci. ¦ props exist only in memory.
+@ React/usestate
+? Jaki zapis poprawnie tworzy stan `licznik` z wartością 0? ¦ Which code correctly creates the state `licznik` with value 0?
++ `const [licznik, setLicznik] = useState(0);` § Dostajesz wartość i funkcję do jej zmiany. ¦ You get the value and a function to change it.
+- `const licznik = useState(0);` § To tablica z dwoma elementami, a nie liczba. ¦ That is a two-item array, not a number.
+- `const {licznik, setLicznik} = useState(0);` § useState zwraca tablicę, a nie obiekt z takimi polami. ¦ useState returns an array, not an object with these fields.
+- `useState(licznik = 0);` § Nie zapisuje funkcji zmieniającej stan. ¦ It does not keep the function that changes the state.
+? Kliknięcie zmienia zwykłą zmienną `let n` w komponencie, ale ekran pokazuje starą wartość. Dlaczego? ¦ A click changes an ordinary `let n` in a component, but the screen shows the old value. Why?
++ React nie wie o zmianie i nie rysuje od nowa ¦ React does not know about the change and does not redraw § Nowe rysowanie wywołuje funkcja ustawiająca stan. ¦ The state setter triggers a redraw.
+- Zmiennej let nie wolno zmieniać ¦ A let variable cannot be changed § Zabrania tego const. ¦ const forbids that.
+- Przeglądarka pokazuje kopię z pamięci podręcznej ¦ The browser shows a cached copy § Strona działa bez ponownego pobierania. ¦ The page works without downloading again.
+- Zdarzenie onClick działa tylko raz ¦ onClick works only once § onClick działa przy każdym kliknięciu. ¦ onClick works on each click.
+? Stan zawiera tablicę `lista`. Jak poprawnie dodać do niej element `x`? ¦ State holds an array `lista`. How do you add the item `x` correctly?
++ `setLista([...lista, x])` § Powstaje nowa tablica, więc React widzi zmianę. ¦ A new array is created, so React sees the change.
+- `lista.push(x)` § Zmienia starą tablicę i nie odświeża ekranu. ¦ It changes the old array and does not refresh.
+- `setLista(lista.push(x))` § push zwraca długość, więc stan stanie się liczbą. ¦ push returns the length, so the state becomes a number.
+- `setLista([lista, x])` § Stara tablica stanie się jednym elementem nowej. ¦ The old array becomes a single item of the new one.
+%js (()=>{let s=[1,2];const lista=s,x=3,setLista=v=>{s=v};$;return JSON.stringify(s)+(s!==lista)})() => [1,2,3]true
+@ React/useeffect
+? Kiedy wykona się efekt z pustą tablicą zależności: `useEffect(fn, [])`? ¦ When does an effect with an empty dependency array run: `useEffect(fn, [])`?
++ Po pierwszym pokazaniu komponentu ¦ After the component first appears § W trybie Strict Mode podczas pracy React uruchomi go dodatkowo drugi raz. ¦ In development Strict Mode, React runs it one extra time.
+- Po każdej zmianie stanu ¦ After every state change § Tak działa useEffect bez tablicy. ¦ That is useEffect without an array.
+- Przed utworzeniem komponentu ¦ Before the component is created § Efekty działają po narysowaniu. ¦ Effects run after rendering.
+- Nigdy, bo tablica zależności jest pusta ¦ Never, as the dependency array is empty § Pusta tablica znaczy: bez powtórzeń. ¦ An empty array means: no repeats.
+@ React/forms
+? Co oznacza pole **kontrolowane** w formularzu React? ¦ What is a **controlled** input in a React form?
++ Jego wartość pochodzi ze stanu ¦ Its value comes from state § Potrzebne są value i onChange. ¦ It needs value and onChange.
+- Jego wartość sprawdza serwer ¦ Its value is checked by the server § To sprawdzanie po stronie serwera. ¦ That is server-side validation.
+- Nie da się w nim nic wpisać ¦ Nothing can be typed into it § Tak będzie, gdy zabraknie onChange. ¦ That happens if onChange is missing.
+- Ma ograniczoną liczbę znaków ¦ It has a character limit § To atrybut maxLength. ¦ That is the maxLength attribute.
+@ React/await
+? Co zwraca funkcja oznaczona słowem `async`? ¦ What does a function marked `async` return?
++ Obietnicę (Promise) ¦ A Promise § Wynik odczytuje się przez await albo then. ¦ Read the result with await or then.
+- Zawsze wartość undefined ¦ Always undefined § Zwrócona wartość trafia do obietnicy. ¦ The returned value goes into the promise.
+- Nowy wątek procesora ¦ A new processor thread § JavaScript nadal działa w jednym wątku. ¦ JavaScript still runs in one thread.
+- Tekst w formacie JSON ¦ Text in JSON format § Na JSON zamienia JSON.stringify. ¦ JSON.stringify makes JSON.
+%js (async()=>1)() instanceof (async()=>{})().constructor => true
+? W jakiej kolejności pojawią się litery? ¦ In what order do the letters appear?
+~js
+console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");
+~
++ A D C B § Najpierw zwykły kod, potem obietnice, na końcu setTimeout. ¦ Ordinary code first, then promises, and setTimeout last.
+- A B C D § setTimeout czeka na zakończenie bieżącego kodu. ¦ setTimeout waits for the current code to finish.
+- A D B C § Obietnice mają pierwszeństwo przed setTimeout. ¦ Promises go before setTimeout.
+- A C D B § Kod po then wykona się przed jego funkcją. ¦ The code after then runs before its function.
+@ React/npm
+? Co robi polecenie `npm install` w folderze z plikiem `package.json`? ¦ What does `npm install` do in a folder with `package.json`?
++ Pobiera pakiety wymienione w tym pliku ¦ It downloads the packages listed in the file § Trafiają do folderu node_modules. ¦ They go into node_modules.
+- Uruchamia serwer aplikacji ¦ It starts the app server § Zwykle robi to npm start lub npm run dev. ¦ npm start or npm run dev usually does that.
+- Tworzy nowy plik package.json ¦ It creates a new package.json § To npm init. ¦ That is npm init.
+- Publikuje cały projekt w publicznym rejestrze ¦ It publishes the whole project in a public registry § Pakiet publikuje npm publish. ¦ npm publish publishes a package.
+@ React/nodeenv
+? Czym jest Node.js? ¦ What is Node.js?
++ Środowiskiem uruchamiającym JavaScript poza przeglądarką ¦ A runtime for JavaScript outside the browser § Pozwala pisać serwery w JavaScripcie. ¦ It lets you write servers in JavaScript.
+- Nowym językiem programowania podobnym do Javy ¦ A new programming language similar to Java § Językiem nadal jest JavaScript. ¦ The language is still JavaScript.
+- Przeglądarką internetową dla programistów ¦ A web browser for developers § Node.js nie wyświetla stron. ¦ Node.js does not display pages.
+- Bazą danych przechowującą dokumenty ¦ A database storing documents § To opis MongoDB. ¦ That describes MongoDB.
+@ React/expressintro
+? Co robi ten kod w serwerze Express? ¦ What does this code do in an Express server?
+~js
+app.get("/api/ksiazki/:id", (req, res) => {
+  res.json({ id: req.params.id });
+});
+~
++ Odpowiada na GET i odczytuje id z adresu ¦ It answers GET and reads id from the address § Dla /api/ksiazki/7 zwróci {"id":"7"}. ¦ For /api/ksiazki/7 it returns {"id":"7"}.
+- Odpowiada na GET i odczytuje id z formularza ¦ It answers GET and reads id from a form § Dane formularza są w req.body. ¦ Form data is in req.body.
+- Dodaje do bazy nową książkę ¦ It adds a new book to the database § Dodawanie robi się zwykle w app.post. ¦ Adding is usually done in app.post.
+- Usuwa książkę o podanym id ¦ It deletes the book with that id § Do usuwania służy app.delete. ¦ app.delete is for deleting.
+@ React/rest
+? Która metoda HTTP w REST API służy do **utworzenia** nowego zasobu? ¦ Which HTTP method **creates** a new resource in a REST API?
++ POST § Serwer zwykle odpowiada kodem 201. ¦ The server usually answers with code 201.
+- GET § GET odczytuje zasób. ¦ GET reads a resource.
+- DELETE § DELETE usuwa zasób. ¦ DELETE removes a resource.
+- PATCH § PATCH zmienia część istniejącego zasobu. ¦ PATCH changes part of an existing resource.
+? Który kod odpowiedzi HTTP pasuje do „zasób utworzono”? ¦ Which HTTP status code means “resource created”?
++ 201 § Kody 2xx oznaczają powodzenie. ¦ 2xx codes mean success.
+- 200 § 200 to ogólne OK. ¦ 200 is a general OK.
+- 301 § 301 to stałe przeniesienie. ¦ 301 is a permanent move.
+- 401 § 401 to brak uwierzytelnienia. ¦ 401 means not authenticated.
+? Czym różnią się kody HTTP 401 i 403? ¦ How do HTTP codes 401 and 403 differ?
++ 401: nie wiadomo, kim jesteś; 403: wiadomo, ale nie masz prawa ¦ 401: we don’t know who you are; 403: we do, but you have no right § Po 401 pomaga zalogowanie, po 403 już nie. ¦ Logging in helps after 401 but not after 403.
+- 401: strona nie istnieje; 403: strona została przeniesiona ¦ 401: the page is missing; 403: the page has moved § To kody 404 i 301. ¦ Those are 404 and 301.
+- 401: błąd serwera; 403: serwer jest chwilowo przeciążony ¦ 401: server error; 403: the server is overloaded § To kody 500 i 503. ¦ Those are 500 and 503.
+- 401: brak danych w formularzu; 403: dane za długie ¦ 401: missing form data; 403: data too long § To raczej kody 400 i 413. ¦ Those are more like 400 and 413.
+@ React/mongoose
+? Jak nazywa się w MongoDB odpowiednik tabeli z bazy relacyjnej? ¦ What is the MongoDB counterpart of a relational table?
++ Kolekcja ¦ A collection § Kolekcja zawiera dokumenty podobne do JSON. ¦ A collection holds JSON-like documents.
+- Dokument ¦ A document § Dokument odpowiada wierszowi. ¦ A document matches a row.
+- Pole ¦ A field § Pole odpowiada kolumnie. ¦ A field matches a column.
+- Klaster ¦ A cluster § Klaster to grupa serwerów. ¦ A cluster is a group of servers.
+@ React/auth
+? Gdzie najlepiej sprawdzać, czy użytkownik ma prawo usunąć ogłoszenie? ¦ Where must you check that a user may delete an advert?
++ Na serwerze, przy każdym żądaniu ¦ On the server, at every request § Kod w przeglądarce każdy może zmienić lub pominąć. ¦ Anyone can change or bypass browser code.
+- W przeglądarce, przez ukrycie przycisku ¦ In the browser, by hiding the button § Żądanie można wysłać bez przycisku. ¦ The request can be sent without the button.
+- W przeglądarce, przy logowaniu ¦ In the browser, at login § Uprawnienia mogą się zmienić po zalogowaniu. ¦ Rights may change after login.
+- W regulaminie serwisu ¦ In the terms of service § Regulamin niczego nie zablokuje. ¦ Terms do not block anything.
+@ React/typescript
+? Co daje TypeScript w porównaniu z JavaScriptem? ¦ What does TypeScript add to JavaScript?
++ Sprawdzanie typów przed uruchomieniem ¦ Type checking before running § Przeglądarka dostaje potem zwykły JavaScript. ¦ The browser then gets ordinary JavaScript.
+- Dostęp do plików na dysku użytkownika ¦ Access to files on the user’s disk § Zasady przeglądarki się nie zmieniają. ¦ Browser rules do not change.
+- Wbudowaną bazę danych SQL ¦ A built-in SQL database § TypeScript to język, a nie baza. ¦ TypeScript is a language, not a database.
+- Działanie bez przeglądarki i Node.js ¦ Running without a browser or Node.js § Nadal potrzebne jest środowisko uruchomieniowe. ¦ A runtime is still needed.
+@ https://angular.dev/|Angular: dokumentacja (po angielsku)|Angular documentation
+? Co oznacza `[(ngModel)]="imie"` w szablonie Angulara? ¦ What does `[(ngModel)]="imie"` mean in an Angular template?
++ Wiązanie w dwie strony ¦ Two-way binding § Pole zmienia zmienną, a zmienna pole. ¦ The field changes the variable and the variable changes the field.
+- Wiązanie tylko do odczytu ¦ Read-only binding § To zapis {{ imie }} lub [value]. ¦ That is {{ imie }} or [value].
+- Wywołanie funkcji imie ¦ A call to the function imie § Zdarzenia podpina się w nawiasach okrągłych. ¦ Events are attached in round brackets.
+- Import modułu o nazwie imie ¦ An import of a module called imie § Import zapisuje się w kodzie TypeScript. ¦ Imports are written in TypeScript code.
+@ https://learn.microsoft.com/pl-pl/aspnet/core/|Microsoft Learn: ASP.NET Core|Microsoft Learn: ASP.NET Core
+? W którym języku pisze się zwykle aplikacje ASP.NET Core? ¦ Which language is usually used for ASP.NET Core applications?
++ C# § Widoki Razor łączą HTML z kodem C#. ¦ Razor views combine HTML with C#.
+- Java § W Javie działa na przykład Spring. ¦ Java has Spring, for example.
+- Ruby § W Ruby działa Ruby on Rails. ¦ Ruby has Ruby on Rails.
+- Python § W Pythonie działają Django i Flask. ¦ Python has Django and Flask.
+@ Django/aplikacje
+? Które polecenie tworzy nową **aplikację** wewnątrz projektu Django? ¦ Which command creates a new **app** inside a Django project?
++ `python manage.py startapp sklep` § Aplikację trzeba jeszcze dopisać do INSTALLED_APPS. ¦ The app must also be added to INSTALLED_APPS.
+- `django-admin startproject sklep` § To tworzy cały projekt. ¦ That creates a whole project.
+- `python manage.py runserver sklep` § runserver uruchamia serwer testowy. ¦ runserver starts the test server.
+- `pip install sklep` § pip instaluje gotowy pakiet. ¦ pip installs an existing package.
+@ Django/widok
+? Jaką rolę w Django pełni widok (view)? ¦ What role does a view play in Django?
++ Przyjmuje żądanie i zwraca odpowiedź ¦ It takes a request and returns a response § Wygląd strony opisuje osobny szablon. ¦ A separate template describes the look.
+- Opisuje kolumny tabeli w bazie danych ¦ It describes the columns of a database table § To model. ¦ That is a model.
+- Łączy adres URL z funkcją ¦ It maps a URL to a function § To plik urls.py. ¦ That is urls.py.
+- Zawiera kod HTML strony ¦ It contains the page’s HTML § To szablon (template). ¦ That is a template.
+@ Django/path
+? Adres `/ksiazka/7/` ma trafić do widoku z parametrem liczbowym `id`. Który zapis jest poprawny? ¦ The address `/ksiazka/7/` must reach a view with a numeric parameter `id`. Which code is correct?
++ `path("ksiazka/<int:id>/", views.ksiazka)` § int przyjmuje tylko cyfry i zamienia je na liczbę. ¦ int accepts only digits and turns them into a number.
+- `path("ksiazka/{id}/", views.ksiazka)` § Klamry używane są w innych frameworkach. ¦ Braces are used in other frameworks.
+- `path("ksiazka/:id/", views.ksiazka)` § To zapis z Expressa. ¦ That is Express syntax.
+- `path("ksiazka/?id=int", views.ksiazka)` § Parametry po ? nie są częścią ścieżki. ¦ Parameters after ? are not part of the path.
+@ Django/migracje
+? Po zmianie pól modelu Django trzeba uruchomić ¦ After changing the fields of a Django model you must run
++ `makemigrations`, potem `migrate` ¦ `makemigrations`, then `migrate` § Pierwsze tworzy plik zmian, drugie wprowadza je do bazy. ¦ The first writes a change file, the second applies it.
+- `migrate`, potem `makemigrations` ¦ `migrate`, then `makemigrations` § Nie ma jeszcze pliku, który można wprowadzić. ¦ There is no file to apply yet.
+- `collectstatic`, potem `runserver` ¦ `collectstatic`, then `runserver` § collectstatic zbiera pliki CSS i JS. ¦ collectstatic gathers CSS and JS files.
+- `startapp`, potem `createsuperuser` ¦ `startapp`, then `createsuperuser` § To tworzy aplikację i konto administratora. ¦ That makes an app and an admin account.
+@ Django/filtr
+? Który zapis Django ORM zwróci książki **tańsze niż** 50 zł? ¦ Which Django ORM code returns books **cheaper than** 50?
++ `Ksiazka.objects.filter(cena__lt=50)` § lt pochodzi od less than. ¦ lt stands for less than.
+- `Ksiazka.objects.filter(cena < 50)` § Porównania zapisuje się przez dwa podkreślenia. ¦ Comparisons use a double underscore.
+- `Ksiazka.objects.filter(cena__gt=50)` § gt (greater than) zwróci droższe. ¦ gt (greater than) returns dearer ones.
+- `Ksiazka.objects.get(cena=50)` § get zwraca jeden obiekt o dokładnej wartości. ¦ get returns one object with the exact value.
+@ Django/html
+? Do czego służy `{% csrf_token %}` w formularzu Django? ¦ What is `{% csrf_token %}` for in a Django form?
++ Chroni przed wysłaniem formularza z obcej strony ¦ It protects against forms sent from another site § Serwer sprawdza tajną wartość przy każdym POST. ¦ The server checks a secret value on each POST.
+- Szyfruje dane wpisane do formularza ¦ It encrypts the data typed in § Szyfruje połączenie HTTPS. ¦ HTTPS encrypts the connection.
+- Sprawdza, czy użytkownik nie jest robotem ¦ It checks that the user is not a robot § To robi CAPTCHA. ¦ CAPTCHA does that.
+- Zapamiętuje wpisane wartości pól po błędnym wysłaniu ¦ It remembers the typed values after a failed submission § To robi obiekt formularza. ¦ The form object does that.
+@ Django/dziedziczenie
+? Do czego w szablonach Django służy `{% extends "baza.html" %}`? ¦ What is `{% extends "baza.html" %}` for in Django templates?
++ Do użycia wspólnego układu strony ¦ To reuse a common page layout § Strona wypełnia tylko bloki z szablonu bazowego. ¦ A page fills in only the blocks of the base template.
+- Do połączenia strony z bazą danych ¦ To connect the page to a database § „Baza” to tu szablon bazowy. ¦ Here the name means a base template.
+- Do dołączenia pliku CSS ¦ To attach a CSS file § CSS dołącza się przez link i static. ¦ CSS is attached with link and static.
+- Do dziedziczenia pól modelu ¦ To inherit model fields § Modele dziedziczą w kodzie Pythona. ¦ Models inherit in Python code.
+@ Django/stan
+? Dlaczego aplikacja webowa potrzebuje sesji, żeby pamiętać koszyk? ¦ Why does a web application need sessions to remember a cart?
++ HTTP nie łączy ze sobą kolejnych żądań ¦ HTTP does not link successive requests § Protokół jest bezstanowy, więc serwer rozpoznaje gościa po numerze sesji. ¦ The protocol is stateless, so the server knows visitors by session id.
+- HTTP pozwala tylko na jedno żądanie ¦ HTTP allows only one request § Żądań może być dowolnie wiele. ¦ There can be any number of requests.
+- Baza danych nie przechowuje liczb ¦ A database cannot store numbers § Baza przechowuje liczby bez problemu. ¦ Databases store numbers without trouble.
+- Przeglądarka nie wysyła adresu strony ¦ The browser does not send the address § Adres jest w każdym żądaniu. ¦ The address is in every request.
+@ Django/cookies
+? Co daje ciasteczku atrybut `HttpOnly`? ¦ What does the `HttpOnly` attribute do for a cookie?
++ Skrypt na stronie nie może go odczytać ¦ Page scripts cannot read it § Utrudnia to kradzież sesji przez XSS. ¦ This makes stealing a session through XSS harder.
+- Jest wysyłane tylko przez HTTP, bez HTTPS ¦ It is sent only over HTTP, not HTTPS § Tylko przez HTTPS wysyła je atrybut Secure. ¦ Secure limits a cookie to HTTPS.
+- Znika po zamknięciu karty ¦ It disappears when the tab closes § O czasie życia decyduje Expires lub Max-Age. ¦ Expires or Max-Age sets the lifetime.
+- Działa tylko na jednej podstronie ¦ It works only on one page § Zakres adresów ustawia Path. ¦ Path sets the address range.
+@ Django/ataki
+? Ktoś wpisał w komentarzu `<script>…</script>`, a skrypt działa u innych gości. Co to za atak? ¦ Someone put `<script>…</script>` in a comment, and it runs for other visitors. What attack is it?
++ XSS § Chroni przed nim zamiana znaków < i > przy wypisywaniu. ¦ Escaping < and > on output prevents it.
+- CSRF § CSRF wysyła żądanie w imieniu zalogowanej osoby z obcej strony. ¦ CSRF sends a request on a logged-in person’s behalf from another site.
+- SQL injection § Tu wstrzykuje się kod do zapytania SQL. ¦ That injects code into an SQL query.
+- DDoS § DDoS przeciąża serwer ruchem. ¦ DDoS overloads a server with traffic.
+@ Django/view
+? Do czego służy klasa `ListView` w Django? ¦ What is the `ListView` class for in Django?
++ Pokazuje listę obiektów modelu ¦ It shows a list of model objects § Jeden obiekt pokazuje DetailView. ¦ DetailView shows a single object.
+- Pokazuje formularz dodawania ¦ It shows an adding form § To CreateView. ¦ That is CreateView.
+- Pokazuje stronę bez danych ¦ It shows a page without data § To TemplateView. ¦ That is TemplateView.
+- Pokazuje potwierdzenie usunięcia ¦ It shows a delete confirmation § To DeleteView. ¦ That is DeleteView.
+@ Django/logowanie
+? Jak w Django ograniczyć widok funkcyjny do zalogowanych osób? ¦ How do you limit a Django function view to logged-in users?
++ Dekoratorem `@login_required` ¦ With the decorator `@login_required` § Niezalogowana osoba trafi na stronę logowania. ¦ Others are redirected to the login page.
+- Komentarzem `# tylko zalogowani` ¦ With the comment `# logged-in only` § Komentarz niczego nie wymusza. ¦ A comment enforces nothing.
+- Nazwą pliku `private.py` ¦ With the file name `private.py` § Nazwa pliku nie zmienia dostępu. ¦ A file name does not change access.
+- Atrybutem `hidden` w szablonie ¦ With the `hidden` attribute in the template § Treść i tak trafi do przeglądarki. ¦ The content still reaches the browser.
+@ JavaScript/dm1
+? Czym w JavaScripcie zastąpisz jQuery `$("#wynik").text("OK")`? ¦ What plain JavaScript replaces jQuery `$("#wynik").text("OK")`?
++ `document.querySelector("#wynik").textContent = "OK"` § textContent odpowiada metodzie text(). ¦ textContent matches the text() method.
+- `document.querySelector("#wynik").innerHTML("OK")` § innerHTML to właściwość, a nie metoda. ¦ innerHTML is a property, not a method.
+- `document.querySelector("wynik").textContent = "OK"` § Bez # szukamy znacznika o tej nazwie. ¦ Without # we look for a tag of that name.
+- `document.querySelector("#wynik").text = "OK"` § Zwykły element nie ma właściwości text. ¦ An ordinary element has no text property.
+%dom (()=>{document.body.innerHTML='<p id="wynik"></p>';try{$}catch(e){}return document.body.textContent})() => OK

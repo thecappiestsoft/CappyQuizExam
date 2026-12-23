@@ -1,0 +1,302 @@
+# INF.04: programowanie obiektowe w C#, C++, Javie i Pythonie
+= obj
+@ CS/klasy1
+? Jaki jest związek między klasą a obiektem? ¦ What is the relationship between a class and an object?
++ Obiekt jest egzemplarzem klasy ¦ An object is an instance of a class § Klasa to opis, z którego można utworzyć wiele obiektów. ¦ A class is a description from which many objects can be made.
+- Klasa jest egzemplarzem obiektu ¦ A class is an instance of an object § Jest odwrotnie. ¦ It is the other way round.
+- Klasa to zbiór wielu obiektów ¦ A class is a collection of objects § Zbiór obiektów to na przykład lista. ¦ A collection of objects is, for example, a list.
+- Obiekt to metoda bez nazwy ¦ An object is a nameless method § Metoda bez nazwy to funkcja anonimowa. ¦ A nameless method is an anonymous function.
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+var a = new Punkt { X = 1 };
+var b = a;
+b.X = 9;
+Console.WriteLine(a.X);
+class Punkt { public int X; }
+~
++ 9 § Klasa jest typem referencyjnym: a i b wskazują ten sam obiekt. ¦ A class is a reference type: a and b point to the same object.
+- 1 § Tak byłoby, gdyby Punkt był strukturą (struct). ¦ That would happen if Punkt were a struct.
+- 0 § Pole dostało wartość przy tworzeniu. ¦ The field got a value on creation.
+- 10 § Przypisanie zastępuje wartość, a nie dodaje. ¦ Assignment replaces the value rather than adds.
+@ CS/struktury
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+var a = new Rozmiar { W = 4 };
+var b = a;
+b.W = 7;
+Console.WriteLine(a.W);
+struct Rozmiar { public int W; }
+~
++ 4 § Struktura jest typem wartościowym, więc b to osobna kopia. ¦ A struct is a value type, so b is a separate copy.
+- 7 § Tak byłoby dla klasy. ¦ That would happen with a class.
+- 0 § Kopia nie zeruje oryginału. ¦ A copy does not reset the original.
+- 11 § Wartości nie są dodawane. ¦ The values are not added.
+@ CS/konstruktory
+? Po czym w C# rozpoznasz konstruktor? ¦ How do you recognise a constructor in C#?
++ Ma nazwę klasy i nie ma typu zwracanego ¦ It has the class name and no return type § Nie pisze się przy nim nawet void. ¦ Not even void is written.
+- Ma nazwę klasy i typ zwracany void ¦ It has the class name and return type void § Z void to błąd: składnik nie może nazywać się jak klasa. ¦ With void it is an error: a member cannot share the class name.
+- Ma nazwę Constructor i jest statyczny ¦ It is called Constructor and is static § Taką nazwę ma konstruktor w JavaScripcie, bez static. ¦ JavaScript uses that name, without static.
+- Zaczyna się od tyldy i nazwy klasy ¦ It starts with a tilde and the class name § Tylda oznacza destruktor (finalizator). ¦ A tilde marks a destructor (finaliser).
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+new Kot();
+class Zwierze { public Zwierze() { Console.Write("Z"); } }
+class Kot : Zwierze { public Kot() { Console.Write("K"); } }
+~
++ ZK § Najpierw działa konstruktor klasy bazowej. ¦ The base class constructor runs first.
+- KZ § Część bazowa musi być gotowa przed pochodną. ¦ The base part must be ready before the derived part.
+- K § Konstruktor bazowy bez parametrów wywołuje się sam. ¦ The parameterless base constructor is called automatically.
+- Z § Konstruktor klasy Kot też się wykona. ¦ The Kot constructor also runs.
+? Klasa C# ma tylko konstruktor `public Auto(string marka)`. Co się stanie przy `new Auto()`? ¦ A C# class has only the constructor `public Auto(string marka)`. What happens with `new Auto()`?
+~cs!err
+new Auto();
+class Auto { public Auto(string marka) { } }
+~
++ Błąd kompilacji ¦ A compilation error § Własny konstruktor wyłącza domyślny, bez parametrów. ¦ Your own constructor removes the default parameterless one.
+- Marka będzie równa null ¦ The brand will be null § Kompilator nie podstawi null za brakujący argument. ¦ The compiler does not fill in a missing argument.
+- Zadziała konstruktor domyślny ¦ The default constructor runs § Domyślny powstaje tylko, gdy nie ma żadnego innego. ¦ The default exists only when there is no other.
+- Wyjątek podczas działania ¦ A runtime exception § Program nie zostanie uruchomiony. ¦ The program will not even start.
+? Do czego w C++ służy konstruktor kopiujący? ¦ What is a copy constructor for in C++?
++ Tworzy nowy obiekt na wzór istniejącego ¦ It creates a new object modelled on an existing one § Ma postać Klasa(const Klasa& inny). ¦ It has the form Class(const Class& other).
+- Kopiuje kod klasy do innego pliku ¦ It copies class code to another file § Do dzielenia kodu służą pliki nagłówkowe. ¦ Header files are used to share code.
+- Usuwa obiekt z pamięci po zakończeniu programu ¦ It deletes the object from memory when the program ends § Obiekt sprząta destruktor. ¦ The destructor cleans up.
+- Zamienia obiekt klasy na tekst ¦ It turns an object into text § Zamianą na tekst zajmuje się inna metoda. ¦ Another method converts to text.
+? Jak w C++ wygląda destruktor klasy `Plik`? ¦ What does the destructor of a C++ class `Plik` look like?
++ `~Plik()` § Wywoływany jest przy niszczeniu obiektu, bez parametrów. ¦ It is called when the object is destroyed, with no parameters.
+- `!Plik()` § Wykrzyknik to zaprzeczenie. ¦ The exclamation mark means negation.
+- `delete Plik()` § delete zwalnia obiekt utworzony przez new. ¦ delete frees an object created with new.
+- `void Plik()` § Destruktor i konstruktor nie mają typu zwracanego. ¦ Destructors and constructors have no return type.
+? Co wypisze kod C++? ¦ What does this C++ code print?
+~cpp!
+struct T {
+    T() { cout << "A"; }
+    ~T() { cout << "B"; }
+};
+{
+    T x;
+    cout << "C";
+}
+cout << "D";
+~
++ ACBD § Obiekt znika na końcu bloku, więc B jest przed D. ¦ The object dies at the end of its block, so B comes before D.
+- ABCD § Destruktor nie działa zaraz po konstruktorze. ¦ The destructor does not run right after the constructor.
+- ACDB § Tak byłoby, gdyby x żył do końca programu. ¦ That would need x to live until the end.
+- ACD § Destruktor zmiennej lokalnej wywołuje się sam. ¦ A local variable’s destructor is called automatically.
+@ CS/hermetyzacja
+? Na czym polega hermetyzacja (enkapsulacja)? ¦ What is encapsulation?
++ Ukrywa dane klasy i udostępnia je przez metody ¦ It hides class data and exposes it through methods § Klasa może wtedy pilnować poprawnych wartości. ¦ The class can then guard valid values.
+- Pozwala klasie przejąć składniki innej klasy ¦ It lets a class take over members of another class § To dziedziczenie. ¦ That is inheritance.
+- Pozwala wywołać tę samą metodę na różne sposoby ¦ It lets one call behave in different ways § To polimorfizm. ¦ That is polymorphism.
+- Zmniejsza program do jednego pliku ¦ It shrinks a program into one file § Hermetyzacja nie dotyczy plików. ¦ Encapsulation is not about files.
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+var k = new Konto();
+k.Saldo = -50;
+Console.WriteLine(k.Saldo);
+class Konto {
+    private int saldo = 10;
+    public int Saldo {
+        get { return saldo; }
+        set { if (value >= 0) saldo = value; }
+    }
+}
+~
++ 10 § Właściwość odrzuca liczbę ujemną, więc zostaje stara wartość. ¦ The property rejects a negative number, so the old value stays.
+- -50 § Warunek w set na to nie pozwala. ¦ The condition in set does not allow it.
+- 0 § Wartość nie jest zerowana, tylko pomijana. ¦ The value is ignored, not reset.
+- 50 § set nie zmienia znaku liczby. ¦ set does not change the sign.
+? Kto ma dostęp do składnika `private` w klasie C#? ¦ Who can access a `private` member of a C# class?
++ Tylko kod tej samej klasy ¦ Only code of the same class § To także domyślny dostęp do pól klasy. ¦ This is also the default for class fields.
+- Kod klasy i klas pochodnych ¦ Code of the class and its subclasses § To protected. ¦ That is protected.
+- Kod w całym projekcie ¦ Code in the whole project § To internal. ¦ That is internal.
+- Każdy kod w programie ¦ Any code in the program § To public. ¦ That is public.
+@ CS/statyczne
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+new Uczen(); new Uczen(); new Uczen();
+Console.WriteLine(Uczen.Ile);
+class Uczen {
+    public static int Ile = 0;
+    public Uczen() { Ile++; }
+}
+~
++ 3 § Pole statyczne jest jedno dla całej klasy, więc liczy wszystkie obiekty. ¦ A static field is shared by the class, so it counts all objects.
+- 1 § Tyle byłoby w każdym obiekcie, gdyby pole nie było statyczne. ¦ Each object would have that if the field were not static.
+- 0 § Konstruktor zwiększa pole przy każdym obiekcie. ¦ The constructor increases the field for each object.
+- 2 § Powstały trzy obiekty. ¦ Three objects were created.
+? Dlaczego metoda statyczna nie może użyć zwykłego pola klasy? ¦ Why can’t a static method use an ordinary class field directly?
++ Działa bez konkretnego obiektu ¦ It runs without a specific object § Nie wiadomo, którego obiektu pole miałaby odczytać. ¦ It is unclear which object’s field to read.
+- Działa tylko przy starcie programu ¦ It runs only at program start § Metodę statyczną można wywołać w każdej chwili. ¦ A static method can be called at any time.
+- Zwykłe pola są zawsze prywatne ¦ Ordinary fields are always private § Prywatność nie ma tu znaczenia: metoda jest w tej samej klasie. ¦ Privacy does not matter: the method is in the same class.
+- Nie może mieć żadnych zmiennych ¦ It cannot have any variables § Może mieć zmienne lokalne i parametry. ¦ It may have local variables and parameters.
+@ CS/dziedzicz
+? Który zapis w C# oznacza, że `Pies` dziedziczy po `Zwierze`? ¦ Which C# code means that `Pies` inherits from `Zwierze`?
++ `class Pies : Zwierze { }` § Po dwukropku stoi klasa bazowa, a za nią interfejsy. ¦ The base class follows the colon, then interfaces.
+- `class Pies extends Zwierze { }` § extends używa Java, PHP i JavaScript. ¦ extends is used in Java, PHP and JavaScript.
+- `class Pies(Zwierze) { }` § To przypomina zapis z Pythona. ¦ This resembles Python.
+- `class Zwierze : Pies { }` § Kierunek jest odwrotny. ¦ The direction is reversed.
+? Ile klas bazowych może mieć klasa w C#, a ile w C++? ¦ How many base classes may a class have in C#, and how many in C++?
++ W C# jedną, w C++ wiele ¦ One in C#, many in C++ § W C# zamiast tego można mieć wiele interfejsów. ¦ C# allows many interfaces instead.
+- W C# wiele, w C++ jedną ¦ Many in C#, one in C++ § Jest odwrotnie. ¦ It is the other way round.
+- W obu językach tylko jedną ¦ Only one in both § C++ pozwala na dziedziczenie wielokrotne. ¦ C++ allows multiple inheritance.
+- W obu językach wiele ¦ Many in both § C# pozwala tylko na jedną klasę bazową. ¦ C# allows only one base class.
+? Do czego służy słowo `base` w klasie pochodnej C#? ¦ What is the keyword `base` for in a C# derived class?
++ Do użycia składników klasy bazowej ¦ To use members of the base class § Na przykład base.Opis() albo : base(imie) przy konstruktorze. ¦ For example base.Opis() or : base(name) in a constructor.
+- Do odwołania się do bieżącego obiektu ¦ To refer to the current object § Do tego służy this. ¦ That is this.
+- Do połączenia strony z bazą danych ¦ To connect the page to a database § Podobna nazwa, ale to słowo języka C#. ¦ A similar name, but it is a C# keyword.
+- Do utworzenia pierwszego obiektu ¦ To create the first object § Obiekt tworzy new. ¦ new creates an object.
+@ CS/polimorfizm
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+Zwierze z = new Pies();
+z.Glos();
+class Zwierze { public virtual void Glos() { Console.Write("..."); } }
+class Pies : Zwierze { public override void Glos() { Console.Write("Hau"); } }
+~
++ Hau § Przy virtual i override liczy się prawdziwy typ obiektu. ¦ With virtual and override the real object type decides.
+- ... § Tak byłoby bez override, z metodą ukrytą przez new. ¦ That would happen without override, with a hidden method.
+- ...Hau § Metoda bazowa działa tylko po base.Glos(). ¦ The base method runs only via base.Glos().
+- Hau... § Wykona się jedna metoda. ¦ Only one method runs.
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+A x = new B();
+x.Pokaz();
+class A { public void Pokaz() { Console.Write("A"); } }
+class B : A { public new void Pokaz() { Console.Write("B"); } }
+~
++ A § new tylko ukrywa metodę, więc decyduje typ zmiennej. ¦ new only hides the method, so the variable type decides.
+- B § Tak byłoby z virtual i override. ¦ That would need virtual and override.
+- AB § Wykona się tylko jedna metoda. ¦ Only one method runs.
+- BA § Wykona się tylko jedna metoda, z klasy A. ¦ Only one method runs, from class A.
+? Co musi mieć metoda klasy bazowej w C#, żeby można ją było przesłonić przez `override`? ¦ What must a C# base class method have so that it can be overridden?
++ Słowo `virtual` lub `abstract` ¦ The keyword `virtual` or `abstract` § Także override pozwala przesłaniać dalej. ¦ A method marked override can be overridden further too.
+- Słowo `static` lub `const` ¦ The keyword `static` or `const` § Metody statycznej nie da się przesłonić. ¦ A static method cannot be overridden.
+- Dostęp `private` ¦ The access level `private` § Klasa pochodna nie widzi metod prywatnych. ¦ A subclass cannot see private methods.
+- Słowo `sealed` ¦ The keyword `sealed` § sealed właśnie blokuje dalsze przesłanianie. ¦ sealed blocks further overriding.
+@ CS/abstrakcja
+? Co jest prawdą o klasie abstrakcyjnej w C#? ¦ What is true of an abstract class in C#?
++ Nie można utworzyć jej obiektu ¦ You cannot create an object of it § Służy jako baza dla klas pochodnych. ¦ It serves as a base for subclasses.
+- Nie może mieć żadnych pól ¦ It cannot have any fields § Może mieć pola, konstruktor i zwykłe metody. ¦ It may have fields, a constructor and ordinary methods.
+- Nie można po niej dziedziczyć ¦ You cannot inherit from it § To cecha klasy sealed. ¦ That is a sealed class.
+- Wszystkie jej metody są puste ¦ All its methods are empty § Bez treści są tylko metody oznaczone abstract. ¦ Only methods marked abstract have no body.
+? Klasa `Kwadrat` dziedziczy po klasie z metodą `abstract double Pole()`, ale jej nie definiuje. Co się stanie? ¦ Class `Kwadrat` inherits from a class with `abstract double Pole()` but does not define it. What happens?
+~cs!err
+class Program { static void Main() { } }
+abstract class Figura { public abstract double Pole(); }
+class Kwadrat : Figura { }
+~
++ Program się nie skompiluje ¦ The program does not compile § Zwykła klasa musi zdefiniować wszystkie metody abstrakcyjne. ¦ An ordinary class must define all abstract methods.
+- Metoda Pole zwróci zero ¦ Pole returns zero § Metoda abstrakcyjna nie ma domyślnej treści. ¦ An abstract method has no default body.
+- Pojawi się wyjątek przy wywołaniu ¦ An exception appears on the call § Błąd wykryje już kompilator. ¦ The compiler detects the error.
+- Klasa Kwadrat stanie się interfejsem ¦ Kwadrat becomes an interface § Rodzaj typu nie zmienia się sam. ¦ A type does not change its kind.
+@ CS/interfejsy
+? Czym interfejs w C# różni się od klasy abstrakcyjnej? ¦ How does a C# interface differ from an abstract class?
++ Klasa może realizować wiele interfejsów ¦ A class can implement many interfaces § Klasę bazową może mieć tylko jedną. ¦ It can have only one base class.
+- Interfejs może przechowywać dane w zwykłych polach ¦ An interface can store data in ordinary instance fields § Interfejs nie ma pól obiektu, a klasa abstrakcyjna może. ¦ An interface has no instance fields, while an abstract class can.
+- Interfejs można utworzyć przez new ¦ An interface can be created with new § Nie da się utworzyć obiektu żadnego z nich. ¦ Neither can be instantiated.
+- Interfejs jest widoczny na ekranie ¦ An interface is visible on screen § To inne znaczenie słowa: interfejs użytkownika. ¦ That is another meaning: the user interface.
+@ CS/trycatch
+? Co wypisze kod C#? ¦ What does this C# code print?
+~cs!
+try {
+    int a = 0;
+    Console.Write(5 / a);
+}
+catch (DivideByZeroException) { Console.Write("Z"); }
+catch (Exception) { Console.Write("E"); }
+finally { Console.Write("F"); }
+~
++ ZF § Działa pierwszy pasujący catch, a finally zawsze. ¦ The first matching catch runs, and finally always runs.
+- EF § Bardziej szczegółowy catch jest wyżej i pasuje. ¦ The more specific catch is higher and matches.
+- ZEF § Wykona się tylko jeden blok catch. ¦ Only one catch block runs.
+- Z § finally wykona się także po obsłużeniu wyjątku. ¦ finally runs after the exception is handled too.
+@ CS/throw
+? Co robi instrukcja `throw` w C#? ¦ What does the `throw` statement do in C#?
++ Zgłasza wyjątek ¦ It raises an exception § Na przykład throw new ArgumentException("opis"); ¦ For example throw new ArgumentException("text");
+- Przechwytuje wyjątek ¦ It catches an exception § Przechwytuje catch. ¦ catch does that.
+- Pomija wyjątek ¦ It ignores an exception § Pominięcie to pusty blok catch, czyli zła praktyka. ¦ Ignoring means an empty catch block, which is bad practice.
+- Kończy pętlę ¦ It ends a loop § Pętlę kończy break. ¦ break ends a loop.
+@ https://learn.microsoft.com/pl-pl/cpp/cpp/templates-cpp|Microsoft Learn: szablony w C++|Microsoft Learn: templates in C++
+? Co wypisze kod C++? ¦ What does this C++ code print?
+~cpp!
+template <typename T>
+T wieksza(T a, T b) {
+    return a > b ? a : b;
+}
+cout << wieksza(3, 7) << wieksza('a', 'c');
+~
++ 7c § Kompilator tworzy osobną wersję szablonu dla int i dla char. ¦ The compiler makes a separate version for int and for char.
+- 7a § W kodzie ASCII c ma większy numer niż a. ¦ In ASCII, c has a higher number than a.
+- 3a § Funkcja zwraca większą wartość. ¦ The function returns the larger value.
+- 799 § Wynik ma typ char, więc wypisze się znak. ¦ The result is a char, so a character is printed.
+? Jaką zaletę daje szablon klasy (typ generyczny), na przykład `Pudelko<T>`? ¦ What is the advantage of a class template (generic type) such as `Pudelko<T>`?
++ Jeden kod działa dla wielu typów danych ¦ One piece of code works for many types § Kompilator nadal pilnuje zgodności typów. ¦ The compiler still checks type safety.
+- Klasa zajmuje w pamięci mniej miejsca ¦ The class takes less memory § Rozmiar zależy od pól, a nie od szablonu. ¦ Size depends on fields, not on the template.
+- Obiekt może zmienić typ podczas działania ¦ An object can change type while running § T jest ustalane przy tworzeniu obiektu. ¦ T is fixed when the object is created.
+- Klasa nie potrzebuje już konstruktora ¦ The class no longer needs a constructor § Szablon nie zastępuje konstruktora. ¦ A template does not replace a constructor.
+@ https://learn.microsoft.com/pl-pl/cpp/cpp/friend-cpp|Microsoft Learn: friend w C++|Microsoft Learn: friend in C++
+? Co w C++ daje funkcji deklaracja `friend` wewnątrz klasy? ¦ In C++, what does a `friend` declaration inside a class give a function?
++ Dostęp do prywatnych składników tej klasy ¦ Access to the private members of that class § Funkcja nie staje się przez to metodą klasy. ¦ The function does not become a class method.
+- Miejsce wśród metod tej klasy ¦ A place among the class methods § Funkcja zaprzyjaźniona pozostaje poza klasą. ¦ A friend function stays outside the class.
+- Możliwość dziedziczenia po tej klasie ¦ The ability to inherit from that class § Dziedziczą klasy, a nie funkcje. ¦ Classes inherit, not functions.
+- Dostęp do klas pochodnych po tej klasie ¦ Access to private members of its subclasses § Przyjaźń nie przechodzi na klasy pochodne. ¦ Friendship is not inherited.
+@ Python/klasy
+? Co wypisze kod Pythona? ¦ What does this Python code print?
+~py!
+class Kubek:
+    def __init__(self, ml=250):
+        self.ml = ml
+    def dolej(self, ile):
+        self.ml += ile
+
+k = Kubek()
+k.dolej(50)
+print(k.ml)
+~
++ 300 § Konstruktor użył wartości domyślnej 250, a potem dodano 50. ¦ The constructor used the default 250, then 50 was added.
+- 250 § dolej zmienia pole obiektu. ¦ dolej changes the object field.
+- 50 § 50 jest dodawane, a nie przypisywane. ¦ 50 is added, not assigned.
+- None § None zwraca metoda dolej, a wypisujemy pole. ¦ The method returns None, but we print the field.
+? Czym jest `self` w metodzie Pythona? ¦ What is `self` in a Python method?
++ Obiektem, na którym wywołano metodę ¦ The object the method was called on § Przy wywołaniu k.dolej(50) nie podaje się go w nawiasach. ¦ You do not write it in the call k.dolej(50).
+- Klasą bazową danego obiektu ¦ The base class of the object § Do klasy bazowej prowadzi super(). ¦ super() leads to the base class.
+- Pierwszą zmienną globalną ¦ The first global variable § self istnieje tylko wewnątrz metody. ¦ self exists only inside the method.
+- Słowem, które tworzy obiekt ¦ A word that creates an object § Obiekt tworzy wywołanie klasy: Kubek(). ¦ An object is created by calling the class: Kubek().
+@ Python/dziedz
+? Co wypisze kod Pythona? ¦ What does this Python code print?
+~py!
+class A:
+    def kto(self):
+        return "A"
+
+class B(A):
+    def kto(self):
+        return super().kto() + "B"
+
+print(B().kto())
+~
++ AB § super() wywołuje metodę klasy bazowej. ¦ super() calls the base class method.
+- B § Metoda B dołącza też wynik z klasy A. ¦ Method B also includes the result from A.
+- A § Obiekt jest klasy B, więc działa jej wersja. ¦ The object is of class B, so its version runs.
+- BA § Najpierw jest wynik super(). ¦ The result of super() comes first.
+@ https://dev.java/learn/oop/|dev.java: programowanie obiektowe w Javie|dev.java: object-oriented programming in Java
+? Co wypisze kod Javy? ¦ What does this Java code print?
+~java!
+String a = new String("kapi");
+String b = new String("kapi");
+System.out.println((a == b) + " " + a.equals(b));
+~
++ false true § == porównuje, czy to ten sam obiekt, a equals porównuje treść. ¦ == tests for the same object, and equals compares content.
+- true true § To dwa osobne obiekty utworzone przez new. ¦ These are two separate objects made with new.
+- true false § Wyniki są zamienione. ¦ The results are swapped.
+- false false § Treść napisów jest taka sama. ¦ The content of the strings is the same.
+? Co wypisze kod Javy? ¦ What does this Java code print?
+~java!
+List<Integer> t = new ArrayList<>(List.of(4, 9, 2));
+Collections.sort(t);
+System.out.println(t.get(0) + t.size());
+~
++ 5 § Po sortowaniu pierwszy element to 2, a rozmiar 3: razem 5. ¦ After sorting the first item is 2 and the size is 3: total 5.
+- 23 § Oba składniki są liczbami, więc + je dodaje. ¦ Both parts are numbers, so + adds them.
+- 7 § 4 było pierwsze przed sortowaniem. ¦ 4 was first before sorting.
+- 12 § 9 to największy element, a nie pierwszy. ¦ 9 is the largest item, not the first.

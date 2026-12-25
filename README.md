@@ -1,5 +1,7 @@
 # CappyQuizExam
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyQuizExam na CappySoft.pl](https://cappysoft.pl/2026/12/25/cappyquizexam/)
+
 **Trener części pisemnej egzaminów INF.03 i INF.04.** Własne pytania, wyjaśnienie przy każdej odpowiedzi, powtórki, plan do dnia egzaminu, Fabryka pułapek i głosowanie na żywo w klasie. Działa w przeglądarce, bez konta i instalacji, po polsku i angielsku. Poza lekcją na żywo nie potrzebuje internetu.
 
 Nieoficjalna pomoc naukowa, niezwiązana z CKE ani OKE. Pytania nie pochodzą z arkuszy.

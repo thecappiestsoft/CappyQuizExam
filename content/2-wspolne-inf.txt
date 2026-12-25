@@ -42,7 +42,7 @@
 - 512 § To 2⁹, czyli wartości na 9 bitach. ¦ That is 2⁹, the values of 9 bits.
 - 100 § To 10², a podstawą jest 2. ¦ That is 10², but the base is 2.
 %js 2**10===$ => true
-@ https://app.cappysoft.pl/KapiSimCPU/|KapiSimCPU: zobacz, jak pracuje procesor|KapiSimCPU: see how a processor works
+@ https://app.cappysoft.pl/CappySimCPU/|CappySimCPU: zobacz, jak pracuje procesor|CappySimCPU: see how a processor works
 ? Która część procesora wykonuje dodawanie i operacje logiczne? ¦ Which part of a CPU performs addition and logical operations?
 + Jednostka arytmetyczno-logiczna ¦ The arithmetic logic unit § W skrócie ALU: dostaje dane z rejestrów i oddaje wynik. ¦ ALU for short: it takes data from registers and returns the result.
 - Licznik kolejnych rozkazów programu ¦ The program instruction counter § Licznik przechowuje adres następnego rozkazu. ¦ It holds the address of the next instruction.

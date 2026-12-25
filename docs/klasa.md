@@ -3,10 +3,10 @@
 | Plik | Rola |
 | --- | --- |
 | `js/live.js` | same reguły: stan + zdarzenie → nowy stan; bez sieci i bez ekranu |
-| `js/room.js` | komputer prowadzącego: łączy reguły z KapiRoom, rysuje ekran na rzutnik |
+| `js/room.js` | komputer prowadzącego: łączy reguły z CappyRoom, rysuje ekran na rzutnik |
 | `js/phone.js`, `klasa/index.html` | telefon |
 | `js/livecfg.js` | wspólne: nazwy drużyn, ustawienia pokoju, pytanie z widoku |
-| `js/kapi-room.js` | niezmieniona kopia modułu KapiRoom 1.1.0 |
+| `js/kapi-room.js` | niezmieniona kopia modułu CappyRoom 1.1.0 |
 
 ## Co gdzie jest
 

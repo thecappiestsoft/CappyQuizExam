@@ -1,7 +1,7 @@
 /* Wspólne dla rzutnika i telefonu: ustawienia pokoju, nazwy drużyn, pytanie z widoku, licznik czasu. */
 (() => {
-  const KQ = globalThis.KQ, KR = globalThis.KapiRoom, U = KQ.ui, { L, h } = U, C = KQ.liveCfg = {};
-  C.PUB = 'https://app.cappysoft.pl/KapiQuizExam/klasa/'; C.TEAMS = ['Bobry|Beavers', 'Wydry|Otters', 'Lisy|Foxes', 'Sowy|Owls', 'Rysie|Lynxes', 'Żubry|Bison'];
+  const KQ = globalThis.KQ, KR = globalThis.CappyRoom, U = KQ.ui, { L, h } = U, C = KQ.liveCfg = {};
+  C.PUB = 'https://app.cappysoft.pl/CappyQuizExam/klasa/'; C.TEAMS = ['Bobry|Beavers', 'Wydry|Otters', 'Lisy|Foxes', 'Sowy|Owls', 'Rysie|Lynxes', 'Żubry|Bison'];
   C.team = id => L(C.TEAMS[+id] || '?');
   /* parametry ?broker= i ?local= działają tylko na własnym komputerze, do testów i pokazów */
   C.cfg = joinUrl => { const c = { app: 'kapiquizexam', nicks: 'generated', lang: U.lang, joinUrl }, q = new URLSearchParams(location.search); if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:') { if (/^\d+$/.test(q.get('broker') || '')) c.brokers = ['ws://127.0.0.1:' + q.get('broker')]; if (q.has('local')) c.local = true; } return c; };

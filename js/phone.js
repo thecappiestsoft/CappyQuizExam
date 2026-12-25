@@ -1,6 +1,6 @@
 /* Telefon w klasie. Ta strona celowo nie wczytuje bazy pytań: treść przychodzi od prowadzącego, a odpowiedź dopiero po odsłonięciu. */
 (() => {
-  const KQ = globalThis.KQ, KR = globalThis.KapiRoom, U = KQ.ui, C = KQ.liveCfg, { L, h, btn, md } = U, $ = id => document.getElementById(id), P = KQ.phone = { g: null, msg: '' }, KEY = 'kapiquizexam.szkic';
+  const KQ = globalThis.KQ, KR = globalThis.CappyRoom, U = KQ.ui, C = KQ.liveCfg, { L, h, btn, md } = U, $ = id => document.getElementById(id), P = KQ.phone = { g: null, msg: '' }, KEY = 'kapiquizexam.szkic';
   let draft = {}, set = {}; try { draft = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { /* bez pamięci karty */ } try { set = JSON.parse(localStorage.getItem('kapiquizexam.klasa')) || {}; } catch (e) { /* bez pamięci */ }
   U.lang = set.lang || (/^pl/i.test(navigator.language || 'pl') ? 'pl' : 'en'); const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(draft)); } catch (e) { /* bez pamięci karty */ } }, keepSet = () => { try { localStorage.setItem('kapiquizexam.klasa', JSON.stringify(set)); } catch (e) { /* bez pamięci */ } };
   const cfg = () => C.cfg(location.protocol === 'file:' ? C.PUB : location.href.split('#')[0]);

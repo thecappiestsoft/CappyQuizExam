@@ -1,6 +1,6 @@
 /* Lekcja na żywo, strona prowadzącego. Zasady są w live.js, połączenie w kapi-room.js; tutaj tylko łączenie jednego z drugim i ekran na rzutnik. */
 (() => {
-  const KQ = globalThis.KQ, KR = globalThis.KapiRoom, S = KQ.S, U = KQ.ui, L0 = KQ.live, C = KQ.liveCfg, { L, B, h, btn, md } = U, V = KQ.views, R = KQ.room = { host: null, live: null, busy: false, err: '' };
+  const KQ = globalThis.KQ, KR = globalThis.CappyRoom, S = KQ.S, U = KQ.ui, L0 = KQ.live, C = KQ.liveCfg, { L, B, h, btn, md } = U, V = KQ.views, R = KQ.room = { host: null, live: null, busy: false, err: '' };
   const page = document.documentElement.dataset.klasa || 'klasa/index.html', local = location.protocol === 'file:', joinUrl = () => local ? C.PUB : new URL(page, location.href.split(/[?#]/)[0]).href.replace(/index\.html$/, '') + (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.search : ''), sec = s => L(KQ.SECTIONS[s] || '?');
   let O = { kind: 'duel', council: false, teams: 0, n: 10, sec: '', time: 60 }, sent = {}, showJ = false;
   const on = () => KQ.route()[0] === 'lekcja' || (KQ.route()[0] === 'nauczyciel' && (KQ.route()[1] || 'klasa') === 'klasa'), draw = () => { if (on()) KQ.render(); };

@@ -1,4 +1,4 @@
-# KapiQuizExam – plan (22.12.2026)
+# CappyQuizExam – plan (22.12.2026)
 
 Trener części pisemnej egzaminów INF.03 i INF.04. Nieoficjalny, niezwiązany z CKE.
 
@@ -27,7 +27,7 @@ Trener części pisemnej egzaminów INF.03 i INF.04. Nieoficjalny, niezwiązany 
 
 ## 2. Baza pytań
 
-- Własne pytania, bez kopiowania z arkuszy CKE. Zakres lekcji i odnośniki pochodzą z kursów KapiPasta (wszystkie 13 repozytoriów: MIT). Kursy nie przechowują jawnych odpowiedzi i mają jedno wyjaśnienie na zadanie, a tu potrzebne jest osobne dla każdej pułapki, więc pytania powstają od nowa.
+- Własne pytania, bez kopiowania z arkuszy CKE. Zakres lekcji i odnośniki pochodzą z kursów CappyPasta (wszystkie 13 repozytoriów: MIT). Kursy nie przechowują jawnych odpowiedzi i mają jedno wyjaśnienie na zadanie, a tu potrzebne jest osobne dla każdej pułapki, więc pytania powstają od nowa.
 - Źródło: `content/*.txt`, prosty format tekstowy bez znaków ucieczki (opis w README). `tools/build.js` robi z niego `js/bank.js`.
 - Każde pytanie: PL i EN, poprawna odpowiedź z wyjaśnieniem, trzy pułapki, każda z powodem „dlaczego ktoś mógł to wybrać i co jest nie tak”, odnośnik do lekcji.
 - BHP, podstawy informatyki i język zawodowy mają w obu kwalifikacjach te same efekty, więc pytania są wspólne. Liczby podajemy z podziałem na wspólne i osobne.
@@ -61,7 +61,7 @@ Karta odpowiedzi do czytnika optycznego: blady papier, różowy druk „znikają
 
 ## 5. Warstwa klasowa
 
-Gotowa, na module KapiRoom 1.1.0: pojedynek, drużyny, narada i wspólna Fabryka. Opis: [klasa.md](klasa.md).
+Gotowa, na module CappyRoom 1.1.0: pojedynek, drużyny, narada i wspólna Fabryka. Opis: [klasa.md](klasa.md).
 
 ## 6. Kolejność
 

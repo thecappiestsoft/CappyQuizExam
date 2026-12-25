@@ -1,10 +1,10 @@
-# KapiQuizExam
+# CappyQuizExam
 
 **Trener części pisemnej egzaminów INF.03 i INF.04.** Własne pytania, wyjaśnienie przy każdej odpowiedzi, powtórki, plan do dnia egzaminu, Fabryka pułapek i głosowanie na żywo w klasie. Działa w przeglądarce, bez konta i instalacji, po polsku i angielsku. Poza lekcją na żywo nie potrzebuje internetu.
 
 Nieoficjalna pomoc naukowa, niezwiązana z CKE ani OKE. Pytania nie pochodzą z arkuszy.
 
-**Uruchomienie:** otwórz `index.html` albo jednoplikową wersję `dist/KapiQuizExam.html`.
+**Uruchomienie:** otwórz `index.html` albo jednoplikową wersję `dist/CappyQuizExam.html`.
 
 ## Baza pytań
 
@@ -14,7 +14,7 @@ Nieoficjalna pomoc naukowa, niezwiązana z CKE ani OKE. Pytania nie pochodzą z 
 | w tym tylko dla tej kwalifikacji | 249 | 227 |
 | w tym wspólne (BHP, podstawy informatyki, język zawodowy) | 77 | 77 |
 
-Różnych pytań jest 553. Do tego 30 szablonów, które losują liczby (systemy liczbowe, pętle, model pudełkowy, LEFT JOIN…), a pułapki liczą z typowych błędów. Każde pytanie ma trzy pułapki z wyjaśnieniem i odnośnik do lekcji KapiPasta lub do źródła.
+Różnych pytań jest 553. Do tego 30 szablonów, które losują liczby (systemy liczbowe, pętle, model pudełkowy, LEFT JOIN…), a pułapki liczą z typowych błędów. Każde pytanie ma trzy pułapki z wyjaśnieniem i odnośnik do lekcji CappyPasta lub do źródła.
 
 ## Tryby
 
@@ -32,7 +32,7 @@ Różnych pytań jest 553. Do tego 30 szablonów, które losują liczby (systemy
 - **Zestaw i wydruk**: dwa warianty, karta odpowiedzi i klucz. Ten sam numer zawsze daje te same pytania, także z linku.
 - **Proporcje** działów do zmiany.
 
-Lekcja na żywo wymaga internetu i otwartej karty prowadzącego. Pośredniczą publiczne serwery, które widzą adresy IP, ale nie treść; filtr szkolny może je blokować. Telefony wchodzą na `…/KapiQuizExam/klasa/`, więc strona musi być opublikowana.
+Lekcja na żywo wymaga internetu i otwartej karty prowadzącego. Pośredniczą publiczne serwery, które widzą adresy IP, ale nie treść; filtr szkolny może je blokować. Telefony wchodzą na `…/CappyQuizExam/klasa/`, więc strona musi być opublikowana.
 
 ## Co jest pewne, a co założone
 
@@ -48,7 +48,7 @@ Czysty HTML, CSS i JavaScript, bez bibliotek. Pytania są w `content/*.txt`, a `
 node tools/build.js          content/*.txt → js/bank.js
 node tools/test.js           pytania, losowanie, powtórki, plan, pliki, reguły klasowe
 node tools/check-code.js     uruchamia kod z pytań: JS, PHP, Python, SQL, HTML/CSS, C#, C++, Java
-node tools/bundle.js         dist/KapiQuizExam.html i dist/klasa.html
+node tools/bundle.js         dist/CappyQuizExam.html i dist/klasa.html
 node tools/browser-test.js   Chrome lub Edge: nauka, panele, lekcja z czterema telefonami
 ```
 
@@ -68,4 +68,4 @@ SELECT …
 %sql $ => oczekiwany wynik                 test: w miejsce $ wchodzi każda odpowiedź
 ```
 
-Kopię `js/kapi-room.js` zmienia się tylko w repozytorium KapiRoom. Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)
+Kopię `js/kapi-room.js` zmienia się tylko w repozytorium CappyRoom. Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>KapiQuizExam – dołącz do lekcji</title>
-  <meta name="description" content="Dołącz telefonem do lekcji w KapiQuizExam. © 2026 CappySoft.pl">
+  <title>CappyQuizExam – dołącz do lekcji</title>
+  <meta name="description" content="Dołącz telefonem do lekcji w CappyQuizExam. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#c2417f">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iNiIgeT0iMyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjU4IiByeD0iNSIgZmlsbD0iI2ZjZmRmZCIgc3Ryb2tlPSIjYzI0MTdmIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik02IDEyaDdNNiAyMmg3TTYgMzJoN002IDQyaDdNNiA1Mmg3IiBzdHJva2U9IiMxNDE4MWEiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yMCA0MWMtMS0xMSA1LTIwIDE1LTIwIDMgMCA1IDEgNyAybDQtMyAxIDZjNCAzIDYgNyA2IDExIDAgNi01IDktMTIgOUgyN2MtNCAwLTctMi03LTV6IiBmaWxsPSIjOGE1YTNjIi8+PGNpcmNsZSBjeD0iMzkiIGN5PSIzMSIgcj0iMi4yIiBmaWxsPSIjMjQxNzEwIi8+PGVsbGlwc2UgY3g9IjQ5IiBjeT0iMzUiIHJ4PSIyLjQiIHJ5PSIxLjgiIGZpbGw9IiM0YTJkMWQiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjUzIiByPSIzLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MyNDE3ZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMzciIGN5PSI1MyIgcj0iNC4yIiBmaWxsPSIjMTQxODFhIi8+PGNpcmNsZSBjeD0iNDgiIGN5PSI1MyIgcj0iMy40IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMjQxN2YiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPgo=" type="image/svg+xml">
   <style>
@@ -204,7 +204,7 @@ KQ.EXAM = { n: 40, min: 60, pass: 20 };
 
   /* ---- pliki i linki ---- suma kontrolna wykrywa uszkodzenie albo ręczną zmianę; nie jest zabezpieczeniem */
   KQ.pack = (kind, data) => { const o = { app: 'KapiQuizExam', v: 1, kind, data }; o.sum = KQ.hash(JSON.stringify([kind, data])).toString(36); return o; };
-  KQ.unpack = (t, kind) => { let o; try { o = typeof t === 'string' ? JSON.parse(t) : t; } catch (e) { throw Error('To nie jest plik KapiQuizExam.|This is not a KapiQuizExam file.'); } if (!o || o.app !== 'KapiQuizExam' || !o.data) throw Error('To nie jest plik KapiQuizExam.|This is not a KapiQuizExam file.'); if (kind && ![].concat(kind).includes(o.kind)) throw Error('Ten plik ma inne przeznaczenie.|This file is for something else.'); return { kind: o.kind, data: o.data, intact: o.sum === KQ.hash(JSON.stringify([o.kind, o.data])).toString(36) }; };
+  KQ.unpack = (t, kind) => { let o; try { o = typeof t === 'string' ? JSON.parse(t) : t; } catch (e) { throw Error('To nie jest plik CappyQuizExam.|This is not a CappyQuizExam file.'); } if (!o || o.app !== 'KapiQuizExam' || !o.data) throw Error('To nie jest plik CappyQuizExam.|This is not a CappyQuizExam file.'); if (kind && ![].concat(kind).includes(o.kind)) throw Error('Ten plik ma inne przeznaczenie.|This file is for something else.'); return { kind: o.kind, data: o.data, intact: o.sum === KQ.hash(JSON.stringify([o.kind, o.data])).toString(36) }; };
   KQ.toUrl = o => { const u = new TextEncoder().encode(JSON.stringify(o)); let s = ''; u.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   KQ.fromUrl = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
   const int = (v, m = 1e9) => Math.max(0, Math.min(m, Math.floor(+v) || 0));
@@ -261,14 +261,14 @@ KQ.EXAM = { n: 40, min: 60, pass: 20 };
 
 </script>
   <script>
-/* KapiRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
+/* CappyRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
    Prowadzący (rzutnik) jest źródłem prawdy; uczestnicy dołączają kodem, linkiem albo kodem QR.
    Treść jest szyfrowana między przeglądarkami. Publiczne brokery MQTT widzą tylko szyfrogramy, a gdy sieć pozwala,
    dane idą bezpośrednio (WebRTC). Opis API, modelu bezpieczeństwa i ograniczeń: README.md.
-   Klient MQTT i pomysł z przekaźnikiem: KapiPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
+   Klient MQTT i pomysł z przekaźnikiem: CappyPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
    Licencja MIT. © 2026 CappySoft.pl */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.KapiRoom = factory();
+  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.CappyRoom = factory();
 })(typeof self !== 'undefined' ? self : globalThis, function () {
 'use strict';
 const VERSION = '1.1.0';
@@ -349,7 +349,7 @@ class Emitter {
   /** nasłuch; zwraca funkcję, która go wyłącza */
   on(ev, fn) { for (const e of ev.split(' ')) { if (!this._l.has(e)) this._l.set(e, new Set()); this._l.get(e).add(fn); } return () => this.off(ev, fn); }
   off(ev, fn) { for (const e of ev.split(' ')) { const s = this._l.get(e); if (s) s.delete(fn); } }
-  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('KapiRoom:', ev, e); } } }
+  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('CappyRoom:', ev, e); } } }
 }
 /** zegar, który nie zwalnia w karcie schowanej w tle (Worker); gdy Worker niedostępny – zwykły interwał */
 function ticker(ms, fn) {
@@ -363,7 +363,7 @@ function ticker(ms, fn) {
   const iv = setInterval(fn, ms); return () => clearInterval(iv);
 }
 /** zadania asynchroniczne po kolei, żeby wiadomości się nie wyprzedzały */
-const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('KapiRoom:', e); })); };
+const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('CappyRoom:', e); })); };
 
 /* ============ kryptografia ============ */
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, DS = { name: 'ECDSA', namedCurve: 'P-256' }, SG = { name: 'ECDSA', hash: 'SHA-256' };
@@ -1075,7 +1075,7 @@ class Host extends Emitter {
   _unique(n, me) { const t = new Set([...this._people.values()].filter(p => p !== me).map(p => p.nick && p.nick.toLowerCase())); let k = n; for (let i = 2; t.has(k.toLowerCase()); i++) k = n + ' ' + i; return k; }
   _smallest() { const c = new Map(this._teams.map(t => [t.id, 0])); for (const p of this._people.values()) if (c.has(p.team)) c.set(p.team, c.get(p.team) + 1); return [...c].sort((a, b) => a[1] - b[1])[0][0]; }
   _view(p) { return { id: p.id, nick: p.nick, want: p.want, team: p.team, pilot: p.pilot, role: this._roleOf(p), online: p.on, version: p.ver || '', via: dcOpen(p) ? 'p2p' : 'relay', data: p.data }; }
-  _need(id) { const p = this._people.get(id); if (!p) throw new Error('KapiRoom: nie ma uczestnika ' + id); return p; }
+  _need(id) { const p = this._people.get(id); if (!p) throw new Error('CappyRoom: nie ma uczestnika ' + id); return p; }
 
   /* ---- API: pokój ---- */
   /** kod do pokazania na rzutniku, np. K7MX-4QTR */
@@ -1142,7 +1142,7 @@ class Host extends Emitter {
   /* ---- API: głosowanie ---- */
   /** { question, options: [{ id, text, ... }], seconds, anonymous, pick, allowChange, autoClose, meta, validate(osoba, wybór) } */
   openRound(o) {
-    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('KapiRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
+    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('CappyRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
     this._round = { id: b64(rnd(6)), question: o.question == null ? '' : clone(o.question), options: opts, open: true, startedAt: Date.now(), endsAt: o.seconds ? Date.now() + o.seconds * 1000 : 0, anonymous: !!o.anonymous, pick: Math.max(1, Math.min(opts.length, o.pick || 1)), allowChange: !o.anonymous && o.allowChange !== false, autoClose: !!o.autoClose, meta: clone(o.meta), result: null, votes: new Map(), voted: new Set(), tally: {}, why: '', validate: o.validate || null };
     this._touch('v'); this.emit('round', this.round); return this.round;
   }
@@ -1369,8 +1369,8 @@ return {
   <script>
 /* Wspólne dla rzutnika i telefonu: ustawienia pokoju, nazwy drużyn, pytanie z widoku, licznik czasu. */
 (() => {
-  const KQ = globalThis.KQ, KR = globalThis.KapiRoom, U = KQ.ui, { L, h } = U, C = KQ.liveCfg = {};
-  C.PUB = 'https://app.cappysoft.pl/KapiQuizExam/klasa/'; C.TEAMS = ['Bobry|Beavers', 'Wydry|Otters', 'Lisy|Foxes', 'Sowy|Owls', 'Rysie|Lynxes', 'Żubry|Bison'];
+  const KQ = globalThis.KQ, KR = globalThis.CappyRoom, U = KQ.ui, { L, h } = U, C = KQ.liveCfg = {};
+  C.PUB = 'https://app.cappysoft.pl/CappyQuizExam/klasa/'; C.TEAMS = ['Bobry|Beavers', 'Wydry|Otters', 'Lisy|Foxes', 'Sowy|Owls', 'Rysie|Lynxes', 'Żubry|Bison'];
   C.team = id => L(C.TEAMS[+id] || '?');
   /* parametry ?broker= i ?local= działają tylko na własnym komputerze, do testów i pokazów */
   C.cfg = joinUrl => { const c = { app: 'kapiquizexam', nicks: 'generated', lang: U.lang, joinUrl }, q = new URLSearchParams(location.search); if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:') { if (/^\d+$/.test(q.get('broker') || '')) c.brokers = ['ws://127.0.0.1:' + q.get('broker')]; if (q.has('local')) c.local = true; } return c; };
@@ -1404,7 +1404,7 @@ return {
   <script>
 /* Telefon w klasie. Ta strona celowo nie wczytuje bazy pytań: treść przychodzi od prowadzącego, a odpowiedź dopiero po odsłonięciu. */
 (() => {
-  const KQ = globalThis.KQ, KR = globalThis.KapiRoom, U = KQ.ui, C = KQ.liveCfg, { L, h, btn, md } = U, $ = id => document.getElementById(id), P = KQ.phone = { g: null, msg: '' }, KEY = 'kapiquizexam.szkic';
+  const KQ = globalThis.KQ, KR = globalThis.CappyRoom, U = KQ.ui, C = KQ.liveCfg, { L, h, btn, md } = U, $ = id => document.getElementById(id), P = KQ.phone = { g: null, msg: '' }, KEY = 'kapiquizexam.szkic';
   let draft = {}, set = {}; try { draft = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { /* bez pamięci karty */ } try { set = JSON.parse(localStorage.getItem('kapiquizexam.klasa')) || {}; } catch (e) { /* bez pamięci */ }
   U.lang = set.lang || (/^pl/i.test(navigator.language || 'pl') ? 'pl' : 'en'); const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(draft)); } catch (e) { /* bez pamięci karty */ } }, keepSet = () => { try { localStorage.setItem('kapiquizexam.klasa', JSON.stringify(set)); } catch (e) { /* bez pamięci */ } };
   const cfg = () => C.cfg(location.protocol === 'file:' ? C.PUB : location.href.split('#')[0]);

@@ -1,4 +1,4 @@
-/* Reguły trybów klasowych bez sieci i bez DOM: stan + zdarzenie → nowy stan. Transport daje KapiRoom (opis styku: docs/klasa.md).
+/* Reguły trybów klasowych bez sieci i bez DOM: stan + zdarzenie → nowy stan. Transport daje CappyRoom (opis styku: docs/klasa.md).
    Stan prowadzącego zawiera poprawne odpowiedzi, więc do uczniów wolno wysłać tylko wynik KQ.live.view(). */
 (() => {
   const KQ = globalThis.KQ = globalThis.KQ || {}, L = KQ.live = {};

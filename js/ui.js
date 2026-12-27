@@ -8,7 +8,12 @@
   const add = (e, k) => { for (const c of k.flat(9)) if (c != null && c !== false && c !== '') e.append(c instanceof Node ? c : String(c)); return e; };
   U.h = (tag, at = {}, ...kids) => { const e = document.createElement(tag); for (const k in at) { const v = at[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'open' || k === 'selected') e[k] = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v === true ? '' : v); } return add(e, kids); };
   const h = U.h; U.btn = (t, f, at = {}) => h('button', { type: 'button', onclick: f, ...at, class: 'btn ' + (at.class || '') }, L(t));
-  U.fill = (e, ...k) => { e.replaceChildren(); return add(e, k); };
+  /* cappy-a11y v1 – odświeżenie części ekranu nie gubi fokusu: wraca na ten sam przycisk, a gdy go już nie ma, na sąsiedni tego samego rodzaju */
+  const FOK = 'button,a[href],input,select,textarea,summary,[tabindex="0"]', opis = x => x.getAttribute('aria-label') || x.textContent;
+  U.fill = (e, ...k) => {
+    const a = document.activeElement, was = a && a !== e && a !== document.body && e.contains(a) && a.matches(FOK), t = was && opis(a), typ = was && (x => x.tagName === a.tagName && x.className === a.className && !x.disabled), at = was ? [...e.querySelectorAll(FOK)].filter(typ).indexOf(a) : -1, cur = was && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null; e.replaceChildren(); add(e, k);
+    if (was && !e.contains(document.activeElement)) { const l = [...e.querySelectorAll(FOK)].filter(typ), same = l.filter(x => opis(x) === t), n = same.includes(l[at]) ? l[at] : same[0] || l[Math.min(at, l.length - 1)]; if (n) { n.focus({ preventScroll: true }); if (cur && cur[0] !== null && n.setSelectionRange) try { n.setSelectionRange(...cur); } catch (x) { /* pole bez zaznaczenia */ } } } return e;
+  };
   /* `kod` i **pogrubienie** zamieniane na elementy; cała reszta to zwykły tekst, więc treść z zewnątrz nie wstawi HTML */
   U.md = t => String(t).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(p => /^`[^`]+`$/.test(p) ? h('code', {}, p.slice(1, -1)) : /^\*\*[^*]+\*\*$/.test(p) ? h('strong', {}, p.slice(2, -2)) : p);
   U.LET = ['A', 'B', 'C', 'D'];
@@ -29,7 +34,7 @@
   };
   U.toast = t => { const e = document.getElementById('toast'); if (!e) return; e.textContent = L(t); e.classList.add('on'); clearTimeout(U._t); U._t = setTimeout(() => { e.classList.remove('on'); U._t = setTimeout(() => { e.textContent = ''; }, 300); }, 4200); };
   /* okno z pytaniem; zwraca Promise z wartością przycisku albo null */
-  U.dialog = (title, body, buttons = [['Zamknij|Close', null, 'go']]) => new Promise(res => { const d = document.getElementById('dlg'); let val = null; U.fill(d, h('h2', {}, L(title)), body, h('div', { class: 'row end' }, buttons.map(([t, v, c]) => U.btn(t, () => { val = v; d.close(); }, { class: c || '' })))); d.onclose = () => { d.replaceChildren(); res(val); }; d.showModal(); });
+  U.dialog = (title, body, buttons = [['Zamknij|Close', null, 'go']]) => new Promise(res => { const d = document.getElementById('dlg'); let val = null; d.setAttribute('aria-label', L(title)); U.fill(d, h('h2', {}, L(title)), body, h('div', { class: 'row end' }, buttons.map(([t, v, c]) => U.btn(t, () => { val = v; d.close(); }, { class: c || '' })))); d.onclose = () => { d.replaceChildren(); res(val); }; d.showModal(); });
   U.time = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   U.date = t => new Date(t).toLocaleDateString(U.lang === 'en' ? 'en-GB' : 'pl-PL', { day: 'numeric', month: 'short' });
   U.pl = (n, a, b, c) => n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
